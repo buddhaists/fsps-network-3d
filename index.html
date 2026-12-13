@@ -1,0 +1,1214 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>復興國小 校園網路 3D 拆解模型</title>
+<meta name="claude:search" content="屏東縣復興國小校園網路架構的互動式 3D 模型，依校園平面圖重建北、東、南、西棟與新棟教室，呈現 FortiGate 防火牆、骨幹交換器 FSPS-CS 與五台邊際交換器、各班 AP。可旋轉縮放、拆解建築，內含 N-Cloud 風格儀表板、交換器結構拆解與 MAC 學習原理實驗、可互動人物。">
+<style>
+:root{--bg:rgba(14,22,38,.84);--line:rgba(255,255,255,.14);--acc:#ffcf33;--blue:#4c8dff;--txt:#eef3ff;--mut:#9fb0cc}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:#bfe3ff;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;color:var(--txt);-webkit-tap-highlight-color:transparent;touch-action:none}
+#app{position:fixed;inset:0}
+#app canvas{display:block;touch-action:none}
+.panel{position:fixed;background:var(--bg);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:14px;box-shadow:0 8px 30px rgba(0,0,0,.25);z-index:10}
+#title{top:12px;left:12px;padding:10px 14px;max-width:min(440px,calc(100vw - 24px))}
+#title h1{margin:0;font-size:17px;letter-spacing:.5px}
+#title p{margin:3px 0 0;font-size:12px;color:var(--mut)}
+#title .hint{color:var(--acc)}
+#title .facts{display:flex;gap:10px;margin-top:6px;font-size:11.5px;color:#dfe8f7;flex-wrap:wrap}
+#title .facts b{color:#fff;font-size:14px}
+#bar{position:fixed;left:50%;bottom:max(12px,env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;gap:4px;padding:6px;z-index:20}
+#bar button{all:unset;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;min-width:58px;padding:6px 6px;border-radius:10px;font-size:18px;color:var(--txt);transition:background .2s}
+#bar button span{font-size:11px;color:var(--mut);white-space:nowrap}
+#bar button:hover,#bar button.on{background:rgba(255,255,255,.12)}
+#bar button.on span{color:var(--acc)}
+#dash{top:12px;right:12px;width:320px;padding:10px 12px;font-size:12px;max-height:calc(100vh - 110px);overflow:auto}
+#dash .ph{display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:13px;margin-bottom:6px}
+#dash .ph i{font-style:normal;color:#3ddc84;font-size:11px;font-weight:400}
+#dash .ph button{all:unset;cursor:pointer;padding:0 6px;color:var(--mut);font-size:16px}
+#dash.min .body{display:none}
+.dt{display:flex;gap:3px;margin-bottom:8px}
+.dt button{flex:1;border:0;border-radius:7px;padding:5px 2px;background:rgba(255,255,255,.07);color:var(--mut);font:inherit;font-size:11.5px;cursor:pointer}
+.dt button.on{background:var(--blue);color:#fff}
+.dp{display:none}.dp.on{display:block}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.kpi{background:rgba(255,255,255,.06);border-radius:8px;padding:5px 6px}
+.kpi span{display:block;color:var(--mut);font-size:10.5px}
+.kpi b{font-size:16px;font-variant-numeric:tabular-nums}
+.kpi em{font-style:normal;color:var(--mut);font-size:10px;margin-left:2px}
+.kpi.bad b{color:#ff6b6b}
+#wanChart{width:100%;height:64px;margin-top:8px;background:rgba(0,0,0,.25);border-radius:8px}
+.sec{margin-top:8px;color:var(--mut);font-size:11px;display:flex;justify-content:space-between}
+.rows div{display:flex;align-items:center;gap:6px;padding:3px 0;border-bottom:1px dashed rgba(255,255,255,.07);font-size:11.5px}
+.rows div span:first-child{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dot{width:8px;height:8px;border-radius:50%;background:#2fbf71;flex:none}
+.bar{height:7px;border-radius:4px;background:#1b2a44;flex:0 0 90px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--blue)}
+#ports{display:grid;grid-template-columns:repeat(26,1fr);gap:2px;margin-top:4px}
+#ports div{height:9px;border-radius:2px;background:#2a3446}
+#ports div.up{background:#2fbf71}#ports div.act{background:#9cff9c}
+#ports div.fib{background:#ffd23f}#ports div.fib.act{background:#fff1a8}
+#ports div.fw{background:#ff9d3b}#ports div.unl{background:#3d7bff}#ports div.unl.act{background:#9cc2ff}
+.log{margin-top:6px;max-height:70px;overflow:hidden;font-family:ui-monospace,Menlo,monospace;font-size:10.5px;color:#bfe1c7;line-height:1.4}
+.log .r{color:#ff9b9b}
+.st{display:grid;grid-template-columns:auto 1fr 1fr 1fr 1fr;gap:4px 8px;font-size:11.5px;align-items:center;margin-top:4px}
+.st b{font-size:15px;color:#38e1ff}.st .h{color:var(--mut);font-size:10.5px}
+.small{font-size:10.5px;color:var(--mut);margin-top:6px;line-height:1.5}
+.alarm{margin-top:8px;padding:7px;border-radius:8px;background:rgba(47,191,113,.15);border:1px solid rgba(47,191,113,.4);font-size:11.5px;line-height:1.5}
+.alarm.red{background:rgba(255,80,80,.18);border-color:rgba(255,80,80,.6)}
+#info{left:12px;bottom:92px;width:min(390px,calc(100vw - 24px));padding:12px 14px;display:none;max-height:46vh;overflow:auto}
+#info h3{margin:0 0 6px;font-size:15px;color:var(--acc);padding-right:22px}
+#info .b{font-size:13px;line-height:1.6;color:#dde6f7}
+.x{position:absolute;top:8px;right:10px;cursor:pointer;color:var(--mut);font-size:16px;background:none;border:0}
+#info table{border-collapse:collapse;margin-top:6px;font-size:12px;width:100%}
+#info td{border-top:1px solid var(--line);padding:3px 4px;vertical-align:top}
+#info td:first-child{color:var(--mut);white-space:nowrap}
+#teach{left:12px;bottom:92px;width:min(430px,calc(100vw - 24px));padding:10px 12px 12px;display:none;max-height:54vh;overflow:auto}
+.tabs{display:flex;gap:4px;margin-bottom:8px;padding-right:24px}
+.tabs button{flex:1;border:0;border-radius:8px;padding:7px 4px;background:rgba(255,255,255,.07);color:var(--mut);font:inherit;font-size:12.5px;cursor:pointer}
+.tabs button.on{background:var(--acc);color:#1b1b1b;font-weight:700}
+.tb{display:none;font-size:13px;line-height:1.65;color:#dde6f7}
+.tb.on{display:block}
+.tb h4{margin:4px 0;font-size:13.5px;color:#fff}
+.tree{font-family:ui-monospace,Menlo,monospace;font-size:11.5px;background:rgba(0,0,0,.3);border-radius:8px;padding:8px;line-height:1.5;color:#cfe2ff;white-space:pre;overflow:auto}
+.btn{border:0;border-radius:8px;padding:7px 12px;background:var(--blue);color:#fff;font:inherit;font-size:12.5px;cursor:pointer}
+.btn.g{background:rgba(255,255,255,.12)}.btn.r{background:#d64545}
+.btn:disabled{opacity:.4}
+.row{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.chips button{border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--txt);border-radius:20px;padding:4px 9px;font:inherit;font-size:11.5px;cursor:pointer}
+.chips button.on{border-color:var(--acc);color:var(--acc)}
+#partDesc{margin-top:8px;padding:8px;border-radius:8px;background:rgba(255,255,255,.06);min-height:40px}
+#labText{min-height:66px}
+#mac{width:100%;border-collapse:collapse;margin-top:8px;font-size:12px;font-family:ui-monospace,Menlo,monospace}
+#mac th{color:var(--mut);font-weight:400;text-align:left;border-bottom:1px solid var(--line);padding:3px}
+#mac td{padding:3px;border-bottom:1px dashed rgba(255,255,255,.08)}
+#mac tr.new td{background:rgba(255,207,51,.25)}
+#mac tr.old td{opacity:.3;text-decoration:line-through}
+.lbl{font-size:11.5px;padding:3px 7px;border-radius:7px;background:rgba(14,22,38,.78);color:#fff;white-space:nowrap;text-align:center;line-height:1.3;pointer-events:none;border:1px solid rgba(255,255,255,.18)}
+.lbl small{color:#b7c6e0;font-size:10px}
+.lbl.bld{font-size:13px;font-weight:700;background:rgba(255,255,255,.92);color:#1d2a40;border:0}
+.lbl.geo{font-size:11px;background:rgba(255,255,255,.75);color:#2b3a52;border:0;padding:2px 6px}
+.lbl.road{font-size:11px;background:rgba(60,60,60,.75);border:0}
+.lbl.link{font-size:10px;padding:1px 5px;background:rgba(111,123,138,.92)}
+.lbl.fib{background:rgba(214,160,0,.95);color:#1b1b1b}
+.lbl.wan{background:rgba(255,122,26,.92)}
+.lbl.dev{background:rgba(20,30,50,.88)}
+.lbl.role{box-shadow:0 0 0 2px var(--acc),0 0 16px var(--acc)}
+.lbl.part{display:none;background:rgba(255,207,51,.95);color:#222;font-weight:700;font-size:11px}
+body.swx .lbl.part{display:block}
+.lbl.room{display:none;font-size:10px;padding:1px 5px;background:rgba(255,255,255,.88);color:#1d2a40;border:0}
+body.bx .lbl.room{display:block}
+.lbl.pc{background:rgba(30,40,60,.88)}
+.bub{display:none;max-width:230px;white-space:normal;font-size:12px;background:#fff;color:#1d2a40;border-radius:12px;padding:7px 9px;box-shadow:0 4px 14px rgba(0,0,0,.3);line-height:1.45;text-align:left}
+.bub.on{display:block}
+.tag{font-size:12px;font-weight:700;padding:2px 7px;border-radius:6px;color:#111}
+#loading{position:fixed;inset:0;display:flex;flex-direction:column;gap:8px;align-items:center;justify-content:center;background:#0e1626;color:#fff;font-size:15px;z-index:99;transition:opacity .6s}
+@media (max-width:760px){
+  #title{padding:8px 10px}#title h1{font-size:14.5px}#title p{font-size:11px}#title .facts{display:none}
+  #dash{top:auto;bottom:86px;right:8px;width:calc(100vw - 16px);max-height:48vh}
+  #dash.min{width:auto;bottom:auto;top:84px}
+  #bar button{min-width:50px;padding:5px 3px;font-size:17px}
+  #bar{gap:1px;padding:4px}
+  #info,#teach{left:8px;bottom:84px;width:calc(100vw - 16px)}
+  .lbl{font-size:10px}.lbl.bld{font-size:11.5px}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/tone@14.8.49/build/Tone.js"></script>
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
+</script>
+</head>
+<body>
+<div id="loading"><div>正在建立復興國小 3D 校園…</div><small style="color:#8fa3c4">北棟・東棟・南棟・西棟・新棟</small></div>
+<div id="app"></div>
+
+<div id="title" class="panel">
+  <h1>屏東縣復興國小・校園網路 3D 拆解模型</h1>
+  <p>依 115 學年度校園平面圖、FSPS N-Cloud 網路架構與學網輔導學校簡報繪製</p>
+  <div class="facts"><span>學生 <b>548</b> 人</span><span>班級 <b>22</b> 班</span><span>智慧教室 <b>22</b> 間</span><span>Surface Go 3 <b>124</b> 臺</span><span>對外 <b>500</b> Mbps</span></div>
+  <p class="hint">拖曳旋轉・滾輪／雙指縮放・點擊設備、教室或人物互動</p>
+</div>
+
+<div id="dash" class="panel">
+  <div class="ph"><span>📊 FSPS N-Cloud 監看 <i>● 模擬即時</i></span><button id="dashMin">–</button></div>
+  <div class="body">
+    <div class="dt">
+      <button data-p="flow" class="on">流量</button><button data-p="dev">設備</button><button data-p="ap">無線AP</button><button data-p="sec">資安</button><button data-p="spd">測速</button>
+    </div>
+    <div class="dp on" id="p-flow">
+      <div class="kpis">
+        <div class="kpi"><span>WAN1 下載</span><b id="kIn">0</b><em>Mbps</em></div>
+        <div class="kpi"><span>WAN1 上傳</span><b id="kOut">0</b><em>Mbps</em></div>
+        <div class="kpi"><span>防火牆連線</span><b id="kSes">0</b></div>
+      </div>
+      <canvas id="wanChart"></canvas>
+      <div class="sec"><span>每日上傳下載流量排行 Top N</span><span>Mbps</span></div>
+      <div class="rows" id="topn"></div>
+      <div class="sec"><span>VLAN 網段流量</span></div>
+      <div class="rows" id="vlans"></div>
+    </div>
+    <div class="dp" id="p-dev">
+      <div class="sec" style="margin-top:0"><span>設備健康度（設備資產樹狀圖）</span><span>CPU / 溫度</span></div>
+      <div class="rows" id="devs"></div>
+      <div class="sec"><span>FSPS-CS 連接埠 swp00–swp51</span><span style="color:#ff9d3b">■FW</span></div>
+      <div id="ports"></div>
+      <div class="small">■橘 swp00 Trunk 接防火牆 Port1-2　■藍 swp43–46 接邊際交換器　■黃 swp51 光纖接西棟 ES04</div>
+    </div>
+    <div class="dp" id="p-ap">
+      <div class="kpis">
+        <div class="kpi"><span>AP 上線</span><b id="kApOn">22</b><em>/22</em></div>
+        <div class="kpi"><span>無線用戶</span><b id="kCli">0</b></div>
+        <div class="kpi"><span>運作模式</span><b style="font-size:13px">Bridge</b></div>
+      </div>
+      <div class="sec"><span>AP 型號</span></div>
+      <div class="rows"><div><span>Aruba 303（109年前瞻計畫）</span><b>12 班</b></div><div><span>Aruba 505（111年智慧網路優化）</span><b>10 班</b></div></div>
+      <div class="sec"><span>頻帶設定（AirWave 教網中心統一管理）</span></div>
+      <div class="rows"><div><span>2.4 GHz　頻寬 20 MHz</span><b>12 dBm</b></div><div><span>5 GHz　頻寬 80 MHz</span><b>15–21 dBm</b></div><div><span>認證方式</span><b>802.1X</b></div></div>
+      <div class="sec"><span>各年級無線網段 NAT_Grade1–6 用戶</span></div>
+      <div class="rows" id="grades"></div>
+    </div>
+    <div class="dp" id="p-sec">
+      <div class="kpis">
+        <div class="kpi"><span>高風險事件阻擋</span><b id="kRisk">0</b></div>
+        <div class="kpi" id="kAlmBox"><span>設備異常告警</span><b id="kAlm">0</b></div>
+        <div class="kpi"><span>內對外 / 平時</span><b id="kRatio">1.0</b><em>×</em></div>
+      </div>
+      <div class="alarm" id="alarm">✅ 內對外流量正常。<br><small>規則：內對外流量異常放大且持續 5 分鐘以上，需回報縣網。</small></div>
+      <div class="row"><button class="btn r" id="btnAnom">模擬異常外流</button></div>
+      <div class="sec"><span>防火牆事件／異常告警明細</span></div>
+      <div class="log" id="seclog"></div>
+    </div>
+    <div class="dp" id="p-spd">
+      <div class="small" style="margin-top:0">TANet SpeedTest（sp.tanet.edu.tw，2024-04-22，測速對象：屏東縣）</div>
+      <div class="st">
+        <span class="h"></span><span class="h">下載</span><span class="h">上傳</span><span class="h">延遲</span><span class="h">抖動</span>
+        <span>有線 IPv4</span><b>492.6</b><b>483.1</b><b>8.4</b><b>5.9</b>
+        <span>有線 IPv6</span><b>508.2</b><b>516.8</b><b>186.3</b><b>18.5</b>
+        <span>無線 IPv4</span><b>315.8</b><b>131.6</b><b>7.2</b><b>1.4</b>
+        <span>無線 IPv6</span><b>384.2</b><b>415.6</b><b>194.8</b><b>32.0</b>
+      </div>
+      <div class="small">單位：Mbps／ms。對外電路頻寬 500 Mbps，有線測速接近滿速；無線受頻寬與干擾影響較低。</div>
+      <div class="sec"><span>IPv4 下載 vs 500 Mbps</span></div>
+      <div class="rows"><div><span>有線</span><span class="bar" style="flex-basis:170px"><i style="width:98.5%"></i></span></div><div><span>無線</span><span class="bar" style="flex-basis:170px"><i style="width:63%;background:#38e1ff"></i></span></div></div>
+    </div>
+    <div class="log" id="log"></div>
+  </div>
+</div>
+
+<div id="info" class="panel"><button class="x" id="infoX">✕</button><h3 id="infoT"></h3><div class="b" id="infoB"></div></div>
+
+<div id="teach" class="panel">
+  <button class="x" id="teachX">✕</button>
+  <div class="tabs">
+    <button data-tab="role" class="on">① 角色</button>
+    <button data-tab="struct">② 結構分解</button>
+    <button data-tab="prin">③ 動作原理</button>
+  </div>
+  <div class="tb on" id="tb-role">
+    <h4>復興國小的交換器分工（FSPS N-Cloud）</h4>
+    <div class="tree">屏東縣教育網路中心／TANet
+  │ WAN1 中華電信／觀昇線路 500 Mbps
+FortiGate 80E（東3F機房）
+  │ Port1-2 → CS Port1（虛擬網段 Trunk）
+  │ WAN2    → CS Port3（真實網段）
+FSPS-CS 骨幹交換器 XGS2210-52（東3F機房）
+  ├ swp43 ── FSPS-ES01 東3F機房
+  ├ swp44 ── FSPS-ES02 東1F
+  ├ swp45 ── FSPS-ES03 南2F樓梯間
+  ├ swp46 ── FSPS-ES05 北1F
+  └ swp51 ══ FSPS-ES04 西2F 自然教室（光纖）
+        └ 各班 AP、資訊插座、電腦、教學電視</div>
+    <p><b>骨幹交換器 FSPS-CS</b>：全校匯集中心，上接防火牆（Trunk 傳送多個 VLAN），下接 5 台邊際交換器。</p>
+    <p><b>邊際交換器 ES01–ES05</b>：分布在各棟，就近接教室 AP 與資訊插座（每班 2 孔：黑板旁、窗台邊），以 Cat.6 雙絞線 1G 上連；西棟距離較遠，以光纖連到東3F。</p>
+    <div class="row"><button class="btn" id="roleFly">飛到東3F機房看機櫃</button></div>
+  </div>
+  <div class="tb" id="tb-struct">
+    <h4>Zyxel XGS2210-52 交換器內部構造</h4>
+    <p>學校的 CS 與 ES01–ES05 都是這個型號。按「拆解」看零件，點零件看說明。</p>
+    <div class="row"><button class="btn" id="swExplode">🔧 拆解</button><button class="btn g" id="swFly">鏡頭對準</button></div>
+    <div class="chips" id="partChips"></div>
+    <div id="partDesc">交換器＝連接埠 + PHY 晶片 + 交換晶片 ASIC + 管理 CPU + 電源與散熱。</div>
+  </div>
+  <div class="tb" id="tb-prin">
+    <h4>MAC 位址學習與轉送實驗</h4>
+    <div id="labText"></div>
+    <table id="mac"><thead><tr><th>MAC 位址</th><th>埠號</th><th>VLAN</th><th>老化(秒)</th></tr></thead><tbody></tbody></table>
+    <div class="row"><button class="btn" id="labNext">下一步 ▶</button><button class="btn g" id="labReset">重來</button><button class="btn g" id="labFly">鏡頭對準</button></div>
+  </div>
+</div>
+
+<div id="bar" class="panel">
+  <button id="bHome">🏠<span>全景</span></button>
+  <button id="bCore">🗄<span>機房</span></button>
+  <button id="bExplode">🧩<span>拆解建築</span></button>
+  <button id="bTeach">🎓<span>交換器</span></button>
+  <button id="bDash" class="on">📊<span>儀表板</span></button>
+  <button id="bSound">🔇<span>音效</span></button>
+</div>
+
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { CSS2DRenderer, CSS2DObject } from 'three/addons/renderers/CSS2DRenderer.js';
+
+const gsap = window.gsap;
+const $ = s => document.querySelector(s);
+const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
+const isMobile = matchMedia('(max-width:760px)').matches;
+const hex = c => '#' + c.toString(16).padStart(6, '0');
+
+/* ===================== Renderer ===================== */
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, isMobile ? 1.5 : 2));
+renderer.setSize(innerWidth, innerHeight);
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.05;
+$('#app').appendChild(renderer.domElement);
+const labelRenderer = new CSS2DRenderer();
+labelRenderer.setSize(innerWidth, innerHeight);
+Object.assign(labelRenderer.domElement.style, { position: 'absolute', top: 0, left: 0, pointerEvents: 'none' });
+$('#app').appendChild(labelRenderer.domElement);
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0xbfe3ff);
+scene.fog = new THREE.Fog(0xbfe3ff, 170, 360);
+const camera = new THREE.PerspectiveCamera(45, innerWidth / innerHeight, 0.1, 1200);
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true; controls.dampingFactor = .08;
+controls.maxPolarAngle = Math.PI * .495; controls.minDistance = 3; controls.maxDistance = 240;
+controls.touches = { ONE: THREE.TOUCH.ROTATE, TWO: THREE.TOUCH.DOLLY_PAN };
+scene.add(new THREE.HemisphereLight(0xffffff, 0x6d8a5a, .95));
+const sun = new THREE.DirectionalLight(0xfff3e0, 2.2);
+sun.position.set(50, 80, 40); sun.castShadow = true;
+sun.shadow.mapSize.set(isMobile ? 1024 : 2048, isMobile ? 1024 : 2048);
+Object.assign(sun.shadow.camera, { left: -90, right: 90, top: 80, bottom: -80, near: 1, far: 260 });
+sun.shadow.bias = -.0006; scene.add(sun);
+
+/* ===================== Helpers ===================== */
+const M = (color, o = {}) => new THREE.MeshStandardMaterial({ color, roughness: o.r ?? .75, metalness: o.m ?? .05, ...(o.x || {}) });
+function box(w, h, d, mat, x = 0, y = 0, z = 0, parent = null, shadow = true) {
+  const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat);
+  m.position.set(x, y, z); m.castShadow = shadow; m.receiveShadow = true;
+  if (parent) parent.add(m); return m;
+}
+function cyl(rt, rb, h, mat, x = 0, y = 0, z = 0, parent = null, seg = 20) {
+  const m = new THREE.Mesh(new THREE.CylinderGeometry(rt, rb, h, seg), mat);
+  m.position.set(x, y, z); m.castShadow = m.receiveShadow = true;
+  if (parent) parent.add(m); return m;
+}
+function label(html, cls = '') { const d = document.createElement('div'); d.className = 'lbl ' + cls; d.innerHTML = html; return new CSS2DObject(d); }
+function flatPlane(w, d, mat, x, y, z, parent = scene, ry = 0) { const p = new THREE.Mesh(new THREE.PlaneGeometry(w, d), mat); p.rotation.x = -Math.PI / 2; p.rotation.z = ry; p.position.set(x, y, z); p.receiveShadow = true; parent.add(p); return p; }
+const MAT = {
+  slab: M(0xd9d8d2), roof: M(0x8a96a6), frame: M(0x56606e, { m: .4, r: .4 }),
+  glass: new THREE.MeshStandardMaterial({ color: 0xa8d8ff, transparent: true, opacity: .22, roughness: .05, metalness: .3, depthWrite: false }),
+  wood: M(0xb48a5c), dark: M(0x262b33, { m: .3, r: .5 }), metal: M(0xa6aeb8, { m: .8, r: .35 }), white: M(0xf4f4f4),
+  green: M(0x1f7a46, { r: .6 }), chip: M(0x15171b, { m: .2, r: .4 }), gold: M(0xd4a23a, { m: .9, r: .3 }),
+  grass: M(0x86b46a), path: M(0xd9d2c3), track: M(0xc0573e), leaf: M(0x3f8f4a), leaf2: M(0x5aa04f), trunk: M(0x7a5434),
+  road: M(0x55585e, { r: .9 }), board: M(0x23533a), partition: M(0xeae3d3), tile: M(0xcfd6db),
+  screen: new THREE.MeshStandardMaterial({ color: 0x0d2440, emissive: 0x2a6fd6, emissiveIntensity: .7 }),
+  tablet: new THREE.MeshStandardMaterial({ color: 0x1a1d22, emissive: 0x3b7be0, emissiveIntensity: .45 }),
+  chairM: M(0x3d6fa0), deskM: M(0xc9a777), outlet: M(0xf2efe6), cableB: M(0x2f7fd6),
+};
+const pickables = [];
+function pickable(root, info) {
+  root.userData.info = info;
+  root.traverse(c => { if (c.isMesh && !c.userData.noPick) { c.userData.pickRoot = root; pickables.push(c); } });
+}
+
+/* Instanced batches (per floor) */
+const IG = {
+  deskTop: new THREE.BoxGeometry(.6, .05, 1.0), deskLeg: new THREE.BoxGeometry(.05, .7, .9),
+  seat: new THREE.BoxGeometry(.42, .06, .42), sback: new THREE.BoxGeometry(.05, .42, .42), sleg: new THREE.BoxGeometry(.06, .42, .06),
+  tablet: new THREE.BoxGeometry(.2, .015, .28), mon: new THREE.BoxGeometry(.04, .36, .55), monS: new THREE.BoxGeometry(.01, .32, .5),
+  tower: new THREE.BoxGeometry(.4, .42, .18), step: new THREE.BoxGeometry(.3, .17, 1.6), shelf: new THREE.BoxGeometry(.5, 2.0, 1.9),
+  book: new THREE.BoxGeometry(.3, .32, 1.75), bench: new THREE.BoxGeometry(1.0, .9, 2.2), stall: new THREE.BoxGeometry(.05, 1.8, 1.0),
+  table: new THREE.BoxGeometry(1.4, .75, 2.6), mini: new THREE.BoxGeometry(.9, .45, .9),
+};
+const tmpM = new THREE.Matrix4(), tmpQ = new THREE.Quaternion(), tmpE = new THREE.Euler(), tmpS = V(1, 1, 1);
+class Batch {
+  constructor() { this.m = new Map(); }
+  add(g, mat, x, y, z, ry = 0) {
+    const k = g.uuid + mat.uuid; if (!this.m.has(k)) this.m.set(k, { g, mat, list: [] });
+    tmpQ.setFromEuler(tmpE.set(0, ry, 0)); this.m.get(k).list.push(new THREE.Matrix4().compose(V(x, y, z), tmpQ, tmpS));
+  }
+  flush(parent) {
+    for (const { g, mat, list } of this.m.values()) {
+      const im = new THREE.InstancedMesh(g, mat, list.length); list.forEach((m, i) => im.setMatrixAt(i, m));
+      im.receiveShadow = true; im.castShadow = !isMobile; parent.add(im);
+    }
+  }
+}
+
+/* ===================== Audio ===================== */
+let audioOn = false, synth, noiseSynth, hum;
+async function toggleAudio() {
+  if (!window.Tone) return;
+  try {
+    if (!synth) {
+      await Tone.start();
+      synth = new Tone.PolySynth(Tone.Synth, { oscillator: { type: 'triangle' }, envelope: { attack: .005, decay: .15, sustain: .1, release: .3 } }).toDestination(); synth.volume.value = -12;
+      noiseSynth = new Tone.NoiseSynth({ noise: { type: 'pink' }, envelope: { attack: .01, decay: .35, sustain: 0 } }).toDestination(); noiseSynth.volume.value = -22;
+      const f = new Tone.Filter(260, 'lowpass').toDestination(); hum = new Tone.Noise('brown').connect(f); hum.volume.value = -34;
+    }
+    audioOn = !audioOn; if (audioOn) hum.start(); else hum.stop();
+  } catch (e) { audioOn = false; }
+  $('#bSound').innerHTML = (audioOn ? '🔊' : '🔇') + '<span>音效</span>'; $('#bSound').classList.toggle('on', audioOn);
+  if (audioOn) sfx('ok');
+}
+function sfx(k) {
+  if (!audioOn || !synth) return; const n = Tone.now();
+  try {
+    if (k === 'click') synth.triggerAttackRelease('C6', '32n', n);
+    if (k === 'ok') synth.triggerAttackRelease(['C5', 'E5', 'G5'], '16n', n);
+    if (k === 'learn') { synth.triggerAttackRelease('E5', '32n', n); synth.triggerAttackRelease('B5', '32n', n + .08); }
+    if (k === 'flood') synth.triggerAttackRelease(['A4', 'C5', 'E5', 'A5'], '16n', n);
+    if (k === 'send') synth.triggerAttackRelease('G5', '64n', n);
+    if (k === 'drop') synth.triggerAttackRelease('A2', '16n', n);
+    if (k === 'whoosh') noiseSynth.triggerAttackRelease('8n', n);
+    if (k === 'hi') { synth.triggerAttackRelease('E5', '32n', n); synth.triggerAttackRelease('A5', '32n', n + .1); }
+    if (k === 'alarm') { synth.triggerAttackRelease('A5', '16n', n); synth.triggerAttackRelease('E5', '16n', n + .2); synth.triggerAttackRelease('A5', '16n', n + .4); }
+  } catch (e) { }
+}
+
+/* ===================== Ground, roads, campus features (依平面圖) ===================== */
+const ground = new THREE.Mesh(new THREE.PlaneGeometry(420, 420), M(0x9fb07f)); ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; scene.add(ground);
+flatPlane(120, 56, MAT.grass, -14, .01, -4); // 校內草地
+flatPlane(38, 15, MAT.tile, -2, .02, -2);   // 中庭
+// roads
+flatPlane(8, 240, MAT.road, 51, .02, 0); flatPlane(240, 7, MAT.road, 0, .02, 28.5); flatPlane(6, 240, MAT.road, -79, .02, 0);
+for (let z = -110; z < 110; z += 6) box(.2, .02, 2.5, MAT.white, 51, .03, z, scene, false);
+for (let x = -110; x < 110; x += 6) box(2.5, .02, .2, MAT.white, x, .03, 28.5, scene, false);
+[['復興路', 51, -40], ['建興南路 42 巷', -50, 28.5], ['建興南路 50 巷', -79, -10]].forEach(([t, x, z]) => { const l = label(t, 'road'); l.position.set(x, .5, z); scene.add(l); });
+// campus walls with gates
+const wallM = M(0xe9dcc3);
+function wallSeg(x1, z1, x2, z2) { const dx = x2 - x1, dz = z2 - z1, L = Math.hypot(dx, dz); const w = box(L, 1.6, .3, wallM, (x1 + x2) / 2, .8, (z1 + z2) / 2); w.rotation.y = -Math.atan2(dz, dx); scene.add(w); }
+wallSeg(-74, -32, 46, -32); wallSeg(46, -32, 46, -6); wallSeg(46, 1, 46, 24);
+wallSeg(-74, 24, 7, 24); wallSeg(12, 24, 26, 24); wallSeg(31, 24, 46, 24);
+wallSeg(-74, -32, -74, -26); wallSeg(-74, -22, -74, 24);
+function gate(name, x, z, ry) {
+  const g = new THREE.Group(); g.position.set(x, 0, z); g.rotation.y = ry; scene.add(g);
+  box(.8, 3.2, .8, M(0x9b6b43), -3.2, 1.6, 0, g); box(.8, 3.2, .8, M(0x9b6b43), 3.2, 1.6, 0, g);
+  const l = label(name, 'geo'); l.position.set(0, 3.8, 0); g.add(l); return g;
+}
+const mainGate = gate('正門', 46, -2.5, Math.PI / 2); gate('南側門', 9.5, 24, 0); gate('新南側門', 28.5, 24, 0); gate('後門', -74, -24, Math.PI / 2);
+box(9, 1.2, .6, M(0x9b6b43), 0, 3.4, 0, mainGate);
+// LED 跑馬燈
+const ledC = document.createElement('canvas'); ledC.width = 1024; ledC.height = 96;
+const ledTex = new THREE.CanvasTexture(ledC); ledTex.colorSpace = THREE.SRGBColorSpace;
+{ const s = new THREE.Mesh(new THREE.PlaneGeometry(8, .75), new THREE.MeshBasicMaterial({ map: ledTex })); s.position.set(0, 3.4, .31); mainGate.add(s);
+  const s2 = s.clone(); s2.rotation.y = Math.PI; s2.position.z = -.31; mainGate.add(s2); }
+const LEDTXT = '歡迎蒞臨 屏東縣復興國民小學　★　全校 548 位學生、22 班　★　22 間智慧教室、124 臺 Surface Go 3　★　校園網路對外頻寬 500 Mbps　★　';
+function drawLED(t) { const c = ledC.getContext('2d'); c.fillStyle = '#100'; c.fillRect(0, 0, 1024, 96); c.font = 'bold 58px "Noto Sans TC",sans-serif'; c.fillStyle = '#ff4a2a'; c.textBaseline = 'middle'; const w = c.measureText(LEDTXT).width; const x = 1024 - ((t * 140) % (w + 1024)); c.fillText(LEDTXT, x, 50); c.fillText(LEDTXT, x + w, 50); ledTex.needsUpdate = true; }
+// 運動場 track (vertical oval)
+{
+  const t = new THREE.Mesh(new THREE.RingGeometry(6.2, 9, 72), MAT.track); t.rotation.x = -Math.PI / 2; t.scale.set(1, 2.05, 1); t.position.set(-41.4, .03, 1.5); t.receiveShadow = true; scene.add(t);
+  const inner = new THREE.Mesh(new THREE.CircleGeometry(6.2, 64), M(0x6fae55)); inner.rotation.x = -Math.PI / 2; inner.scale.set(1, 2.05, 1); inner.position.set(-41.4, .035, 1.5); scene.add(inner);
+  [7.1, 8.1].forEach(r => { const l = new THREE.Mesh(new THREE.RingGeometry(r - .05, r + .05, 72), MAT.white); l.rotation.x = -Math.PI / 2; l.scale.set(1, 2.05, 1); l.position.set(-41.4, .04, 1.5); scene.add(l); });
+  const lb = label('運動場', 'geo'); lb.position.set(-41.4, .6, 1.5); scene.add(lb);
+}
+// 排球場、籃球場
+function court(name, x, z, w, d, col) {
+  flatPlane(w, d, M(col), x, .03, z);
+  [[w, .1, 0, d / 2], [w, .1, 0, -d / 2], [.1, d, w / 2, 0], [.1, d, -w / 2, 0], [w, .1, 0, 0]].forEach(([a, b, ox, oz]) => box(a, .02, b, MAT.white, x + ox, .045, z + oz, scene, false));
+  const l = label(name, 'geo'); l.position.set(x, .6, z); scene.add(l);
+}
+court('排球場', -62, -12, 10, 13, 0x4f8fbf); court('籃球場', -62, 8, 11, 17, 0xc98a4e);
+box(.15, 2.4, .15, MAT.metal, -67.2, 1.2, -12, scene); box(.15, 2.4, .15, MAT.metal, -56.8, 1.2, -12, scene); box(10.4, .9, .03, M(0xffffff, { x: { transparent: true, opacity: .6 } }), -62, 2.0, -12, scene);
+[-1, 1].forEach(s => { const z = 8 + s * 8.3; box(.2, 3, .2, MAT.metal, -62, 1.5, z + s * .6, scene); box(1.8, 1.1, .08, MAT.white, -62, 3.1, z, scene); });
+// 司令台
+{ const g = new THREE.Group(); g.position.set(-53.4, 0, 7.2); scene.add(g);
+  box(3.6, 1.2, 6, M(0xcfc5b0), 0, .6, 0, g); box(3.8, .25, 6.4, M(0x8a96a6), 0, 3.6, 0, g);
+  [[-1.6, -2.8], [-1.6, 2.8], [1.6, -2.8], [1.6, 2.8]].forEach(([a, b]) => box(.2, 2.4, .2, MAT.white, a, 2.4, b, g));
+  const l = label('司令台', 'geo'); l.position.set(0, 4.4, 0); g.add(l); }
+const flags = [];
+[['國旗台', -51.5, .8, 0xd62c2c], ['會旗台', -51.5, 14, 0x2c7bd6]].forEach(([n, x, z, c]) => {
+  box(1.6, .4, 1.6, M(0xcfc5b0), x, .2, z); cyl(.06, .08, 8, MAT.metal, x, 4.2, z);
+  const f = new THREE.Group(); f.position.set(x, 7.3, z); scene.add(f); box(1.6, 1, .03, M(c, { x: { side: THREE.DoubleSide } }), .8, 0, 0, f, false); flags.push(f);
+  const l = label(n, 'geo'); l.position.set(x, 1.2, z + 1.4); scene.add(l);
+});
+// 車棚
+{ const g = new THREE.Group(); g.position.set(-2, 0, -28.2); scene.add(g);
+  box(36, .15, 4.6, M(0x5a7d9a), 0, 2.7, 0, g);
+  for (let x = -17; x <= 17; x += 4.25) box(.15, 2.7, .15, MAT.metal, x, 1.35, -2.1, g);
+  const wheel = new THREE.TorusGeometry(.3, .03, 6, 16), frameG = new THREE.BoxGeometry(.04, .04, .9);
+  const n = 34, wi = new THREE.InstancedMesh(wheel, MAT.dark, n * 2), fi = new THREE.InstancedMesh(frameG, M(0xd24a3c), n);
+  for (let i = 0; i < n; i++) { const x = -16.5 + i, ry = Math.PI / 2;
+    wi.setMatrixAt(i * 2, new THREE.Matrix4().compose(V(x, .32, -.45), new THREE.Quaternion().setFromEuler(new THREE.Euler(0, ry, 0)), V(1, 1, 1)));
+    wi.setMatrixAt(i * 2 + 1, new THREE.Matrix4().compose(V(x, .32, .45), new THREE.Quaternion().setFromEuler(new THREE.Euler(0, ry, 0)), V(1, 1, 1)));
+    fi.setMatrixAt(i, new THREE.Matrix4().compose(V(x, .55, 0), new THREE.Quaternion(), V(1, 1, 1))); }
+  g.add(wi, fi);
+  const l = label('車棚', 'geo'); l.position.set(0, 3.3, 0); g.add(l); }
+{ box(3, 1.4, 2.5, M(0x6d7b62), 40, .7, -29); const l = label('垃圾場', 'geo'); l.position.set(40, 2, -29); scene.add(l); }
+// trees
+const treeSpots = [[-70, -28], [-66, -28], [-58, -28], [-30, -28], [-26, -24], [24, -28], [30, -28], [36, -26], [42, -20], [42, -12], [42, 6], [42, 14], [40, 20],
+  [-70, -2], [-70, 16], [-70, 21], [-48, 21], [-36, 21], [-30, 21], [-6, 21], [2, 21], [16, 21], [22, 21], [36, 20], [-48, -20], [-34, -20], [-10, 1], [6, 1],
+  [-90, -20], [-92, 10], [70, -30], [72, 0], [68, 30], [-20, 40], [0, 60], [-60, 45], [60, 50]];
+const trunkG = new THREE.CylinderGeometry(.22, .32, 2.2, 7), leafG = new THREE.IcosahedronGeometry(1.6, 0);
+{ const ti = new THREE.InstancedMesh(trunkG, MAT.trunk, treeSpots.length), li = new THREE.InstancedMesh(leafG, MAT.leaf, treeSpots.length);
+  treeSpots.forEach(([x, z], i) => { const s = .85 + (i % 4) * .15; ti.setMatrixAt(i, new THREE.Matrix4().compose(V(x, 1.1, z), new THREE.Quaternion(), V(1, 1, 1)));
+    li.setMatrixAt(i, new THREE.Matrix4().compose(V(x, 2.9 * s + .4, z), new THREE.Quaternion().setFromEuler(new THREE.Euler(i, i * 2, 0)), V(s, s, s))); });
+  ti.castShadow = li.castShadow = true; scene.add(ti, li); }
+// cloud (縣網中心)
+const cloud = new THREE.Group(); cloud.position.set(34, 30, -58); scene.add(cloud);
+{ const cm = new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: 0x9fb6d6, emissiveIntensity: .25, roughness: 1 });
+  [[0, 0, 0, 4], [4, -.5, 0, 3], [-4, -.6, .3, 3.2], [2, 1.8, -.5, 2.8], [-2, 1.5, .4, 2.6], [7, -1, 0, 2], [-7, -1, 0, 2.1]].forEach(([x, y, z, r]) => { const s = new THREE.Mesh(new THREE.SphereGeometry(r, 20, 14), cm); s.position.set(x, y, z); cloud.add(s); });
+  const l = label('🌐 屏東縣教育網路中心／TANet<br><small>中華電信／觀昇線路・對外 500 Mbps</small>', 'dev wan'); l.position.set(0, 6, 0); cloud.add(l);
+  pickable(cloud, { title: '屏東縣教育網路中心（縣網）／TANet', html: '學校的對外出口。FortiGate 80E 的 <b>WAN1</b> 接中華電信／觀昇線路到縣網中心，再連到台灣學術網路（TANet）。<table><tr><td>對外頻寬</td><td>500 Mbps</td></tr><tr><td>有線測速</td><td>IPv4 下載 492.6／上傳 483.1 Mbps</td></tr><tr><td>無線管理</td><td>AirWave（教網中心統一管理）</td></tr><tr><td>網管平台</td><td>FSPS N-Cloud 智慧網管系統</td></tr></table>' }); }
+
+/* ===================== Device factories ===================== */
+const panels = [];
+function makePanel(kind, W = 1024, H = 96) {
+  const c = document.createElement('canvas'); c.width = W; c.height = H;
+  const st = { c, ctx: c.getContext('2d'), kind, act: .3 };
+  st.tex = new THREE.CanvasTexture(c); st.tex.colorSpace = THREE.SRGBColorSpace; st.tex.anisotropy = 4;
+  drawPanel(st); panels.push(st); return st;
+}
+function drawPanel(st) {
+  const { ctx, c, kind } = st, W = c.width, H = c.height, sw = kind !== 'fw';
+  ctx.fillStyle = sw ? '#2c3139' : '#e9eaec'; ctx.fillRect(0, 0, W, H);
+  ctx.fillStyle = sw ? '#b9c3d1' : '#c8102e'; ctx.font = `bold ${H * .2}px sans-serif`; ctx.textBaseline = 'middle';
+  ctx.fillText(sw ? 'ZyXEL' : 'FORTINET', W * .02, H * .3);
+  ctx.font = `${H * .14}px sans-serif`; ctx.fillStyle = sw ? '#8a96a8' : '#444';
+  ctx.fillText(kind === 'mini' ? 'GS1200-8' : sw ? 'XGS2210-52' : 'FortiGate 80E', W * .02, H * .62);
+  ctx.fillStyle = '#3ddc84'; ctx.beginPath(); ctx.arc(W * .16, H * .3, H * .05, 0, 7); ctx.fill();
+  ctx.fillStyle = Math.random() < .5 ? '#3ddc84' : '#1c5a35'; ctx.beginPath(); ctx.arc(W * .16, H * .6, H * .05, 0, 7); ctx.fill();
+  let n, rows, x0, x1, sfp;
+  if (kind === 'fw') { n = 16; rows = 2; x0 = .24; x1 = .78; sfp = 2; } else if (kind === 'mini') { n = 8; rows = 1; x0 = .3; x1 = .95; sfp = 0; } else { n = 48; rows = 2; x0 = .22; x1 = .84; sfp = 4; }
+  const perRow = n / rows, pw = (W * (x1 - x0)) / perRow, ph = rows === 2 ? H * .34 : H * .5;
+  for (let i = 0; i < n; i++) {
+    const r = i % rows, col = Math.floor(i / rows), gap = Math.floor(col / 6) * pw * .12;
+    const x = W * x0 + col * pw * .95 + gap, y = rows === 2 ? H * (.12 + r * .44) : H * .25;
+    ctx.fillStyle = '#9aa1aa'; ctx.fillRect(x, y, pw * .8, ph); ctx.fillStyle = '#0b0c0e'; ctx.fillRect(x + pw * .08, y + ph * .12, pw * .64, ph * .76);
+    const link = kind === 'fw' ? (col === 5 || col === 7) : ((i * 7 + 3) % 10) < 8;
+    const on = link && Math.random() > st.act * .9;
+    ctx.fillStyle = link ? (on ? '#5cff7a' : '#1f6b33') : '#333'; ctx.fillRect(x + pw * .1, y + (r === 0 ? -H * .055 : ph + H * .015), pw * .22, H * .04);
+    ctx.fillStyle = link && Math.random() < st.act ? '#ffb020' : '#4a3a10'; ctx.fillRect(x + pw * .5, y + (r === 0 ? -H * .055 : ph + H * .015), pw * .22, H * .04);
+  }
+  if (kind === 'fw') { ctx.fillStyle = '#c8102e'; ctx.font = `bold ${H * .1}px sans-serif`; ctx.fillText('Port1-2', W * .6, H * .95); ctx.fillText('WAN1 / WAN2', W * .8, H * .95); }
+  for (let i = 0; i < sfp; i++) {
+    const x = W * (x1 + .015) + (i % 2) * W * .065, y = sfp === 4 ? H * (.12 + Math.floor(i / 2) * .44) : H * (.12 + i * .44);
+    ctx.fillStyle = '#7d8590'; ctx.fillRect(x, y, W * .055, H * .32); ctx.fillStyle = '#111'; ctx.fillRect(x + W * .006, y + H * .05, W * .043, H * .22);
+    const up = kind === 'switch' && i === 3;
+    ctx.fillStyle = up ? (Math.random() < st.act ? '#fff1a8' : '#ffd23f') : '#333'; ctx.fillRect(x + W * .015, y - H * .05, W * .02, H * .035);
+  }
+  st.tex.needsUpdate = true;
+}
+const swBody = M(0x3a3f47, { m: .6, r: .4 }), fwBody = M(0xe9eaec, { m: .4, r: .45 });
+const haloMat = new THREE.MeshBasicMaterial({ color: 0xffd400, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending });
+function rackDevice(kind) {
+  const st = makePanel(kind), side = kind === 'fw' ? fwBody : swBody;
+  const front = new THREE.MeshStandardMaterial({ map: st.tex, emissive: 0xffffff, emissiveMap: st.tex, emissiveIntensity: .35, roughness: .5 });
+  const w = kind === 'fw' ? 1.3 : 2.2, d = kind === 'fw' ? .8 : 1.2;
+  const mesh = new THREE.Mesh(new THREE.BoxGeometry(w, .22, d), [side, side, side, side, front, side]); mesh.castShadow = true;
+  const g = new THREE.Group(); g.add(mesh); g.userData.panel = st;
+  if (kind === 'switch') { const h = new THREE.Mesh(new THREE.BoxGeometry(2.5, .48, 1.5), haloMat); h.userData.noPick = true; g.add(h); }
+  return g;
+}
+function lightCabinet() { // 依機房照片：淺灰壁掛機櫃 + 玻璃門
+  const g = new THREE.Group(), cm = M(0xd8d9d4, { m: .3, r: .55 });
+  box(1.8, 1.3, .06, cm, 0, 0, -.42, g); box(.06, 1.3, .9, cm, -.9, 0, 0, g); box(.06, 1.3, .9, cm, .9, 0, 0, g); box(1.8, .06, .9, cm, 0, .65, 0, g); box(1.8, .06, .9, cm, 0, -.65, 0, g);
+  const door = box(1.4, .9, .02, MAT.glass, 0, 0, .45, g); door.castShadow = false; door.userData.noPick = true;
+  box(1.8, .2, .03, cm, 0, .55, .45, g); box(1.8, .2, .03, cm, 0, -.55, .45, g);
+  const dev = rackDevice('switch'); dev.scale.setScalar(.7); dev.position.set(0, .15, -.05); g.add(dev);
+  box(1.5, .12, .4, MAT.dark, 0, -.15, -.1, g);
+  g.userData.dev = dev; return g;
+}
+const fiberM = M(0xffd23f, { x: { emissive: 0xffb000, emissiveIntensity: .3 } }), cableBlue = M(0x7cc0f0);
+function coreCabinet() { // 東3F機房 主機櫃（照片：光纖終端箱 + 壁掛機櫃 + 黃色光纖跳線）
+  const g = new THREE.Group(), cm = M(0xd8d9d4, { m: .3, r: .55 });
+  box(2.8, 2.4, .06, cm, 0, 0, -.5, g); box(.06, 2.4, 1.05, cm, -1.4, 0, 0, g); box(.06, 2.4, 1.05, cm, 1.4, 0, 0, g); box(2.8, .06, 1.05, cm, 0, 1.2, 0, g); box(2.8, .06, 1.05, cm, 0, -1.2, 0, g);
+  const door = new THREE.Group(); door.position.z = .52; g.add(door);
+  box(2.8, .42, .04, cm, 0, .99, 0, door); box(2.8, .5, .04, cm, 0, -.95, 0, door); box(.35, 1.5, .04, cm, -1.22, .02, 0, door); box(.18, 1.5, .04, cm, 1.31, .02, 0, door);
+  const gl = box(2.25, 1.5, .02, MAT.glass, .07, .02, 0, door); gl.castShadow = false; gl.userData.noPick = true;
+  for (let i = 0; i < 14; i++) { box(.05, .14, .02, MAT.dark, -1.0 + i * .155, 1.02, .03, door); box(.05, .14, .02, MAT.dark, -1.0 + i * .155, -.85, .03, door); }
+  box(.08, .3, .05, M(0xd62c2c), -1.22, .1, .04, door);
+  const fw = rackDevice('fw'); fw.position.set(-.3, .8, -.05); g.add(fw);
+  const cs = rackDevice('switch'); cs.position.set(0, .48, 0); g.add(cs);
+  box(2.2, .16, .5, MAT.dark, 0, .2, -.2, g);
+  const es01 = rackDevice('switch'); es01.position.set(0, -.08, 0); g.add(es01);
+  box(2.2, .16, .5, MAT.dark, 0, -.36, -.2, g);
+  // yellow fiber patch loops (to 西棟2F)
+  for (let k = 0; k < 3; k++) { const t = new THREE.Mesh(new THREE.TorusGeometry(.18 + k * .04, .015, 6, 24), fiberM); t.position.set(.95, .1 - k * .05, .35); t.rotation.y = .3; g.add(t); }
+  // blue cable bundle
+  for (let k = 0; k < 9; k++) { const x = -.9 + k * .2; const c = new THREE.CatmullRomCurve3([V(x, -.1, .5), V(x * .8, -.6, .55), V(x * .5, -1.15, .3)]); g.add(new THREE.Mesh(new THREE.TubeGeometry(c, 10, .025, 5), cableBlue)); }
+  // 光纖終端箱 (中華電信 CG#2 客戶光)
+  const tb = new THREE.Group(); tb.position.set(0, 1.5, -.15); g.add(tb); box(2.4, .55, .6, M(0xeeeeea), 0, 0, 0, tb);
+  const tl = label('光纖終端箱<br><small>中華電信 CG#2 客戶光</small>', 'dev'); tl.position.set(0, .55, 0); tb.add(tl);
+  pickable(tb, { title: '光纖終端箱（中華電信 CG#2 客戶光）', html: '機櫃上方的白色盒子是電信業者的光纖終端，外線從這裡進入學校，再接到 FortiGate 的 WAN1。依機房照片繪製。' });
+  g.userData = { fw, cs, es01 }; return g;
+}
+const apRings = [];
+function makeAP(model) {
+  const g = new THREE.Group();
+  if (model === '505') { const m = new THREE.Mesh(new THREE.BoxGeometry(.55, .08, .55), MAT.white); g.add(m); } else cyl(.32, .36, .08, MAT.white, 0, 0, 0, g, 24);
+  const led = new THREE.Mesh(new THREE.SphereGeometry(.04, 8, 6), new THREE.MeshBasicMaterial({ color: model === '505' ? 0x3ddc84 : 0x29b6ff })); led.position.set(0, -.05, .18); g.add(led);
+  const r = new THREE.Mesh(new THREE.TorusGeometry(.4, .025, 6, 32), new THREE.MeshBasicMaterial({ color: model === '505' ? 0x3ddc84 : 0x29b6ff, transparent: true, opacity: .6, depthWrite: false }));
+  r.rotation.x = Math.PI / 2; r.position.y = -.1; r.userData.noPick = true; g.add(r); apRings.push({ r, ph: Math.random() });
+  return g;
+}
+const tvCanvas = document.createElement('canvas'); tvCanvas.width = 256; tvCanvas.height = 144;
+const tvTex = new THREE.CanvasTexture(tvCanvas); tvTex.colorSpace = THREE.SRGBColorSpace;
+const tvMat = new THREE.MeshStandardMaterial({ map: tvTex, emissive: 0xffffff, emissiveMap: tvTex, emissiveIntensity: .8 });
+function makeTV() { const g = new THREE.Group(); box(1.9, 1.1, .08, MAT.dark, 0, 0, 0, g); const s = new THREE.Mesh(new THREE.PlaneGeometry(1.8, 1.0), tvMat); s.position.z = .045; g.add(s); return g; }
+function makeOutlet() { const g = new THREE.Group(); box(.16, .1, .07, MAT.outlet, 0, 0, 0, g, false); box(.04, .04, .02, MAT.cableB, .04, -.01, .04, g, false); return g; }
+
+/* ===================== People ===================== */
+function makePerson(o) {
+  const g = new THREE.Group();
+  const mS = M(o.shirt), mP = M(o.pants ?? 0x34495e), mK = M(o.skin ?? 0xf1c9a5), mH = M(o.hair ?? 0x2a1b12);
+  const hipL = new THREE.Group(); hipL.position.set(-.13, .82, 0); g.add(hipL); box(.19, .8, .21, mP, 0, -.4, 0, hipL); box(.2, .08, .32, MAT.dark, 0, -.8, .05, hipL);
+  const hipR = new THREE.Group(); hipR.position.set(.13, .82, 0); g.add(hipR); box(.19, .8, .21, mP, 0, -.4, 0, hipR); box(.2, .08, .32, MAT.dark, 0, -.8, .05, hipR);
+  box(.54, .68, .3, mS, 0, 1.16, 0, g);
+  const shL = new THREE.Group(); shL.position.set(-.35, 1.44, 0); g.add(shL); box(.14, .58, .16, mS, 0, -.27, 0, shL);
+  const hl = new THREE.Mesh(new THREE.SphereGeometry(.08, 10, 8), mK); hl.position.y = -.6; shL.add(hl);
+  const shR = new THREE.Group(); shR.position.set(.35, 1.44, 0); g.add(shR); box(.14, .58, .16, mS, 0, -.27, 0, shR);
+  const hr = new THREE.Mesh(new THREE.SphereGeometry(.08, 10, 8), mK); hr.position.y = -.6; shR.add(hr);
+  const head = new THREE.Mesh(new THREE.SphereGeometry(.21, 18, 14), mK); head.position.y = 1.74; head.castShadow = true; g.add(head);
+  const hair = new THREE.Mesh(new THREE.SphereGeometry(.225, 18, 10, 0, Math.PI * 2, 0, Math.PI * .55), mH); hair.position.y = 1.77; hair.rotation.x = -.25; g.add(hair);
+  [-.07, .07].forEach(x => { const e = new THREE.Mesh(new THREE.SphereGeometry(.025, 6, 6), MAT.chip); e.position.set(x, 1.76, .19); g.add(e); });
+  if (o.badge) box(.12, .16, .02, M(o.badge), .12, 1.3, .16, g);
+  if (o.cap) { const c = cyl(.23, .23, .1, M(o.cap), 0, 1.92, 0, g); }
+  g.scale.setScalar(o.scale ?? 1);
+  const bub = label('', 'bub'); bub.position.set(0, 2.5, 0); g.add(bub);
+  const nm = label(o.name, 'pc'); nm.position.set(0, 2.2, 0); g.add(nm);
+  Object.assign(g.userData, { hipL, hipR, shL, shR, bub, phase: Math.random() * 6, o });
+  return g;
+}
+function seat(p) { p.userData.hipL.rotation.x = p.userData.hipR.rotation.x = -Math.PI / 2; p.position.y -= .35 * (p.userData.o.scale ?? 1); p.userData.seated = true; }
+
+/* ===================== Buildings（依校園平面圖） ===================== */
+const buildings = [], ROOMS = [];
+const FH = 3.4, EX = 4.3;
+function makeBuilding(o) {
+  const g = new THREE.Group(); g.position.set(o.x, 0, o.z); g.rotation.y = o.rot; scene.add(g);
+  const D = o.D, CW = 2.2, L = o.L, h = FH - .2, wallC = M(o.color), trim = M(o.trim ?? 0xb7a993);
+  const parts = [], floors = [];
+  o.floors.forEach((list0, fi) => {
+    const list = o.rev ? list0.slice().reverse() : list0;
+    const fg = new THREE.Group(); fg.position.y = fi * FH; g.add(fg); floors.push(fg);
+    const bt = new Batch();
+    box(L, .2, D + CW, MAT.slab, 0, .1, CW / 2, fg);
+    // 外牆（下實牆 + 玻璃帶 + 上樑）
+    const back = new THREE.Group(); back.position.z = -D / 2 + .1; fg.add(back);
+    box(L, .9, .2, wallC, 0, .65, 0, back); box(L, FH - 2.7, .2, wallC, 0, 2.7 + (FH - 2.7) / 2, 0, back);
+    const bg = box(L, 1.6, .05, MAT.glass, 0, 1.9, 0, back, false); bg.userData.noPick = true;
+    // 走廊側牆
+    box(L, .8, .15, wallC, 0, .6, D / 2, fg); box(L, FH - 2.6, .15, wallC, 0, 2.6 + (FH - 2.6) / 2, D / 2, fg);
+    const fgl = box(L, 1.6, .04, MAT.glass, 0, 1.8, D / 2, fg, false); fgl.userData.noPick = true;
+    // 走廊欄杆 + 柱
+    const rail = new THREE.Group(); rail.position.z = D / 2 + CW; fg.add(rail);
+    box(L, 1.0, .18, trim, 0, .7, 0, rail);
+    for (let x = -L / 2 + .2; x <= L / 2; x += 4.1) box(.35, h, .35, wallC, x, .2 + h / 2, -.1, rail);
+    box(.2, h, D + CW, wallC, -L / 2, .2 + h / 2, CW / 2, fg); box(.2, h, D + CW, wallC, L / 2, .2 + h / 2, CW / 2, fg);
+    // rooms
+    let x = -L / 2;
+    list.forEach((spec, ri) => {
+      const [name, type, w] = spec.split('|'); const ww = +w, x0 = x, x1 = x + ww; x = x1;
+      if (ri < list.length - 1) box(.15, h, D, MAT.partition, x1, .2 + h / 2, 0, fg);
+      const r = { b: o.key, bname: o.name, name, type, x0, x1, fi, fg, D, B: null };
+      roomFill(r, fg, bt); ROOMS.push(r);
+      if (['class', 'comp', 'server', 'lab', 'lib', 'kinder'].includes(type)) { const lb = label(`${fi + 1}F ${name}`, 'room'); lb.position.set((x0 + x1) / 2, 2.9, 0); fg.add(lb); }
+    });
+    bt.flush(fg);
+    parts.push({ obj: fg, off: V(0, fi * EX, 0) }, { obj: back, off: V(0, 0, -2.6) }, { obj: rail, off: V(0, 0, 2.6) });
+  });
+  const roof = new THREE.Group(); roof.position.y = o.floors.length * FH; g.add(roof);
+  box(L + .5, .3, D + CW + .5, MAT.roof, 0, .15, CW / 2, roof);
+  box(L + .5, .6, .2, trim, 0, .55, D / 2 + CW + .25, roof); box(L + .5, .6, .2, trim, 0, .55, -D / 2 - .25, roof);
+  if (o.tank) { cyl(.8, .8, 1.4, MAT.white, L / 2 - 2, 1, -1, roof, 16); cyl(.8, .8, 1.4, MAT.white, L / 2 - 4, 1, -1, roof, 16); }
+  parts.push({ obj: roof, off: V(0, o.floors.length * EX + 4, 0) });
+  const lb = label(o.name, 'bld'); lb.position.set(0, 1.8, CW / 2); roof.add(lb);
+  pickable(roof, { title: o.name, html: o.info });
+  parts.forEach(p => p.base = p.obj.position.clone());
+  const B = { g, floors, parts, o }; buildings.push(B);
+  ROOMS.filter(r => r.b === o.key).forEach(r => r.B = B);
+  return B;
+}
+const APLIST = []; let apCount = 0;
+function roomFill(r, fg, bt) {
+  const { x0, x1, type, D } = r, cx = (x0 + x1) / 2, w = x1 - x0;
+  if (type === 'class' || type === 'kinder') {
+    box(.06, 1.1, 2.8, MAT.board, x0 + .12, 1.75, -1.2, fg, false);
+    if (type === 'class') {
+      const tv = makeTV(); tv.rotation.y = Math.PI / 2; tv.position.set(x0 + .2, 1.75, 1.9); fg.add(tv); r.tv = tv;
+      const o1 = makeOutlet(); o1.rotation.y = Math.PI / 2; o1.position.set(x0 + .12, 1.0, 3.2); fg.add(o1);
+      const o2 = makeOutlet(); o2.position.set(x1 - 1.0, .95, -D / 2 + .25); fg.add(o2);
+      pickable(o1, INFO.outlet); pickable(o2, INFO.outlet);
+      for (let cxk = x0 + 1.9; cxk < x1 - .4; cxk += 1.05) for (let z = -2.8; z <= 2.9; z += 1.4) {
+        bt.add(IG.deskTop, MAT.deskM, cxk, .72, z); bt.add(IG.deskLeg, MAT.deskM, cxk - .27, .37, z);
+        bt.add(IG.seat, MAT.chairM, cxk + .5, .44, z); bt.add(IG.sback, MAT.chairM, cxk + .72, .68, z); bt.add(IG.sleg, MAT.metal, cxk + .5, .21, z);
+        if ((Math.round(cxk * 10) + Math.round(z * 10)) % 3 !== 0) bt.add(IG.tablet, MAT.tablet, cxk, .755, z, .2);
+      }
+      bt.add(IG.deskTop, MAT.wood, x0 + 1.0, .72, -2.9, 0); bt.add(IG.deskLeg, MAT.wood, x0 + 1.0, .37, -2.9);
+      const model = apCount < 12 ? '303' : '505'; apCount++;
+      const ap = makeAP(model); ap.position.set(cx, FH - .25, 0); fg.add(ap); r.ap = ap; r.model = model;
+      APLIST.push(r);
+      pickable(ap, { title: `教室 ${r.name} 無線 AP（Aruba ${model}）`, html: apHtml(r) });
+    } else {
+      for (let i = 0; i < 4; i++) bt.add(IG.mini, M([0xffb3c1, 0xffe08a, 0xa8e6cf, 0xa0c4ff][i]), x0 + 1.8 + (i % 2) * 1.6, .22, -1.3 + Math.floor(i / 2) * 2.4);
+    }
+  } else if (type === 'comp') {
+    for (let cxk = x0 + 1.4; cxk < x1 - .5; cxk += 1.45) for (let z = -3.1; z <= 3.2; z += .8) {
+      bt.add(IG.deskTop, MAT.white, cxk, .72, z); bt.add(IG.deskLeg, MAT.white, cxk - .27, .37, z);
+      bt.add(IG.mon, MAT.dark, cxk - .15, .95, z); bt.add(IG.monS, MAT.screen, cxk - .125, .95, z);
+      bt.add(IG.tower, MAT.dark, cxk - .1, .2, z + .3); bt.add(IG.seat, MAT.chairM, cxk + .5, .44, z);
+    }
+  } else if (type === 'office') {
+    for (let cxk = x0 + 1.2; cxk < x1 - .5; cxk += 1.9) for (let z = -2.4; z <= 2.5; z += 2.2) {
+      bt.add(IG.deskTop, MAT.wood, cxk, .72, z); bt.add(IG.deskLeg, MAT.wood, cxk - .27, .37, z);
+      bt.add(IG.mon, MAT.dark, cxk - .15, .95, z); bt.add(IG.monS, MAT.screen, cxk - .125, .95, z); bt.add(IG.seat, MAT.chairM, cxk + .5, .44, z);
+    }
+  } else if (type === 'lib') {
+    for (let cxk = x0 + 1; cxk < x1 - .5; cxk += 2.2) { bt.add(IG.shelf, MAT.wood, cxk, 1.2, -2.6); bt.add(IG.book, M(0xc0392b), cxk + .12, 1.0, -2.6); bt.add(IG.book, M(0x2980b9), cxk + .12, 1.6, -2.6); }
+    for (let cxk = x0 + 1.5; cxk < x1 - 1; cxk += 3) bt.add(IG.table, MAT.wood, cxk, .38, 1.2);
+  } else if (type === 'lab') {
+    for (let cxk = x0 + 1.3; cxk < x1 - .6; cxk += 2.2) for (const z of [-1.8, 1.6]) bt.add(IG.bench, M(0x2f3a45), cxk, .45, z);
+  } else if (type === 'stair') {
+    for (let i = 0; i < 9; i++) { bt.add(IG.step, MAT.slab, x0 + .45 + i * .3, .2 + i * .17 + .085, -2.2); bt.add(IG.step, MAT.slab, x0 + .45 + i * .3, 1.73 + .2 + (8 - i) * .17 + .085 - 1.53 + 1.53, -.4); }
+  } else if (type === 'wc') {
+    for (let k = 0; k < 3; k++) bt.add(IG.stall, MAT.white, x0 + .3, 1.1, -3 + k * 1.1);
+  } else if (type === 'server') {
+    box(.7, 1.6, .7, M(0xeeeeee), x1 - .6, 1.0, -3.2, fg); // 冷氣
+  } else {
+    for (let cxk = x0 + 1.5; cxk < x1 - 1; cxk += 3) bt.add(IG.table, MAT.wood, cxk, .38, 0);
+  }
+}
+const INFO = {
+  outlet: { title: '教室資訊插座（每班 2 孔）', html: '依簡報：教室內資訊插座 <b>2 孔</b>，109 年建置。<table><tr><td>前方</td><td>黑板旁一孔，供教學電腦／電視使用</td></tr><tr><td>後方</td><td>窗台邊一孔</td></tr><tr><td>上連</td><td>Cat.6 雙絞線 → 該棟邊際交換器</td></tr><tr><td>網段</td><td>一般教室 NAT_Student 192.168.3.0/24（閘道 .254）</td></tr></table>' },
+};
+function apHtml(r) {
+  const gr = +String(r.name)[0];
+  return `<table><tr><td>位置</td><td>${r.bname} ${r.fi + 1}F 教室 ${r.name}</td></tr><tr><td>型號</td><td>Aruba ${r.model}（${r.model === '303' ? '109 年前瞻計畫建置' : '111 年數位學習精進方案建置'}）</td></tr><tr><td>網段</td><td>NAT_Grade${gr}：192.168.10${gr}.0/24（閘道 .254）</td></tr><tr><td>上連</td><td>${ES_OF[r.b]}</td></tr><tr><td>頻帶</td><td>2.4G 20MHz／12dBm；5G 80MHz／15–21dBm</td></tr><tr><td>管理</td><td>AirWave（教網中心統一管理）、Bridge mode、802.1X 認證</td></tr></table><small>303／505 實際分配到哪幾班簡報未註明，此處為示意。</small>`;
+}
+const ES_OF = { N: 'FSPS-ES05 北1F → CS swp46', S: 'FSPS-ES03 南2F樓梯間 → CS swp45', W: 'FSPS-ES04 西2F → CS swp51（光纖）', E: 'FSPS-ES02 東1F → CS swp44' };
+
+const BN = makeBuilding({ key: 'N', name: '北棟（23）', x: -5.4, z: -16.5, rot: 0, rev: false, L: 41, D: 8, color: 0xf3e6cc, tank: true,
+  info: '北棟 3 層，以一般教室為主：1F 101–103、201–204，2F 401–404 與英語、社會專科教室，3F 501–504、美術、輔導室。中間為樓梯，西側為廁所與升降梯。<br>教室 AP 與資訊插座接 <b>FSPS-ES05（北1F）</b>，上連 CS <b>swp46</b>。',
+  floors: [
+    ['廁所|wc|2.5', '103|class|5', '102|class|5', '101|class|5', '204|class|5', '樓梯|stair|3.5', '203|class|5', '202|class|5', '201|class|5'],
+    ['廁所|wc|2.5', '英語教室|other|5', '英語二|other|5', '社會二|other|5', '404|class|5', '樓梯|stair|3.5', '403|class|5', '402|class|5', '401|class|5'],
+    ['廁所|wc|2.5', '美術教室|other|5', '輔導室|office|5', '社會教室|other|5', '504|class|5', '樓梯|stair|3.5', '503|class|5', '502|class|5', '501|class|5'],
+  ] });
+const BE = makeBuilding({ key: 'E', name: '東棟（行政・電腦教室）', x: 23.6, z: -2.2, rot: -Math.PI / 2, rev: false, L: 33, D: 8, color: 0xeedcc4,
+  info: '東棟 3 層：1F 校長室、學務處、總務處、健康中心、人事室；2F 資源班、圖書室；3F 數位學習教室、電腦教室、視聽教室與<b>網路機房</b>。<br>機房內有 FortiGate 80E、骨幹交換器 FSPS-CS、FSPS-ES01；1F 有 FSPS-ES02（行政網段）。',
+  floors: [
+    ['廁所|wc|2.5', '健康中心|office|5', '人事室|office|3.5', '校長室|office|5', '樓梯|stair|3.5', '學務處|office|5', '總務處|office|8.5'],
+    ['廁所|wc|2.5', '資源班一|other|7', '資源班二|other|7', '樓梯|stair|3.5', '圖書室|lib|13'],
+    ['廁所|wc|2.5', '數位學習教室|comp|6', '電腦教室|comp|7', '網路機房|server|3', '樓梯|stair|3.5', '視聽教室|other|11'],
+  ] });
+const BS = makeBuilding({ key: 'S', name: '南棟（16）', x: 2, z: 12.2, rot: Math.PI, rev: true, L: 24, D: 8, color: 0xf0e2c8,
+  info: '南棟 3 層：2F 301–303，3F 601–604，另有活動室、閱讀室、課後班與會議室。<br>教室接 <b>FSPS-ES03（南2F樓梯間）</b>，上連 CS <b>swp45</b>。',
+  floors: [
+    ['會議室|other|4.5', '課後班四|other|5', '課後班三|other|5', '會議室二|other|5', '樓梯|stair|4.5'],
+    ['活動室・閱讀室|other|4.5', '303|class|5', '302|class|5', '301|class|5', '樓梯|stair|4.5'],
+    ['活動室|other|4.5', '604|class|5', '603|class|5', '602|class|5', '601|class|4.5'],
+  ] });
+const BW = makeBuilding({ key: 'W', name: '西棟（10・專科教室）', x: -26.4, z: 2.6, rot: Math.PI / 2, rev: true, L: 23, D: 8, color: 0xe7e0cf,
+  info: '西棟 3 層：自然教室一～四、音樂教室、多功能教室、體育室、體適能教室、儲藏室等。<br>2F 自然教室機櫃內為 <b>FSPS-ES04</b>，以<b>光纖</b>連到東3F電腦教室機櫃（CS swp51）。',
+  floors: [
+    ['儲藏室|other|4.6', '多功能教室|other|4.6', '自然一|lab|4.6', '體育室|other|4.6', '柑仔店|other|4.6'],
+    ['體適能教室|other|4.6', '音樂教室|other|4.6', '自然三|lab|4.6', '自然二|lab|4.6', '樓梯|stair|4.6'],
+    ['自然四|lab|4.6', '專科教室|other|4.6', '專科教室|other|4.6', '專科教室|other|4.6', '樓梯|stair|4.6'],
+  ] });
+const BK = makeBuilding({ key: 'K', name: '新棟・復興非營利幼兒園', x: -19.8, z: 20.2, rot: Math.PI, rev: true, L: 15.6, D: 6.6, color: 0xfbe3d6, trim: 0xd98b6c,
+  info: '新棟（6）為復興非營利幼兒園，教室 101–302。平面圖未標示其網路設備，模型中不接校園網路。',
+  floors: [['教室101|kinder|5.6', '教室102|kinder|5.6', '廚房|other|4.4'], ['教室201|kinder|5.6', '教室202|kinder|5.6', '廁所|wc|4.4'], ['教室301|kinder|5.6', '教室302|kinder|5.6', '廁所|wc|4.4']] });
+
+const room = (b, fi, name) => ROOMS.find(r => r.b === b && r.fi === fi && r.name === name);
+
+/* ===================== Network devices ===================== */
+const srv = room('E', 2, '網路機房');
+const core = coreCabinet(); core.position.set((srv.x0 + srv.x1) / 2, 1.55, -4 + .7); srv.fg.add(core);
+const { fw, cs, es01 } = core.userData;
+pickable(core, { title: '東3F機房 網路機櫃', html: '依機房照片繪製：淺灰色壁掛機櫃，上方為中華電信光纖終端箱；櫃內由上而下為 <b>FortiGate 80E</b>、<b>FSPS-CS</b>、配線架、<b>FSPS-ES01</b>。黃色為光纖跳線（往西棟2F自然教室機櫃），淺藍為 Cat.6 跳線。<table><tr><td>建置年份</td><td>109 年</td></tr><tr><td>至邊際線材</td><td>Cat.6 雙絞線／1G</td></tr></table>' });
+const INFO2 = {
+  fw: { title: '出口閘道器 FortiGate 80E（東3F機房）', html: '學校網路的大門，也是各 VLAN 的閘道。<table><tr><td>WAN1</td><td>中華電信／觀昇線路 → 縣網（500 Mbps）</td></tr><tr><td>Port1-2</td><td>→ CS Port1（虛擬網段，Trunk-To-CoreSwitch）</td></tr><tr><td>WAN2</td><td>→ CS Port3（真實網段）</td></tr><tr><td>管理重點</td><td>網路變慢時看 WAN1 流量儀表板；內對外流量異常放大且持續 5 分鐘以上需回報縣網</td></tr><tr><td>簡報提醒</td><td>進階保固、韌體與授權 2025/01/06 到期，需展延</td></tr></table>' },
+  cs: { title: '骨幹交換器 FSPS-CS（東3F機房）', html: 'Zyxel XGS2210-52（韌體 V4.50），全校匯集中心。<table><tr><td>swp00</td><td>↑ FortiGate Port1-2（Trunk）</td></tr><tr><td>swp43</td><td>→ FSPS-ES01 東3F機房</td></tr><tr><td>swp44</td><td>→ FSPS-ES02 東1F</td></tr><tr><td>swp45</td><td>→ FSPS-ES03 南2F樓梯間</td></tr><tr><td>swp46</td><td>→ FSPS-ES05 北1F</td></tr><tr><td>swp51</td><td>→ FSPS-ES04 西2F（SFP 光纖）</td></tr></table><small>swp 編號依 N-Cloud 架構圖。</small>' },
+  es01: { title: '邊際交換器 FSPS-ES01（東3F機房）', html: '與 CS 同機櫃，接東棟 3F 電腦教室與數位學習教室。<table><tr><td>網段</td><td>電腦教室 NAT_Teach 192.168.20.0/24（閘道 .254）</td></tr><tr><td>上連</td><td>CS swp43</td></tr></table>' },
+  es02: { title: '邊際交換器 FSPS-ES02（東1F）', html: '接東棟 1F 行政處室電腦與東棟其他樓層。<table><tr><td>網段</td><td>行政 NAT_Admin 192.168.1.0/24</td></tr><tr><td>上連</td><td>CS swp44（Cat.6 1G）</td></tr></table>' },
+  es03: { title: '邊際交換器 FSPS-ES03（南2F樓梯間）', html: '接南棟 301–303、601–604 等教室的 AP 與資訊插座。<table><tr><td>上連</td><td>CS swp45（Cat.6 1G）</td></tr></table>' },
+  es04: { title: '邊際交換器 FSPS-ES04（西2F 自然教室機櫃）', html: '機房照片的標籤寫著「東棟 3F-電腦教室機櫃 ～ 西棟 2F-自然教室機櫃」，兩地以<b>光纖</b>相連。<table><tr><td>上連</td><td>CS swp51（SFP 光纖）</td></tr><tr><td>下接</td><td>西棟自然、音樂、專科教室</td></tr></table>' },
+  es05: { title: '邊際交換器 FSPS-ES05（北1F）', html: '接北棟 1F–3F 共 15 間班級教室的 AP 與資訊插座。<table><tr><td>上連</td><td>CS swp46（Cat.6 1G）</td></tr></table>' },
+};
+pickable(fw, INFO2.fw); pickable(cs, INFO2.cs); pickable(es01, INFO2.es01);
+function placeCab(r, info, lblText, z = -4 + .5) {
+  const c = lightCabinet(); c.position.set((r.x0 + r.x1) / 2, 2.1, z); r.fg.add(c); pickable(c, info);
+  const l = label(lblText, 'dev rl'); l.position.set(0, 1.0, .4); c.add(l); c.userData.dev.userData.lbl = l; return c;
+}
+const cabES02 = placeCab(room('E', 0, '總務處'), INFO2.es02, 'FSPS-ES02<br><small>東1F</small>');
+const cabES03 = placeCab(room('S', 1, '樓梯'), INFO2.es03, 'FSPS-ES03<br><small>南2F樓梯間</small>');
+const cabES04 = placeCab(room('W', 1, '自然三'), INFO2.es04, 'FSPS-ES04<br><small>西2F 自然教室</small>');
+const cabES05 = placeCab(room('N', 0, '201'), INFO2.es05, 'FSPS-ES05<br><small>北1F</small>');
+{ let l = label('🛡 FortiGate 80E', 'dev'); l.position.set(-2.2, 1.0, .6); core.add(l);
+  l = label('FSPS-CS 骨幹交換器<br><small>XGS2210-52</small>', 'dev rl'); l.position.set(2.6, .55, .6); core.add(l); cs.userData.lbl = l;
+  l = label('FSPS-ES01', 'dev rl'); l.position.set(2.2, -.15, .6); core.add(l); es01.userData.lbl = l;
+  l = label('東3F 網路機房', 'bld'); l.position.set(0, 2.3, .4); core.add(l); }
+// 機房內 UPS 與 N-Cloud 螢幕
+box(.5, .8, .6, MAT.dark, srv.x0 + .5, .6, 2.6, srv.fg);
+// 電腦教室前方監控螢幕
+const monitors = [];
+function makeMonitor(parent, x, y, z, ry, kind, w = 1.8, h = 1.0) {
+  const c = document.createElement('canvas'); c.width = 512; c.height = Math.round(512 * h / w);
+  const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace;
+  const g = new THREE.Group(); g.position.set(x, y, z); g.rotation.y = ry; parent.add(g);
+  box(w + .1, h + .1, .08, MAT.dark, 0, 0, 0, g);
+  const s = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshStandardMaterial({ map: tex, emissive: 0xffffff, emissiveMap: tex, emissiveIntensity: .9 })); s.position.z = .045; g.add(s);
+  const mon = { c, ctx: c.getContext('2d'), tex, kind, g }; monitors.push(mon); return mon;
+}
+const compR = room('E', 2, '電腦教室');
+const monInfo = { title: 'N-Cloud 監控螢幕（電腦教室前方）', html: '呈現簡報第 24 頁 N-Cloud Dashboard 的重點：<b>設備健康度</b>、<b>無線 AP 健康度</b>、<b>流量監看</b>。右上角儀表板有完整 6 項功能。' };
+[['wan', -2.3], ['topo', 0], ['ap', 2.3]].forEach(([k, z]) => { const m = makeMonitor(compR.fg, compR.x0 + .2, 2.15, z, Math.PI / 2, k, 2.1, 1.15); pickable(m.g, monInfo); });
+
+/* ===================== Network graph ===================== */
+const nodes = {}, links = [];
+const addNode = (id, obj, dev) => (nodes[id] = { id, obj, dev, adj: [] });
+addNode('CLOUD', cloud); addNode('FW', fw, fw); addNode('CS', cs, cs);
+addNode('ES01', es01, es01); addNode('ES02', cabES02, cabES02.userData.dev); addNode('ES03', cabES03, cabES03.userData.dev); addNode('ES04', cabES04, cabES04.userData.dev); addNode('ES05', cabES05, cabES05.userData.dev);
+const KIND = { wan: { r: .2, c: 0xff7a1a, h: .1 }, trunk: { r: .1, c: 0xff9d3b, h: .9 }, copper: { r: .12, c: 0x6f7b8a, h: .28 }, fiber: { r: .13, c: 0xffd23f, h: .28 }, leaf: { r: .035, c: 0xb8c4d0, h: .22 } };
+const linkMat = {}; Object.entries(KIND).forEach(([k, v]) => linkMat[k] = new THREE.MeshStandardMaterial({ color: v.c, roughness: .5, emissive: v.c, emissiveIntensity: k === 'leaf' ? 0 : .25 }));
+function link(a, b, kind, text, cls = 'link') { const L = { a: nodes[a], b: nodes[b], kind, text, cls }; nodes[a].adj.push({ id: b, L }); nodes[b].adj.push({ id: a, L }); links.push(L); return L; }
+link('CLOUD', 'FW', 'wan', 'WAN1・中華電信／觀昇 500 Mbps', 'link wan');
+link('FW', 'CS', 'trunk', 'Port1-2 → CS Port1（Trunk）');
+link('CS', 'ES01', 'copper', 'swp43');
+link('CS', 'ES02', 'copper', 'swp44・Cat.6 1G');
+link('CS', 'ES03', 'copper', 'swp45・Cat.6 1G');
+link('CS', 'ES05', 'copper', 'swp46・Cat.6 1G');
+link('CS', 'ES04', 'fiber', 'swp51・光纖', 'link fib');
+// VLANs (學校網段)
+const VL = {
+  admin: { n: 'NAT_Admin 行政', net: '192.168.1.0/24', c: 0xff6b6b }, teach: { n: 'NAT_Teach 電腦教室', net: '192.168.20.0/24', c: 0x4dd2ff },
+  student: { n: 'NAT_Student 一般教室', net: '192.168.3.0/24', c: 0x9cff57 },
+};
+const GC = [0, 0xff9ff3, 0xffd23f, 0x00e0b0, 0xc58bff, 0x38e1ff, 0xff8c42];
+for (let g = 1; g <= 6; g++) VL['g' + g] = { n: `NAT_Grade${g} ${g}年級無線`, net: `192.168.10${g}.0/24`, c: GC[g] };
+const leaves = [];
+const ESN = { N: 'ES05', S: 'ES03', W: 'ES04', E: 'ES02' };
+APLIST.forEach(r => { const id = 'AP-' + r.name; addNode(id, r.ap); link(ESN[r.b], id, 'leaf'); leaves.push({ id, vlan: 'g' + String(r.name)[0], name: `教室 ${r.name}` }); });
+// wired leaves
+function wired(id, r, es, vlan, nm) { const anchor = new THREE.Object3D(); anchor.position.set((r.x0 + r.x1) / 2, 1.2, 0); r.fg.add(anchor); addNode(id, anchor); link(es, id, 'leaf'); leaves.push({ id, vlan, name: nm }); }
+wired('PC-電腦教室', room('E', 2, '電腦教室'), 'ES01', 'teach', '電腦教室');
+wired('PC-數位學習', room('E', 2, '數位學習教室'), 'ES01', 'teach', '數位學習教室');
+wired('PC-學務處', room('E', 0, '學務處'), 'ES02', 'admin', '學務處');
+wired('PC-總務處', room('E', 0, '總務處'), 'ES02', 'admin', '總務處');
+wired('PC-校長室', room('E', 0, '校長室'), 'ES02', 'admin', '校長室');
+wired('PC-圖書室', room('E', 1, '圖書室'), 'ES02', 'student', '圖書室');
+wired('PC-自然三', room('W', 1, '自然三'), 'ES04', 'student', '自然三');
+wired('PC-音樂教室', room('W', 1, '音樂教室'), 'ES04', 'student', '音樂教室');
+wired('TV-501', room('N', 2, '501'), 'ES05', 'student', '501 教學電視');
+wired('TV-302', room('S', 1, '302'), 'ES03', 'student', '302 教學電視');
+
+const tA = V(), tB = V();
+function buildLink(L) {
+  L.a.obj.getWorldPosition(tA); L.b.obj.getWorldPosition(tB);
+  const pa = tA.clone(), pb = tB.clone(); if (L.a.id === 'CLOUD') pa.y -= 3;
+  const d = pa.distanceTo(pb), k = KIND[L.kind];
+  const mid = pa.clone().add(pb).multiplyScalar(.5); mid.y = Math.max(pa.y, pb.y) + d * k.h + (L.kind === 'trunk' ? 1.2 : .5);
+  L.curve = new THREE.QuadraticBezierCurve3(pa, mid, pb); L.len = L.curve.getLength();
+  const geo = new THREE.TubeGeometry(L.curve, L.kind === 'leaf' ? 16 : 48, k.r, 6, false);
+  if (L.mesh) { L.mesh.geometry.dispose(); L.mesh.geometry = geo; } else { L.mesh = new THREE.Mesh(geo, linkMat[L.kind]); L.mesh.castShadow = L.kind !== 'leaf'; scene.add(L.mesh); }
+  if (L.text) { if (!L.lbl) { L.lbl = label(L.text, L.cls); scene.add(L.lbl); } L.lbl.position.copy(L.curve.getPoint(.5)); }
+}
+function updateLinks() { scene.updateMatrixWorld(true); links.forEach(buildLink); }
+updateLinks();
+function routeTo(dst) {
+  const prev = { CLOUD: null }, q = ['CLOUD'];
+  while (q.length) { const id = q.shift(); if (id === dst) break; for (const e of nodes[id].adj) if (!(e.id in prev)) { prev[e.id] = { from: id, L: e.L }; q.push(e.id); } }
+  const segs = []; let cur = dst; while (prev[cur]) { const p = prev[cur]; segs.unshift({ L: p.L, fwd: p.L.a.id === p.from, to: cur }); cur = p.from; } return segs;
+}
+const routes = {}; leaves.forEach(l => routes[l.id] = routeTo(l.id));
+
+/* packets */
+const packets = [], pktGeo = new THREE.SphereGeometry(.28, 10, 8), pktGeoBig = new THREE.SphereGeometry(.5, 14, 10), pktMats = {};
+const pktMat = c => pktMats[c] || (pktMats[c] = new THREE.MeshBasicMaterial({ color: c }));
+const stats = { down: 0, up: 0, vlan: {}, leaf: {} };
+function spawnPacket(leafId, up, color, big = false) {
+  const r = routes[leafId]; if (!r) return;
+  const segs = up ? r.slice().reverse().map(s => ({ L: s.L, fwd: !s.fwd, to: s.fwd ? s.L.a.id : s.L.b.id })) : r;
+  const m = new THREE.Mesh(big ? pktGeoBig : pktGeo, pktMat(color)); scene.add(m);
+  packets.push({ m, segs, i: 0, t: 0, speed: big ? 15 : 18 + Math.random() * 9, up, leafId });
+}
+function updatePackets(dt) {
+  for (let k = packets.length - 1; k >= 0; k--) {
+    const p = packets[k], s = p.segs[p.i]; p.t += dt * p.speed / s.L.len;
+    if (p.t >= 1) {
+      const n = nodes[s.to]; if (n?.dev?.userData.panel) n.dev.userData.panel.act = Math.min(1, n.dev.userData.panel.act + .15);
+      p.i++; p.t = 0;
+      if (p.i >= p.segs.length) { scene.remove(p.m); packets.splice(k, 1); if (p.up) stats.up++; else stats.down++; stats.leaf[p.leafId] = (stats.leaf[p.leafId] || 0) + 1; continue; }
+    }
+    const S = p.segs[p.i]; S.L.curve.getPoint(S.fwd ? p.t : 1 - p.t, p.m.position);
+  }
+}
+let spawnAcc = 0, anomaly = null;
+function trafficTick(dt) {
+  spawnAcc += dt; const rate = isMobile ? .14 : .085;
+  while (spawnAcc > rate) {
+    spawnAcc -= rate; if (packets.length > (isMobile ? 70 : 130)) continue;
+    const l = leaves[Math.floor(Math.random() * leaves.length)];
+    spawnPacket(l.id, Math.random() < .35, VL[l.vlan].c); stats.vlan[l.vlan] = (stats.vlan[l.vlan] || 0) + 1;
+  }
+  if (anomaly && Math.random() < dt * 14) spawnPacket(anomaly.leaf, true, 0xff2020, true);
+}
+
+/* ===================== People ===================== */
+const PEOPLE = [];
+function addPerson(o, parent, x, z, ry, seated = false) { const p = makePerson(o); p.position.set(x, parent === scene ? 0 : .2, z); p.rotation.y = ry; parent.add(p); if (seated) seat(p); return p; }
+const admin = addPerson({ name: '網管老師', shirt: 0x2e86de, pants: 0x2c3e50, badge: 0xffffff }, srv.fg, (srv.x0 + srv.x1) / 2 + .3, -1.4, Math.PI);
+const r501 = room('N', 2, '501'), r201 = room('N', 0, '201'), r302 = room('S', 1, '302'), r103 = room('N', 0, '103');
+const teacher = addPerson({ name: '導師（501）', shirt: 0x8e44ad, pants: 0x2d3436, badge: 0xffffff }, r501.fg, r501.x0 + 1.0, 1.0, Math.PI / 2);
+const kid1 = addPerson({ name: '學生（201）', shirt: 0xff6b9a, scale: .78, hair: 0x3a2412 }, r201.fg, r201.x0 + 2.45, -1.4, -Math.PI / 2, true);
+const kid2 = addPerson({ name: '學生（302）', shirt: 0x27ae60, scale: .8 }, r302.fg, r302.x0 + 2.45, 0, -Math.PI / 2, true);
+const kid3 = addPerson({ name: '學生（103）', shirt: 0xf39c12, scale: .74 }, r103.fg, r103.x0 + 3.5, 1.4, -Math.PI / 2, true);
+const rOff = room('E', 0, '學務處');
+const clerk = addPerson({ name: '學務處老師', shirt: 0xe67e22, pants: 0x3b3b3b, hair: 0x5a3825 }, rOff.fg, rOff.x0 + 1.7, -.2, -Math.PI / 2, true);
+const rComp = room('E', 2, '電腦教室');
+const kid4 = addPerson({ name: '電腦課學生', shirt: 0x3498db, scale: .8 }, rComp.fg, rComp.x0 + 1.9, .9, -Math.PI / 2, true);
+const ovalPts = []; for (let i = 0; i < 24; i++) { const a = i / 24 * Math.PI * 2; ovalPts.push([-41.4 + Math.cos(a) * 7.6, 1.5 + Math.sin(a) * 15.6]); }
+const walkers = [
+  { p: makePerson({ name: '學生（中庭）', shirt: 0xf1c40f, pants: 0x1f3a93, scale: .8 }), path: [[-16, -7], [12, -7], [12, 3], [-16, 3]], sp: 1.7 },
+  { p: makePerson({ name: '跑步的學生', shirt: 0xe74c3c, pants: 0x2c3e50, scale: .78, cap: 0x2266cc }), path: ovalPts, sp: 4.2 },
+  { p: makePerson({ name: '巡堂老師', shirt: 0x16a085, pants: 0x4a4a4a, hair: 0x6b4226 }), path: [[30, -18], [30, 14], [40, 14], [40, -18]], sp: 1.6 },
+  { p: makePerson({ name: '學生（下課）', shirt: 0x9b59b6, scale: .76 }), path: [[-14, -6], [4, 2], [12, -6], [-6, 2]], sp: 1.9 },
+];
+walkers.forEach(w => { w.p.position.set(w.path[0][0], 0, w.path[0][1]); w.i = 1; scene.add(w.p); });
+PEOPLE.push(
+  { p: admin, all: true, say: '我用 <b>FSPS N-Cloud</b> 看設備健康度、AP 狀態、流量和告警；網路變慢就看 FortiGate 的 <b>WAN1</b> 流量。', info: { title: '網管老師', html: '簡報第 24 頁列出 N-Cloud 6 項常用功能：<table><tr><td>1</td><td>設備健康度（設備資產樹狀圖）</td></tr><tr><td>2</td><td>無線 AP 健康度</td></tr><tr><td>3</td><td>流量監看（Flow 報表）</td></tr><tr><td>4</td><td>每日上傳下載 Top N</td></tr><tr><td>5</td><td>防火牆高風險事件監控阻擋</td></tr><tr><td>6</td><td>設備異常告警明細</td></tr></table>' } },
+  { p: teacher, leaf: 'TV-501', say: '我用黑板旁的<b>資訊插座</b>接教學電腦，播放影片給全班看！', info: { title: '501 導師', html: '每間教室有 2 孔資訊插座（黑板旁、窗台邊）。有線走 NAT_Student 192.168.3.0/24，經 FSPS-ES05 → CS swp46 → FortiGate → 縣網。' } },
+  { p: kid1, leaf: 'AP-201', say: '我的 <b>Surface Go 3</b> 連教室 AP，走二年級網段 192.168.102.x！', info: { title: '201 學生', html: '全校 124 臺 Surface Go 3。平板經教室 Aruba AP（802.1X 認證）連到 NAT_Grade2：192.168.102.0/24。' } },
+  { p: kid2, leaf: 'AP-302', say: '南棟的 AP 接到 <b>南2F樓梯間的 ES03</b>。', info: { title: '302 學生', html: '南棟教室 → FSPS-ES03（南2F樓梯間）→ CS swp45。三年級網段 NAT_Grade3：192.168.103.0/24。' } },
+  { p: kid3, leaf: 'AP-103', say: '一年級也有班班 AP，上課查資料好快！', info: { title: '103 學生', html: '北棟 1F 教室 → FSPS-ES05（北1F）→ CS swp46。一年級網段 NAT_Grade1：192.168.101.0/24。' } },
+  { p: clerk, leaf: 'PC-學務處', say: '行政電腦屬於 <b>NAT_Admin</b> 網段，接東1F 的 <b>ES02</b>。', info: { title: '學務處老師', html: '行政辦公室網段 NAT_Admin：192.168.1.0/24。路徑：學務處電腦 → FSPS-ES02 → CS swp44 → FortiGate → 縣網。' } },
+  { p: kid4, leaf: 'PC-電腦教室', say: '電腦教室在東3F，就在<b>網路機房</b>旁邊，接 <b>ES01</b>。', info: { title: '電腦課學生', html: '電腦教室網段 computer_classroom（NAT_Teach）：192.168.20.0/24，閘道 192.168.20.254。' } },
+  { p: walkers[0].p, leaf: 'AP-404', say: '下課走在中庭，四周的教室都有 AP。', info: { title: '中庭的學生', html: '中庭被北、東、南、西四棟建築包圍，訊號來自各棟走廊側教室的 AP。' } },
+  { p: walkers[1].p, leaf: 'AP-601', say: '運動場離教室比較遠，Wi-Fi 會比較弱喔！', info: { title: '跑步的學生', html: '戶外沒有 AP，訊號來自最近的教室，強度會變弱。5 GHz 速度快但穿牆差，2.4 GHz 傳得遠但較擁擠。' } },
+  { p: walkers[2].p, leaf: 'PC-校長室', say: '我巡堂經過東棟，行政處室都在 1F。', info: { title: '巡堂老師', html: '東棟 1F：校長室、學務處、總務處、健康中心、人事室，接 FSPS-ES02。' } },
+  { p: walkers[3].p, leaf: 'AP-503', say: '我要去北棟 3F 的 503 上課！', info: { title: '下課的學生', html: '北棟 3F：501–504 為五年級，NAT_Grade5：192.168.105.0/24。' } },
+);
+PEOPLE.forEach(o => pickable(o.p, { ...o.info, onPick: () => personTalk(o) }));
+function personTalk(o) {
+  const u = o.p.userData; u.busy = 4;
+  const b = u.bub.element; b.innerHTML = o.say; b.classList.add('on'); clearTimeout(u.bt); u.bt = setTimeout(() => b.classList.remove('on'), 5500);
+  if (!u.seated) gsap.timeline().to(u.shR.rotation, { z: 2.6, x: 0, duration: .3 }).to(u.shR.rotation, { z: 2.2, duration: .2, yoyo: true, repeat: 5 }).to(u.shR.rotation, { z: 0, duration: .3 });
+  else gsap.timeline().to(u.shR.rotation, { x: -2.6, duration: .3 }).to(u.shR.rotation, { x: -2.2, duration: .2, yoyo: true, repeat: 5 }).to(u.shR.rotation, { x: -.9, duration: .3 });
+  const y0 = o.p.position.y; gsap.fromTo(o.p.position, { y: y0 }, { y: y0 + .3, duration: .18, yoyo: true, repeat: 1 });
+  sfx('hi');
+  const ids = o.all ? leaves.map(l => l.id).filter((_, i) => i % 2 === 0) : [o.leaf];
+  ids.forEach((id, i) => setTimeout(() => { spawnPacket(id, true, 0xff2bd6, true); setTimeout(() => spawnPacket(id, false, 0xff2bd6, true), 900); }, i * 110));
+  log(`${o.info.title}：${o.all ? 'N-Cloud 巡檢全校設備' : leaves.find(l => l.id === o.leaf)?.name + ' ⇄ 縣網'}`);
+}
+
+/* ===================== Big switch teardown ===================== */
+const SWP = V(-22, 0, 44);
+const swStage = new THREE.Group(); swStage.position.copy(SWP); scene.add(swStage);
+const stageBase = cyl(9, 9.4, .4, M(0x2b3446, { m: .3, r: .5 }), 0, .2, 0, swStage, 48);
+{ const r = new THREE.Mesh(new THREE.TorusGeometry(9.05, .12, 8, 72), M(0xffcf33, { x: { emissive: 0xffcf33, emissiveIntensity: .6 } })); r.rotation.x = Math.PI / 2; r.position.y = .4; swStage.add(r); }
+{ const l = label('🔧 交換器結構拆解台<br><small>Zyxel XGS2210-52（FSPS-CS／ES 同型號）</small>', 'bld'); l.position.set(0, 7.8, -2); swStage.add(l); }
+const bigSw = new THREE.Group(); bigSw.position.y = 1.0; swStage.add(bigSw);
+const swParts = [];
+function part(name, obj, off, desc) {
+  obj.userData.base = obj.position.clone(); const p = { name, obj, off, desc }; swParts.push(p);
+  obj.updateMatrixWorld(true); const bb = new THREE.Box3().setFromObject(obj), cc = bb.getCenter(V());
+  const l = label(name, 'part'); l.position.set(cc.x, bb.max.y + .35, cc.z); obj.add(l); bigSw.add(obj);
+  pickable(obj, { title: name, html: desc, onPick: () => selectPart(p) }); return p;
+}
+const chassisM = M(0x3a3f47, { m: .7, r: .35 });
+{ const g = new THREE.Group(); box(9, .08, 5, chassisM, 0, .04, 0, g); box(.06, .8, 5, chassisM, -4.47, .44, 0, g); box(.06, .8, 5, chassisM, 4.47, .44, 0, g); box(9, .8, .06, chassisM, 0, .44, -2.47, g);
+  part('底座機殼', g, V(0, -1.4, 0), '金屬底座與側板，固定主機板，兩側可裝機架耳鎖在 19 吋機櫃上，並提供接地與電磁屏蔽。'); }
+{ const g = new THREE.Group(); box(8.6, .06, 4.6, MAT.green, 0, .15, 0, g); for (let k = 0; k < 14; k++) box(.02, .005, 3.8, MAT.gold, -3.8 + k * .55, .185, 0, g);
+  part('主機板 PCB', g, V(0, .6, 0), '多層印刷電路板，用銅線路把連接埠、PHY、交換晶片、CPU、記憶體與電源連在一起。'); }
+{ const g = new THREE.Group(); for (let i = 0; i < 6; i++) box(.55, .08, .55, MAT.chip, -3.2 + i * 1.15, .23, 1.35, g);
+  part('PHY 實體層晶片', g, V(0, 2.0, 1.2), '每顆 PHY 負責多個埠：把網路線上的電訊號 ↔ 數位位元（編碼／解碼），並自動協商連線速度。'); }
+{ const g = new THREE.Group(); box(1.1, .1, 1.1, MAT.chip, 0, .24, -.4, g); box(.7, .02, .7, MAT.metal, 0, .3, -.4, g);
+  part('交換晶片 ASIC', g, V(0, 2.9, -.3), '交換器的「大腦」：用硬體查 <b>MAC 位址表</b>，瞬間決定訊框從哪個埠送出，所有埠可同時線速轉送。');
+  const hs = new THREE.Group(); for (let k = 0; k < 9; k++) box(.05, .45, 1.1, MAT.metal, -.5 + k * .125, .55, -.4, hs); box(1.15, .05, 1.15, MAT.metal, 0, .33, -.4, hs);
+  part('散熱片', hs, V(0, 4.3, -.3), '鋁製鰭片增加散熱面積，把 ASIC 的熱帶走，再由風扇排出。'); }
+{ const g = new THREE.Group(); box(.6, .08, .6, MAT.chip, -2.6, .23, -1.1, g); box(.3, .02, .3, MAT.metal, -2.6, .28, -1.1, g);
+  part('管理 CPU', g, V(-1, 2.4, -.6), '執行交換器作業系統（如 V4.50 韌體）：網頁／CLI 管理、SNMP（讓 N-Cloud 監看）、VLAN、STP、Loop Guard 等。'); }
+{ const g = new THREE.Group(); for (let i = 0; i < 3; i++) box(.9, .06, .3, MAT.chip, -1.4, .22, -1.4 + i * .4, g);
+  part('記憶體 RAM／Flash', g, V(-1.6, 1.8, -1.6), 'RAM 放執行中的 MAC 表與狀態；Flash 放韌體與設定檔。'); }
+{ const g = new THREE.Group(); box(1.8, .62, 2.2, M(0xb9c0c8, { m: .8, r: .3 }), 3.3, .5, -1.25, g); for (let k = 0; k < 8; k++) box(.02, .5, .02, MAT.dark, 2.5 + k * .22, .5, -.14, g); box(.6, .3, .02, M(0xffcf33), 3.3, .55, -.13, g);
+  part('電源供應器 PSU', g, V(1.8, 1.8, -2.2), '把 100～240V 交流電轉成主機板要用的直流電（12V／3.3V）。'); }
+const fanBlades = [];
+{ const g = new THREE.Group();
+  [-1.6, 1.0].forEach(x => { box(.9, .75, .2, MAT.dark, x, .45, -2.2, g); const b = new THREE.Group(); b.position.set(x, .45, -2.08);
+    for (let k = 0; k < 5; k++) { const bl = box(.08, .32, .02, M(0x555b66), 0, .17, 0); const pv = new THREE.Group(); pv.rotation.z = k * Math.PI * 2 / 5; pv.add(bl); bl.rotation.y = .5; b.add(pv); }
+    g.add(b); fanBlades.push(b); });
+  part('散熱風扇', g, V(0, 1.4, -3.2), '把熱空氣排出。機房照片中的壁掛櫃上下都有通風孔，要保持通風、定期清灰塵。'); }
+{ const g = new THREE.Group(); box(6.9, .5, .7, MAT.metal, -.5, .45, 2.05, g);
+  const pm = new THREE.InstancedMesh(new THREE.BoxGeometry(.2, .16, .3), MAT.chip, 48); const mt = new THREE.Matrix4();
+  for (let i = 0; i < 48; i++) { const c = Math.floor(i / 2), r = i % 2; mt.setPosition(-3.75 + c * .27 + Math.floor(c / 6) * .04, .35 + r * .2, 2.28); pm.setMatrixAt(i, mt); } g.add(pm);
+  part('RJ45 連接埠模組', g, V(0, 1.2, 2.6), '48 個 1G 銅纜埠（N-Cloud 稱 swp00–swp47），內含網路變壓器做電氣隔離。學校至邊際線材為 Cat.6，最長 100 公尺。'); }
+{ const g = new THREE.Group(); for (let i = 0; i < 4; i++) box(.42, .2, .8, MAT.metal, 3.35 + (i % 2) * .5, .32 + Math.floor(i / 2) * .24, 2.0, g);
+  part('SFP+ 光纖插槽', g, V(1.4, 1.6, 2.6), '4 個 SFP+ 插槽（swp48–swp51）。學校 CS 的 <b>swp51</b> 用光纖連到西棟 2F 的 ES04。'); }
+{ const g = new THREE.Group(); box(.38, .16, 1.2, MAT.metal, 3.35, .32, 2.9, g); box(.3, .1, .2, M(0x2f6bff), 3.35, .32, 3.55, g);
+  const fc = new THREE.CatmullRomCurve3([V(3.35, .32, 3.6), V(3.35, .32, 4.4), V(3.0, .2, 5.4), V(2.2, .1, 6)]); g.add(new THREE.Mesh(new THREE.TubeGeometry(fc, 20, .05, 6), fiberM));
+  part('SFP 光纖模組', g, V(2.4, .9, 2.4), '可插拔光纖收發器，把電訊號轉成光。機房照片中的黃色線就是單模光纖跳線。兩端模組類型（多模／單模）要一致。'); }
+const bigPanel = makePanel('switch', 2048, 200);
+{ const g = new THREE.Group(); const fm = new THREE.MeshStandardMaterial({ map: bigPanel.tex, emissive: 0xffffff, emissiveMap: bigPanel.tex, emissiveIntensity: .35, roughness: .5 });
+  const m = new THREE.Mesh(new THREE.BoxGeometry(9, .86, .08), [chassisM, chassisM, chassisM, chassisM, fm, chassisM]); m.position.set(0, .45, 2.52); m.castShadow = true; g.add(m);
+  part('前面板與燈號', g, V(0, .4, 5.2), 'LED：<b>綠燈</b>＝Link 連線、<b>橘燈閃</b>＝傳輸中、SFP 燈＝光纖連線。看燈號可初步判斷哪條線斷了。'); }
+{ const g = new THREE.Group(); box(9.02, .06, 5.04, chassisM, 0, .88, 0, g); box(2, .01, .5, M(0xb9c3d1), -2.5, .92, 1.5, g);
+  part('上蓋', g, V(0, 5.6, 0), '金屬上蓋保護零件並遮蔽電磁干擾。非原廠人員請勿拆開，以免影響保固。'); }
+pickable(stageBase, { title: '交換器結構拆解台', html: '點「交換器 → ② 結構分解」即可拆解。' });
+const specMon = makeMonitor(swStage, -6.2, 2.4, -4.5, .5, 'spec', 2.6, 1.6); box(.15, 1.6, .15, MAT.metal, -6.2, .8, -4.6, swStage);
+let swExploded = false;
+function setSwExplode(v) {
+  swExploded = v; document.body.classList.toggle('swx', v); $('#swExplode').textContent = v ? '🔩 組合' : '🔧 拆解'; sfx('whoosh');
+  swParts.forEach((p, i) => { const b = p.obj.userData.base, o = v ? p.off : V(); gsap.to(p.obj.position, { x: b.x + o.x, y: b.y + o.y, z: b.z + o.z, duration: 1.3, delay: (v ? i : swParts.length - i) * .06, ease: 'power3.inOut' }); });
+}
+function selectPart(p) {
+  $('#partDesc').innerHTML = `<b style="color:var(--acc)">${p.name}</b><br>${p.desc}`;
+  document.querySelectorAll('#partChips button').forEach(b => b.classList.toggle('on', b.textContent === p.name));
+  swParts.forEach(q => gsap.to(q.obj.scale, { x: q === p ? 1.08 : 1, y: q === p ? 1.08 : 1, z: q === p ? 1.08 : 1, duration: .3 }));
+  openTeach('struct', false); if (!swExploded) setSwExplode(true);
+}
+swParts.forEach(p => { const b = document.createElement('button'); b.textContent = p.name; b.onclick = () => { sfx('click'); selectPart(p); }; $('#partChips').appendChild(b); });
+
+/* ===================== MAC lab ===================== */
+const LABP = V(20, 0, 44);
+const lab = new THREE.Group(); lab.position.copy(LABP); scene.add(lab);
+cyl(10, 10.4, .4, M(0x2b3446, { m: .3, r: .5 }), 0, .2, 0, lab, 48);
+{ const r = new THREE.Mesh(new THREE.TorusGeometry(10.05, .12, 8, 72), M(0x4c8dff, { x: { emissive: 0x4c8dff, emissiveIntensity: .6 } })); r.rotation.x = Math.PI / 2; r.position.y = .4; lab.add(r); }
+{ const l = label('🧪 交換器運作原理實驗台<br><small>MAC 位址學習・泛洪・轉送</small>', 'bld'); l.position.set(0, 6.4, -3); lab.add(l); }
+const miniPanel = makePanel('mini', 512, 96);
+const miniSw = new THREE.Group(); miniSw.position.set(0, 1.0, 0); lab.add(miniSw);
+{ const fm = new THREE.MeshStandardMaterial({ map: miniPanel.tex, emissive: 0xffffff, emissiveMap: miniPanel.tex, emissiveIntensity: .4 });
+  const m = new THREE.Mesh(new THREE.BoxGeometry(3.4, .5, 1.8), [swBody, swBody, swBody, swBody, fm, swBody]); m.castShadow = true; miniSw.add(m);
+  box(1.4, .6, 1, MAT.wood, 0, .7, 0, lab); const l = label('Switch', 'dev'); l.position.set(0, .9, 0); miniSw.add(l); }
+pickable(miniSw, { title: '實驗用交換器', html: '點「交換器 → ③ 動作原理」，一步步觀察交換器如何學習 MAC 位址並轉送訊框。' });
+const deskG = () => { const g = new THREE.Group(); box(1.2, .06, .7, MAT.wood, 0, .75, 0, g); [[-.55, -.3], [.55, -.3], [-.55, .3], [.55, .3]].forEach(([x, z]) => box(.05, .75, .05, MAT.metal, x, .375, z, g)); box(.62, .4, .04, MAT.dark, 0, 1.1, -.2, g); const s = new THREE.Mesh(new THREE.PlaneGeometry(.56, .34), MAT.screen); s.position.set(0, 1.1, -.177); g.add(s); box(.2, .42, .45, MAT.dark, .45, .99, -.05, g); return g; };
+const LABPC = [
+  { id: 'A', mac: '00:1A:2B:00:00:0A', port: 1, pos: V(-6.5, 0, -2.5), c: 0xff6b6b }, { id: 'B', mac: '00:1A:2B:00:00:0B', port: 2, pos: V(6.5, 0, -2.5), c: 0x4dd2ff },
+  { id: 'C', mac: '00:1A:2B:00:00:0C', port: 3, pos: V(-6.5, 0, 4.5), c: 0x7cff6b }, { id: 'D', mac: '00:1A:2B:00:00:0D', port: 4, pos: V(6.5, 0, 4.5), c: 0xffd23f },
+];
+LABPC.forEach(pc => {
+  const g = new THREE.Group(); g.position.copy(pc.pos).add(V(0, .4, 0)); lab.add(g);
+  const d = deskG(); d.rotation.y = Math.atan2(-pc.pos.x, -pc.pos.z) + Math.PI; g.add(d);
+  const l = label(`<span class="tag" style="background:${hex(pc.c)}">PC-${pc.id}</span><br><small>${pc.mac}<br>接 Port ${pc.port}</small>`, 'pc'); l.position.set(0, 2.1, 0); g.add(l);
+  const b = V(-1.2 + (pc.port - 1) * .8, 1.0, .95), a = pc.pos.clone().add(V(0, 1.2, 0));
+  pc.curve = new THREE.CatmullRomCurve3([a, V(a.x * .6, .55, a.z * .6 + .5), V(b.x, .55, 1.6), b]);
+  lab.add(new THREE.Mesh(new THREE.TubeGeometry(pc.curve, 30, .05, 6), new THREE.MeshStandardMaterial({ color: pc.c, emissive: pc.c, emissiveIntensity: .25 })));
+  pc.mark = label('', 'pc'); pc.mark.position.set(0, 3.0, 0); g.add(pc.mark); pc.mark.visible = false;
+  pickable(g, { title: 'PC-' + pc.id, html: `MAC 位址：${pc.mac}<br>連接到交換器 Port ${pc.port}` });
+});
+const labMon = makeMonitor(lab, 0, 3.4, -6, 0, 'mac', 3.6, 2.0); box(.15, 2.4, .15, MAT.metal, 0, 1.2, -6.1, lab);
+const floodLbl = label('', 'dev'); floodLbl.position.set(0, 2.2, 0); miniSw.add(floodLbl); floodLbl.visible = false;
+let macTable = [], labStep = 0, labBusy = false, labMonDirty = true;
+function renderMac(hl) {
+  $('#mac tbody').innerHTML = macTable.length ? macTable.map(r => `<tr class="${r.id === hl ? 'new' : ''}${r.dead ? ' old' : ''}"><td>${r.mac}</td><td>Port ${r.port}</td><td>1</td><td>${Math.round(r.age)}</td></tr>`).join('') : '<tr><td colspan="4" style="color:#8a9bb8">（空的）</td></tr>';
+  labMonDirty = true;
+}
+function showFlood(t, c) { const e = floodLbl.element; floodLbl.visible = true; e.innerHTML = t; e.style.background = c; e.style.color = '#111'; clearTimeout(e._t); e._t = setTimeout(() => floodLbl.visible = false, 2200); }
+function learn(id) {
+  const pc = LABPC.find(p => p.id === id), ex = macTable.find(r => r.id === id);
+  if (ex) { ex.age = 300; ex.dead = false; renderMac(id); return; }
+  macTable.push({ id, mac: pc.mac, port: pc.port, age: 300 }); renderMac(id); sfx('learn'); showFlood(`📝 學習：${pc.mac.slice(-5)} → Port ${pc.port}`, '#ffcf33');
+}
+function frameMesh(color, text) { const m = box(.55, .38, .14, new THREE.MeshStandardMaterial({ color, emissive: color, emissiveIntensity: .6 }), 0, 0, 0, lab); const l = label(text, 'pc'); l.position.y = .55; m.add(l); m.userData.l = l; return m; }
+function killFrame(m) { m.remove(m.userData.l); lab.remove(m); }
+function travel(m, curve, rev, dur) { return new Promise(res => { const o = { t: 0 }; gsap.to(o, { t: 1, duration: dur, ease: 'none', onUpdate: () => curve.getPoint(rev ? 1 - o.t : o.t, m.position), onComplete: res }); }); }
+function mark(pc, ok) { const e = pc.mark.element; pc.mark.visible = true; e.innerHTML = ok ? '✅ 收下' : '🗑 不是給我的，丟棄'; e.style.background = ok ? '#2fbf71' : '#c0392b'; clearTimeout(e._t); e._t = setTimeout(() => pc.mark.visible = false, 2400); sfx(ok ? 'ok' : 'drop'); }
+async function sendFrame(src, dst, opts = {}) {
+  const S = LABPC.find(p => p.id === src), txt = opts.bcast ? `${src}→全部 (廣播)` : `${src}→${dst}`;
+  const f = frameMesh(S.c, txt); sfx('send'); await travel(f, S.curve, false, 1.1); killFrame(f);
+  miniPanel.act = 1; learn(src); await new Promise(r => setTimeout(r, 700));
+  const known = !opts.bcast && macTable.find(r => r.id === dst && !r.dead);
+  const outs = known ? [LABPC.find(p => p.id === dst)] : LABPC.filter(p => p.id !== src);
+  if (known) showFlood(`➡ 轉送：查表得知 ${dst} 在 Port ${known.port}`, '#7cff9c'); else { showFlood(opts.bcast ? '📢 廣播：送到所有埠' : `🌊 泛洪 Flooding：查無 ${dst}`, '#ff9f9f'); sfx('flood'); }
+  await Promise.all(outs.map(async p => { const c = frameMesh(S.c, txt); await travel(c, p.curve, true, 1.1); killFrame(c); mark(p, opts.bcast ? true : p.id === dst); }));
+}
+const LAB_STEPS = [
+  { t: '<b>準備</b>：交換器剛開機，<b>MAC 位址表是空的</b>。四台電腦接在 Port 1～4。按「下一步」開始。', run: async () => { macTable = []; renderMac(); } },
+  { t: '<b>① PC-A 傳給 PC-B</b>：交換器看「來源 MAC」，記下 <b>A 在 Port 1</b>（學習）。表中查不到 B，只好複製到其他所有埠（<b>泛洪 Flooding</b>）。C、D 不是收件人就丟棄。', run: () => sendFrame('A', 'B') },
+  { t: '<b>② PC-B 回覆 PC-A</b>：交換器學到 <b>B 在 Port 2</b>；查表知道 A 在 Port 1，只從 Port 1 送出（<b>轉送 Forwarding</b>）。', run: () => sendFrame('B', 'A') },
+  { t: '<b>③ 再次 A → B</b>：雙方都在表中，直接點對點轉送。這就是交換器比集線器（Hub）<b>更有效率、更安全</b>的原因。', run: () => sendFrame('A', 'B') },
+  { t: '<b>④ PC-C 發出廣播</b>（ARP：誰是 PC-D？）：送到<b>同一 VLAN 的所有埠</b>；D 回覆後交換器學到 D。<br><small>復興國小用 VLAN 把行政 192.168.1.x、電腦教室 192.168.20.x、各年級無線 192.168.101–106.x 分開，廣播不會互相干擾。</small>', run: async () => { await sendFrame('C', '*', { bcast: true }); await new Promise(r => setTimeout(r, 500)); await sendFrame('D', 'C'); } },
+  { t: '<b>⑤ 老化 Aging</b>：記錄約 <b>300 秒</b>沒再出現就刪除（例如 PC-A 關機）。<br><small>⚠ 若接線成迴圈（Loop）會造成廣播風暴，交換器要啟用 STP／Loop Guard；N-Cloud 的「設備異常告警」能及早發現。</small>', run: () => new Promise(res => { const a = macTable.find(r => r.id === 'A'); if (!a) return res(); const o = { v: 300 }; gsap.to(o, { v: 0, duration: 3, ease: 'none', onUpdate: () => { a.age = o.v; renderMac(); }, onComplete: () => { a.dead = true; renderMac(); sfx('drop'); showFlood('⏰ PC-A 的記錄老化刪除', '#ffcf33'); res(); } }); }) },
+  { t: '<b>完成！</b>重點：<b>來源 MAC 學習</b>、<b>目的 MAC 轉送</b>；查不到或廣播就<b>泛洪</b>；記錄會<b>老化</b>。按「重來」再看一次。', run: async () => { } },
+];
+async function labGo(step) { if (labBusy) return; labStep = step; labBusy = true; $('#labText').innerHTML = LAB_STEPS[step].t; $('#labNext').disabled = true; await LAB_STEPS[step].run(); labBusy = false; $('#labNext').disabled = step >= LAB_STEPS.length - 1; }
+
+/* ===================== Monitors ===================== */
+const hist = { in: Array(60).fill(120), out: Array(60).fill(40) };
+const DEVLIST = [['FortiGate 80E_機房', 'FW'], ['FSPS-CS_東3F機房', 'CS'], ['FSPS-ES01_東3F機房', 'ES01'], ['FSPS-ES02_東1F-3', 'ES02'], ['FSPS-ES03_南2F樓梯間', 'ES03'], ['FSPS-ES04_西2F-3', 'ES04'], ['FSPS-ES05_北1F-7', 'ES05']];
+function drawSeries(ctx, arr, col, W, H, max) { ctx.strokeStyle = col; ctx.lineWidth = 3; ctx.beginPath(); arr.forEach((v, i) => { const x = 10 + i * (W - 20) / 59, y = H - 12 - (v / max) * (H - 60); i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }); ctx.stroke(); }
+function drawMonitor(m) {
+  const { ctx, c } = m, W = c.width, H = c.height;
+  ctx.fillStyle = '#07101f'; ctx.fillRect(0, 0, W, H); ctx.fillStyle = '#7fb2ff'; ctx.font = 'bold 22px sans-serif'; ctx.textBaseline = 'top';
+  if (m.kind === 'wan') {
+    ctx.fillText('N-Cloud 流量監看 WAN1 (Mbps)', 14, 10); drawSeries(ctx, hist.in, '#38e1ff', W, H, 500); drawSeries(ctx, hist.out, '#ffb020', W, H, 500);
+    ctx.font = 'bold 28px sans-serif'; ctx.fillStyle = '#38e1ff'; ctx.fillText('↓ ' + Math.round(hist.in[59]), W - 150, 44); ctx.fillStyle = '#ffb020'; ctx.fillText('↑ ' + Math.round(hist.out[59]), W - 150, 78);
+  } else if (m.kind === 'topo') {
+    ctx.fillText('設備健康度', 14, 10); ctx.font = '18px sans-serif';
+    DEVLIST.forEach(([t, id], i) => { const y = 42 + i * 30, a = nodes[id].dev?.userData.panel?.act ?? .3; ctx.fillStyle = '#2fbf71'; ctx.beginPath(); ctx.arc(22, y + 9, 7, 0, 7); ctx.fill(); ctx.fillStyle = '#e6eefc'; ctx.fillText(t, 36, y); ctx.fillStyle = '#1b2a44'; ctx.fillRect(330, y + 3, 160, 12); ctx.fillStyle = '#4c8dff'; ctx.fillRect(330, y + 3, 160 * Math.min(1, a), 12); });
+  } else if (m.kind === 'ap') {
+    ctx.fillText('無線 AP 健康度  22 / 22 上線', 14, 10); ctx.font = '16px sans-serif';
+    APLIST.forEach((r, i) => { const col = i % 4, row = Math.floor(i / 4), x = 14 + col * 124, y = 44 + row * 38; ctx.fillStyle = r.model === '505' ? '#1f5e3a' : '#173a5e'; ctx.fillRect(x, y, 116, 32); ctx.fillStyle = '#fff'; ctx.fillText(`${r.name}  ${r.model}`, x + 8, y + 7); ctx.fillStyle = '#9cff9c'; ctx.fillText(String(8 + ((i * 7 + Math.floor(performance.now() / 4000)) % 18)), x + 86, y + 7); });
+  } else if (m.kind === 'spec') {
+    ctx.fillText('XGS2210-52（FSPS 全校 6 台）', 14, 10); ctx.font = '19px sans-serif'; ctx.fillStyle = '#e6eefc';
+    ['• 48 × 1G RJ45（swp00–47）', '• 4 × SFP+（swp48–51）', '• L2+ 管理型交換器', '• VLAN／STP／Link Aggregation', '• 韌體 V4.50（N-Cloud 顯示）', '• 109 年建置'].forEach((t, i) => ctx.fillText(t, 18, 50 + i * 34));
+  } else if (m.kind === 'mac') {
+    ctx.fillText('MAC Address Table', 14, 10); ctx.font = '20px monospace'; ctx.fillStyle = '#8fa3c4'; ctx.fillText('MAC               PORT  AGE', 14, 46);
+    macTable.forEach((r, i) => { ctx.fillStyle = r.dead ? '#555' : '#9cff9c'; ctx.fillText(`${r.mac}  P${r.port}   ${Math.round(r.age)}`, 14, 80 + i * 30); });
+    if (!macTable.length) { ctx.fillStyle = '#556'; ctx.fillText('(empty)', 14, 80); }
+  }
+  m.tex.needsUpdate = true;
+}
+function drawTV(t) { const c = tvCanvas.getContext('2d'), g = c.createLinearGradient(0, 0, 256, 144), h = (t * 20) % 360; g.addColorStop(0, `hsl(${h},70%,45%)`); g.addColorStop(1, `hsl(${(h + 80) % 360},70%,35%)`); c.fillStyle = g; c.fillRect(0, 0, 256, 144); c.fillStyle = 'rgba(255,255,255,.92)'; c.font = 'bold 22px sans-serif'; c.fillText('智慧教室 ▶', 18, 40); c.fillStyle = 'rgba(255,255,255,.35)'; c.fillRect(18, 110, 220, 8); c.fillStyle = '#fff'; c.fillRect(18, 110, (t * 15) % 220, 8); tvTex.needsUpdate = true; }
+
+/* ===================== HUD ===================== */
+document.querySelectorAll('.dt button').forEach(b => b.onclick = () => { sfx('click'); document.querySelectorAll('.dt button').forEach(x => x.classList.toggle('on', x === b)); document.querySelectorAll('.dp').forEach(p => p.classList.toggle('on', p.id === 'p-' + b.dataset.p)); if (b.dataset.p === 'flow') sizeChart(); hudTick(); });
+const portEls = []; for (let i = 0; i < 52; i++) { const d = document.createElement('div'); d.title = 'swp' + String(i).padStart(2, '0'); $('#ports').appendChild(d); portEls.push(d); }
+function portState(i) { if (i === 0) return 'fw'; if (i === 2) return 'fw'; if (i >= 43 && i <= 46) return 'unl'; if (i === 51) return 'fib'; if (i >= 47) return ''; return ((i * 7 + 3) % 10) < 6 ? 'up' : ''; }
+$('#devs').innerHTML = DEVLIST.map(([t, id]) => `<div><span class="dot"></span><span>${t}</span><span id="dv-${id}" style="color:#9fb0cc;font-variant-numeric:tabular-nums"></span></div>`).join('');
+const wc = $('#wanChart'), wctx = wc.getContext('2d');
+function sizeChart() { const r = wc.getBoundingClientRect(); if (r.width) { wc.width = r.width * devicePixelRatio; wc.height = r.height * devicePixelRatio; } }
+const logLines = []; function log(t) { const d = new Date(); logLines.unshift(`${d.toTimeString().slice(0, 8)} ${t}`); logLines.length = Math.min(logLines.length, 4); $('#log').innerHTML = logLines.join('<br>'); }
+const secLines = []; function slog(t, red) { const d = new Date(); secLines.unshift(`<span class="${red ? 'r' : ''}">${d.toTimeString().slice(0, 8)} ${t}</span>`); secLines.length = Math.min(secLines.length, 6); $('#seclog').innerHTML = secLines.join('<br>'); }
+const EVENTS = ['AirWave：22 顆 AP 全數上線', 'FSPS-ES04 swp51 光纖鏈路正常', 'N-Cloud：設備健康度 100%', 'Surface Go 3 802.1X 認證成功', 'FSPS-CS STP 拓樸穩定', 'FortiGate WAN1 流量正常'];
+const SEC = ['阻擋 高風險 IPS 事件（外部掃描）', '阻擋 惡意網域連線', '應用程式控管：阻擋遊戲類流量', '阻擋 暴力破解登入嘗試'];
+let lastDown = 0, lastUp = 0, sesBase = 1650, tick = 0, risk = 37, alarms = 0;
+function hudTick() {
+  tick++;
+  const dIn = stats.down - lastDown, dOut = stats.up - lastUp; lastDown = stats.down; lastUp = stats.up;
+  const vin = Math.min(500, dIn * 26 + 70 + Math.random() * 40), vout = Math.min(500, dOut * 20 + 25 + Math.random() * 20 + (anomaly ? 220 : 0));
+  hist.in.push(hist.in[59] * .5 + vin * .5); hist.in.shift(); hist.out.push(hist.out[59] * .5 + vout * .5); hist.out.shift();
+  $('#kIn').textContent = Math.round(hist.in[59]); $('#kOut').textContent = Math.round(hist.out[59]);
+  sesBase += (Math.random() - .45) * 40; $('#kSes').textContent = Math.round(sesBase + packets.length * 6);
+  // Top N
+  const top = Object.entries(stats.leaf).sort((a, b) => b[1] - a[1]).slice(0, 5), mx = top[0]?.[1] || 1;
+  $('#topn').innerHTML = top.map(([id, v]) => { const L = leaves.find(l => l.id === id); return `<div><span>${L?.name ?? id}</span><span class="bar"><i style="width:${v / mx * 100}%;background:${hex(VL[L.vlan].c)}"></i></span><b>${(v * 1.7).toFixed(0)}</b></div>`; }).join('');
+  const tot = Object.values(stats.vlan).reduce((a, b) => a + b, 0) || 1;
+  $('#vlans').innerHTML = Object.entries(VL).map(([k, v]) => `<div><span><span class="dot" style="display:inline-block;background:${hex(v.c)}"></span> ${v.n} <small style="color:#8a9bb8">${v.net}</small></span><span class="bar" style="flex-basis:60px"><i style="width:${(stats.vlan[k] || 0) / tot * 300}%;background:${hex(v.c)}"></i></span></div>`).join('');
+  DEVLIST.forEach(([t, id]) => { const a = nodes[id].dev?.userData.panel?.act ?? .3; const el = $('#dv-' + id); if (el) el.textContent = `${Math.round(6 + a * 25)}% / ${(40 + a * 6 + (id === 'FW' ? 6 : 0)).toFixed(0)}°C`; });
+  portEls.forEach((el, i) => { const s = portState(i); el.className = s + (s && Math.random() < cs.userData.panel.act * .7 ? ' act' : ''); });
+  $('#kCli').textContent = 160 + Math.round(Math.sin(tick / 20) * 14 + Math.random() * 5);
+  $('#grades').innerHTML = [1, 2, 3, 4, 5, 6].map(g => { const n = [4, 3, 4, 3, 4, 4][g - 1]; const u = n * 20 + Math.round(Math.sin(tick / 9 + g) * 6); return `<div><span><span class="dot" style="display:inline-block;background:${hex(GC[g])}"></span> ${g} 年級（${n} 班）192.168.10${g}.x</span><span class="bar" style="flex-basis:70px"><i style="width:${u / 1.2}%;background:${hex(GC[g])}"></i></span><b>${u}</b></div>`; }).join('');
+  if (Math.random() < .08) { risk++; slog(SEC[Math.floor(Math.random() * SEC.length)]); }
+  $('#kRisk').textContent = risk; $('#kAlm').textContent = alarms;
+  const ratio = hist.out[59] / 45; $('#kRatio').textContent = ratio.toFixed(1);
+  if (anomaly) {
+    anomaly.sec += .5; const simMin = Math.min(5, anomaly.sec / 2);
+    $('#alarm').className = 'alarm red';
+    $('#alarm').innerHTML = `⚠ ${leaves.find(l => l.id === anomaly.leaf).name} 內對外流量異常放大（約 ${ratio.toFixed(1)} 倍）<br>已持續 <b>${simMin.toFixed(1)}</b> 分鐘（模擬時間 1 秒＝0.5 分鐘）${simMin >= 5 ? '<br><b>➜ 已超過 5 分鐘：請依規定回報縣網，並查明該設備！</b>' : ''}`;
+    if (simMin >= 5 && !anomaly.reported) { anomaly.reported = true; alarms++; slog('異常外流持續 5 分鐘 → 需回報縣網', true); sfx('alarm'); }
+    if (anomaly.sec > 16) { anomaly = null; $('#btnAnom').disabled = false; slog('異常流量已排除'); }
+  } else { $('#alarm').className = 'alarm'; $('#alarm').innerHTML = '✅ 內對外流量正常。<br><small>規則：內對外流量異常放大且持續 5 分鐘以上，需回報縣網。</small>'; }
+  if (!$('#dash').classList.contains('min') && $('#p-flow').classList.contains('on')) {
+    const W = wc.width, H = wc.height; wctx.clearRect(0, 0, W, H);
+    wctx.strokeStyle = 'rgba(255,255,255,.15)'; wctx.beginPath(); wctx.moveTo(0, 4); wctx.lineTo(W, 4); wctx.stroke();
+    [['in', '#38e1ff'], ['out', anomaly ? '#ff4040' : '#ffb020']].forEach(([k, col]) => { wctx.strokeStyle = col; wctx.lineWidth = 2 * devicePixelRatio; wctx.beginPath(); hist[k].forEach((v, i) => { const x = i * W / 59, y = H - 4 - (v / 500) * (H - 10); i ? wctx.lineTo(x, y) : wctx.moveTo(x, y); }); wctx.stroke(); });
+  }
+  if (tick % 10 === 0) log(EVENTS[Math.floor(Math.random() * EVENTS.length)]);
+  monitors.forEach(m => { if (m.kind !== 'mac' || labMonDirty) drawMonitor(m); }); labMonDirty = false;
+}
+$('#btnAnom').onclick = () => { if (anomaly) return; anomaly = { leaf: 'AP-604', sec: 0 }; $('#btnAnom').disabled = true; slog('偵測：AP-604 用戶內對外流量暴增', true); sfx('alarm'); fly('home'); };
+
+/* ===================== Explode buildings ===================== */
+const bstate = { e: 0 }; let bExploded = false;
+function applyExplode() { buildings.forEach(B => B.parts.forEach(p => p.obj.position.copy(p.base).addScaledVector(p.off, bstate.e))); updateLinks(); }
+function toggleBuildings(quiet = false) {
+  bExploded = !bExploded; sfx('whoosh'); document.body.classList.toggle('bx', bExploded);
+  $('#bExplode').classList.toggle('on', bExploded); $('#bExplode').innerHTML = (bExploded ? '🏢' : '🧩') + `<span>${bExploded ? '組合建築' : '拆解建築'}</span>`;
+  gsap.to(bstate, { e: bExploded ? 1 : 0, duration: 1.6, ease: 'power3.inOut', onUpdate: applyExplode });
+  if (bExploded && !quiet) showInfo({ title: '建築立體拆解', html: '五棟建築的屋頂抬起、樓層分開、外牆與走廊欄杆外推，並顯示每間教室名稱（依 115 學年度平面圖）。可看到各班的 <b>AP</b>、<b>智慧教室電視</b>、<b>2 孔資訊插座</b>、平板，以及 5 台邊際交換器的位置。' });
+}
+
+/* ===================== Camera ===================== */
+const VIEWS = { home: () => camera.aspect < .8 ? { p: V(84, 150, 32), t: V(-14, 0, 2), fixed: true } : { p: V(30, 82, 104), t: V(-12, 0, 6) }, sw: () => ({ p: V(SWP.x + 7, 10, SWP.z + 14), t: V(SWP.x, 2.8, SWP.z) }), lab: () => ({ p: V(LABP.x, 15, LABP.z + 16), t: V(LABP.x, 1.5, LABP.z) }),
+  core: () => { const t = core.getWorldPosition(V()); t.y += 2 * EX * (bExploded ? 1 - bstate.e : 0); return { p: t.clone().add(V(-9, 4.5, 3)), t }; } };
+function fly(name, dur = 1.6) {
+  const v = VIEWS[name](), k = camera.aspect < .8 && !v.fixed ? 1.7 : 1, p = v.t.clone().add(v.p.clone().sub(v.t).multiplyScalar(name === 'core' ? Math.min(k, 1.3) : k));
+  gsap.to(camera.position, { x: p.x, y: p.y, z: p.z, duration: dur, ease: 'power2.inOut' }); gsap.to(controls.target, { x: v.t.x, y: v.t.y, z: v.t.z, duration: dur, ease: 'power2.inOut' });
+}
+{ const v = VIEWS.home(), k = camera.aspect < .8 && !v.fixed ? 1.7 : 1; camera.position.copy(v.t.clone().add(v.p.clone().sub(v.t).multiplyScalar(k * 1.4))); controls.target.copy(v.t); }
+
+/* ===================== UI ===================== */
+function showInfo(info) { $('#teach').style.display = 'none'; $('#bTeach').classList.remove('on'); $('#infoT').innerHTML = info.title; $('#infoB').innerHTML = info.html; $('#info').style.display = 'block'; }
+$('#infoX').onclick = () => { $('#info').style.display = 'none'; selRoot = null; selBox.visible = false; };
+let roleTween = null;
+function setRole(on) { roleTween?.kill(); haloMat.opacity = 0; [cs, es01, cabES02.userData.dev, cabES03.userData.dev, cabES04.userData.dev, cabES05.userData.dev].forEach(d => d.userData.lbl?.element.classList.toggle('role', on)); if (on) roleTween = gsap.to(haloMat, { opacity: .55, duration: .7, yoyo: true, repeat: -1 }); }
+function goCore() { if (!bExploded) toggleBuildings(true); fly('core', 1.8); }
+function openTeach(tab, flyTo = true) {
+  $('#info').style.display = 'none'; $('#teach').style.display = 'block'; $('#bTeach').classList.add('on');
+  document.querySelectorAll('.tabs button').forEach(b => b.classList.toggle('on', b.dataset.tab === tab));
+  document.querySelectorAll('.tb').forEach(b => b.classList.toggle('on', b.id === 'tb-' + tab));
+  setRole(tab === 'role');
+  if (flyTo) { if (tab === 'role') { if (!bExploded) toggleBuildings(true); fly('home'); } if (tab === 'struct') fly('sw'); if (tab === 'prin') { fly('lab'); if (labStep === 0 && !labBusy) labGo(0); } }
+}
+document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => { sfx('click'); openTeach(b.dataset.tab); });
+$('#teachX').onclick = () => { $('#teach').style.display = 'none'; $('#bTeach').classList.remove('on'); setRole(false); };
+$('#bTeach').onclick = () => { sfx('click'); if ($('#teach').style.display === 'block') $('#teachX').onclick(); else openTeach(document.querySelector('.tabs button.on').dataset.tab); };
+$('#bHome').onclick = () => { sfx('click'); fly('home'); };
+$('#bCore').onclick = () => { sfx('click'); goCore(); showInfo(core.userData.info || { title: '', html: '' }); };
+$('#bExplode').onclick = () => { if (!bExploded) fly('home'); toggleBuildings(); };
+$('#bSound').onclick = toggleAudio;
+$('#bDash').onclick = () => { sfx('click'); const d = $('#dash'); d.style.display = d.style.display === 'none' ? 'block' : 'none'; $('#bDash').classList.toggle('on', d.style.display !== 'none'); };
+$('#dashMin').onclick = () => { const d = $('#dash'); d.classList.toggle('min'); $('#dashMin').textContent = d.classList.contains('min') ? '+' : '–'; if (!d.classList.contains('min')) sizeChart(); };
+$('#swExplode').onclick = () => { setSwExplode(!swExploded); fly('sw'); };
+$('#swFly').onclick = () => fly('sw');
+$('#roleFly').onclick = () => { setRole(true); goCore(); };
+$('#labNext').onclick = () => { sfx('click'); labGo(labStep + 1); };
+$('#labReset').onclick = () => { if (labBusy) return; macTable = []; labGo(0); };
+$('#labFly').onclick = () => fly('lab');
+if (isMobile) { $('#dash').classList.add('min'); $('#dashMin').textContent = '+'; }
+sizeChart(); renderMac();
+
+/* ===================== Picking ===================== */
+const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
+const selBox = new THREE.BoxHelper(undefined, 0xffd400); selBox.visible = false; scene.add(selBox);
+let selRoot = null, down = null;
+renderer.domElement.addEventListener('pointerdown', e => { down = { x: e.clientX, y: e.clientY, t: performance.now() }; });
+renderer.domElement.addEventListener('pointerup', e => {
+  if (!down) return; const moved = Math.hypot(e.clientX - down.x, e.clientY - down.y), dt = performance.now() - down.t; down = null;
+  if (moved > 8 || dt > 500) return;
+  ndc.set(e.clientX / innerWidth * 2 - 1, -(e.clientY / innerHeight) * 2 + 1); ray.setFromCamera(ndc, camera);
+  const hit = ray.intersectObjects(pickables, false)[0]; if (!hit) return;
+  const root = hit.object.userData.pickRoot, info = root.userData.info; sfx('click');
+  selRoot = root; selBox.setFromObject(root); selBox.visible = true;
+  if (info.onPick) info.onPick();
+  if (!swParts.some(p => p.obj === root)) showInfo(info);
+});
+
+/* ===================== Loop ===================== */
+addEventListener('resize', () => { camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight); labelRenderer.setSize(innerWidth, innerHeight); sizeChart(); });
+const clock = new THREE.Clock(); let panelAcc = 0, hudAcc = 0, tvAcc = 0, ledAcc = 0;
+function animate() {
+  requestAnimationFrame(animate);
+  const dt = Math.min(clock.getDelta(), .05), t = clock.elapsedTime;
+  controls.update(); trafficTick(dt); updatePackets(dt);
+  walkers.forEach(w => {
+    const u = w.p.userData; if (u.busy > 0) { u.busy -= dt; u.hipL.rotation.x = u.hipR.rotation.x = 0; return; }
+    const tg = w.path[w.i], dx = tg[0] - w.p.position.x, dz = tg[1] - w.p.position.z, d = Math.hypot(dx, dz);
+    if (d < .25) { w.i = (w.i + 1) % w.path.length; return; }
+    w.p.position.x += dx / d * w.sp * dt; w.p.position.z += dz / d * w.sp * dt;
+    const ry = Math.atan2(dx, dz); w.p.rotation.y += (((ry - w.p.rotation.y + Math.PI * 3) % (Math.PI * 2)) - Math.PI) * Math.min(1, dt * 8);
+    u.phase += dt * (w.sp > 3 ? 12 : 7); const s = Math.sin(u.phase), a = w.sp > 3 ? .8 : .55;
+    u.hipL.rotation.x = s * a; u.hipR.rotation.x = -s * a; u.shL.rotation.x = -s * a * .8; if (!gsap.isTweening(u.shR.rotation)) u.shR.rotation.x = s * a * .8;
+  });
+  admin.userData.shL.rotation.x = -.6 + Math.sin(t * 6) * .08;
+  [kid1, kid2, kid3, kid4, clerk].forEach((k, i) => { if (!gsap.isTweening(k.userData.shR.rotation)) k.userData.shR.rotation.x = -.9 + Math.sin(t * 3 + i) * .1; k.userData.shL.rotation.x = -.9; });
+  if (!gsap.isTweening(teacher.userData.shR.rotation)) teacher.userData.shR.rotation.z = .4 + Math.sin(t * 1.5) * .3;
+  apRings.forEach(a => { const f = (t * .6 + a.ph) % 1; a.r.scale.setScalar(1 + f * 5); a.r.material.opacity = .5 * (1 - f); });
+  fanBlades.forEach(b => b.rotation.z += dt * 18);
+  flags.forEach((f, i) => f.rotation.y = Math.sin(t * 2 + i) * .25);
+  cloud.position.y = 30 + Math.sin(t * .5) * .4;
+  panelAcc += dt; if (panelAcc > .16) { panelAcc = 0; panels.forEach(p => { p.act *= .9; if (p === bigPanel || p === miniPanel) p.act = Math.max(p.act, .35); drawPanel(p); }); }
+  tvAcc += dt; if (tvAcc > .2) { tvAcc = 0; drawTV(t); }
+  ledAcc += dt; if (ledAcc > .05) { ledAcc = 0; drawLED(t); }
+  hudAcc += dt; if (hudAcc > .5) { hudAcc = 0; hudTick(); }
+  if (selBox.visible && selRoot) selBox.setFromObject(selRoot);
+  renderer.render(scene, camera); labelRenderer.render(scene, camera);
+}
+animate(); fly('home', 2.4);
+log('FSPS N-Cloud：全校設備上線');
+setTimeout(() => { $('#loading').style.opacity = 0; setTimeout(() => $('#loading').remove(), 700); }, 300);
+</script>
+</body>
+</html>
