@@ -105,16 +105,69 @@ body.bx .lbl.room{display:block}
 .bub.on{display:block}
 .tag{font-size:12px;font-weight:700;padding:2px 7px;border-radius:6px;color:#111}
 #loading{position:fixed;inset:0;display:flex;flex-direction:column;gap:8px;align-items:center;justify-content:center;background:#0e1626;color:#fff;font-size:15px;z-index:99;transition:opacity .6s}
+
+#drill{left:12px;bottom:92px;width:min(480px,calc(100vw - 24px));padding:12px 14px;display:none;max-height:74vh;overflow:auto;z-index:15}
+.dh{display:flex;gap:10px;align-items:center;font-size:12px;color:var(--mut);margin-bottom:6px;padding-right:26px;flex-wrap:wrap}
+.dh b{color:var(--acc);font-size:14.5px;flex:1 1 100%}.dh strong{color:#fff;font-size:14px}
+.dq{font-size:13.5px;line-height:1.65;margin:8px 0;color:#eef3ff}
+.dq code{background:rgba(255,255,255,.12);padding:0 4px;border-radius:4px}
+.dopts{display:flex;flex-direction:column;gap:6px}
+.dopts button{text-align:left;border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--txt);border-radius:9px;padding:9px 11px;font:inherit;font-size:13px;line-height:1.5;cursor:pointer;min-height:44px}
+.dopts button:hover{border-color:var(--blue)}
+.dopts button.ok{border-color:#2fbf71;background:rgba(47,191,113,.22)}
+.dopts button.no{border-color:#d64545;background:rgba(214,69,69,.15);opacity:.65}
+.dopts code{background:rgba(255,255,255,.12);padding:0 4px;border-radius:4px}
+.dfb{margin-top:8px;padding:8px 10px;border-radius:8px;font-size:12.5px;line-height:1.6;display:none}
+.dfb.ok{display:block;background:rgba(47,191,113,.16);border:1px solid rgba(47,191,113,.4)}.dfb.no{display:block;background:rgba(214,69,69,.15);border:1px solid rgba(214,69,69,.45)}
+.dcat{margin:12px 0 6px;font-size:13px;color:#fff}.dcat small{color:var(--mut);font-weight:400;font-size:11px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:6px}
+.cards button{display:flex;flex-direction:column;gap:3px;text-align:left;border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--txt);border-radius:10px;padding:9px 10px;font:inherit;cursor:pointer;min-height:44px}
+.cards button:hover{border-color:var(--acc)}
+.cards b{font-size:13px}.cards small{color:var(--mut);font-size:11.5px}.cards em{font-style:normal;font-size:11px;color:#8a9bb8}.cards em.ok{color:#3ddc84}
+.cert{margin:10px 0;padding:10px;border-radius:10px;background:linear-gradient(135deg,rgba(255,207,51,.25),rgba(76,141,255,.2));border:1px solid rgba(255,207,51,.6);font-size:13px;line-height:1.6;text-align:center}
+.cg{display:grid;grid-template-columns:1fr auto;gap:2px 10px;text-align:left;font-size:11.5px;margin:6px 0}
+.result{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}.result b{font-size:40px;color:var(--acc)}.result small{color:var(--mut);flex:1 1 100%}
+.flow{margin:6px 0;padding-left:20px;font-size:12.5px;line-height:1.6;color:#dde6f7}
+.scr{position:relative;margin:6px 0;border-radius:10px;overflow:hidden;font-size:12px}
+.sim{position:absolute;right:6px;top:4px;font-style:normal;font-size:10px;background:rgba(255,200,0,.92);color:#222;padding:1px 6px;border-radius:5px;z-index:2}
+.cmd{background:#0c0c0c;color:#ddd}.bar2{background:#e8e8e8;color:#222;padding:4px 8px;font-size:11px}
+.cmd pre{margin:0;padding:8px 10px;font:11.5px/1.5 ui-monospace,Consolas,monospace;white-space:pre-wrap;word-break:break-all}
+.hl{color:#ffe066}
+.brw{background:#fff;color:#222}.brw .url{background:#eef1f5;padding:6px 8px;font-size:11.5px;border-bottom:1px solid #ccd;padding-right:80px}
+.fld{border:1px solid #cdd3dc;border-radius:4px;padding:4px 6px;color:#999;font-size:11px}
+.fbtn{background:#2b6cb0;color:#fff;padding:3px 10px;border-radius:5px;font-size:11.5px}
+.light{background:#f5f6f8;color:#1d2a40;padding:8px 10px}
+.ph2{font-weight:700;padding:2px 70px 6px 0;font-size:12px}
+.wrow{display:flex;justify-content:space-between;gap:8px;padding:7px 4px;border-bottom:1px solid #dfe3ea;font-size:12.5px}.wrow.me{background:#e6f0ff}.wrow small{color:#5b6b85;text-align:right}
+.tg{display:inline-block;width:30px;height:17px;border-radius:9px;background:#34c759;position:relative;vertical-align:middle}.tg::after{content:'';position:absolute;right:2px;top:2px;width:13px;height:13px;border-radius:50%;background:#fff}
+.tbl{width:100%;border-collapse:collapse;font-size:11.5px}.tbl td,.tbl th{border:1px solid #cfd6e0;padding:3px 6px;text-align:left;vertical-align:top}.tbl th{background:#e5eaf2;white-space:nowrap}
+.ledp{background:#2c3139;color:#cdd6e3;padding:12px;display:flex;flex-direction:column;gap:8px}
+.ledp.apv{flex-direction:row;align-items:center;gap:14px;background:#e9ecef;color:#222}
+.devn{font-weight:700;font-size:13px;color:inherit}.devn small{display:block;font-weight:400;font-size:10.5px;opacity:.75}
+.leds{display:flex;gap:14px;flex-wrap:wrap}
+.led{display:inline-flex;flex-direction:column;align-items:center;gap:3px;font-size:10.5px}
+.led i{width:15px;height:15px;border-radius:50%;background:#3a3f47;box-shadow:inset 0 0 4px #000}
+.led i.g{background:#3ddc84;box-shadow:0 0 10px #3ddc84}.led i.r{background:#ff3b3b;box-shadow:0 0 10px #ff3b3b}.led i.a{background:#ffb020;box-shadow:0 0 10px #ffb020}
+.pstrip{display:grid;grid-template-columns:repeat(24,1fr);gap:2px}.pstrip i{height:9px;border-radius:2px;background:#444}.pstrip i.g{background:#3ddc84}.pstrip i.a{background:#ffb020}
+.apdisk{width:70px;height:70px;border-radius:18px;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.25);display:flex;align-items:flex-end;justify-content:center;padding-bottom:10px;color:#999;font-size:11px;flex:none}
+.rj{position:relative;width:90px;height:70px;background:#9aa1aa;border-radius:4px}.rj .hole{position:absolute;left:12px;right:12px;top:22px;bottom:8px;background:#0b0c0e}.rj i{position:absolute;left:8px;top:6px;width:22px;height:9px;border-radius:2px;background:#333}.rj i.g{background:#3ddc84;box-shadow:0 0 10px #3ddc84}.rj i.r{background:#ff3b3b;box-shadow:0 0 10px #ff3b3b}
+.poe{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:6px 0;font-size:11.5px;color:#334}.poe .nd{background:#fff;border:1px solid #b9c3d1;border-radius:7px;padding:6px 8px;text-align:center}.poe .nd.bad{border-color:#d64545;background:#ffecec}.badt{color:#d64545;font-weight:700}
+.sms{background:#e9e9eb;border-radius:12px;padding:8px 10px;margin:4px 70px 8px 0;font-size:12px;line-height:1.5}.mail{background:#fff;border:1px solid #d7dce3;border-radius:8px;padding:8px 10px;font-size:12px;line-height:1.6}
+.lbl.alert{background:none;border:0;padding:0;font-size:30px}
+.bob{display:inline-block;animation:bob 1s ease-in-out infinite;filter:drop-shadow(0 2px 3px rgba(0,0,0,.4))}
+@keyframes bob{50%{transform:translateY(-8px)}}
 @media (max-width:760px){
   #title{padding:8px 10px}#title h1{font-size:14.5px}#title p{font-size:11px}#title .facts{display:none}
   #dash{top:auto;bottom:86px;right:8px;width:calc(100vw - 16px);max-height:48vh}
   #dash.min{width:auto;bottom:auto;top:84px}
   #bar button{min-width:50px;padding:5px 3px;font-size:17px}
   #bar{gap:1px;padding:4px}
-  #info,#teach{left:8px;bottom:84px;width:calc(100vw - 16px)}
+  #info,#teach,#drill{left:8px;bottom:84px;width:calc(100vw - 16px)}
+  #drill{max-height:60vh}
+  #bar button{min-width:44px}#bar button span{font-size:10px}
   .lbl{font-size:10px}.lbl.bld{font-size:11.5px}
 }
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/tone@14.8.49/build/Tone.js"></script>
@@ -241,11 +294,14 @@ FSPS-CS 骨幹交換器 XGS2210-52（東3F機房）
   </div>
 </div>
 
+<div id="drill" class="panel"><button class="x" id="drillX">✕</button><div id="dBody"></div></div>
+
 <div id="bar" class="panel">
   <button id="bHome">🏠<span>全景</span></button>
   <button id="bCore">🗄<span>機房</span></button>
   <button id="bExplode">🧩<span>拆解建築</span></button>
   <button id="bTeach">🎓<span>交換器</span></button>
+  <button id="bDrill">🚨<span>故障演練</span></button>
   <button id="bDash" class="on">📊<span>儀表板</span></button>
   <button id="bSound">🔇<span>音效</span></button>
 </div>
@@ -477,8 +533,9 @@ function drawPanel(st) {
   ctx.fillText(sw ? 'ZyXEL' : 'FORTINET', W * .02, H * .3);
   ctx.font = `${H * .14}px sans-serif`; ctx.fillStyle = sw ? '#8a96a8' : '#444';
   ctx.fillText(kind === 'mini' ? 'GS1200-8' : sw ? 'XGS2210-52' : 'FortiGate 80E', W * .02, H * .62);
-  ctx.fillStyle = '#3ddc84'; ctx.beginPath(); ctx.arc(W * .16, H * .3, H * .05, 0, 7); ctx.fill();
-  ctx.fillStyle = Math.random() < .5 ? '#3ddc84' : '#1c5a35'; ctx.beginPath(); ctx.arc(W * .16, H * .6, H * .05, 0, 7); ctx.fill();
+  const F = st.fault, FD = F && F !== 'wan';
+  ctx.fillStyle = F === 'off' ? '#222' : '#3ddc84'; ctx.beginPath(); ctx.arc(W * .16, H * .3, H * .05, 0, 7); ctx.fill();
+  ctx.fillStyle = F === 'off' ? '#222' : FD ? (F === 'down' && kind === 'switch' && st !== cs?.userData?.panel ? '#ffb020' : '#ff3030') : (Math.random() < .5 ? '#3ddc84' : '#1c5a35'); ctx.beginPath(); ctx.arc(W * .16, H * .6, H * .05, 0, 7); ctx.fill();
   let n, rows, x0, x1, sfp;
   if (kind === 'fw') { n = 16; rows = 2; x0 = .24; x1 = .78; sfp = 2; } else if (kind === 'mini') { n = 8; rows = 1; x0 = .3; x1 = .95; sfp = 0; } else { n = 48; rows = 2; x0 = .22; x1 = .84; sfp = 4; }
   const perRow = n / rows, pw = (W * (x1 - x0)) / perRow, ph = rows === 2 ? H * .34 : H * .5;
@@ -486,7 +543,7 @@ function drawPanel(st) {
     const r = i % rows, col = Math.floor(i / rows), gap = Math.floor(col / 6) * pw * .12;
     const x = W * x0 + col * pw * .95 + gap, y = rows === 2 ? H * (.12 + r * .44) : H * .25;
     ctx.fillStyle = '#9aa1aa'; ctx.fillRect(x, y, pw * .8, ph); ctx.fillStyle = '#0b0c0e'; ctx.fillRect(x + pw * .08, y + ph * .12, pw * .64, ph * .76);
-    const link = kind === 'fw' ? (col === 5 || col === 7) : ((i * 7 + 3) % 10) < 8;
+    const link = (kind === 'fw' ? (col === 5 || col === 7) : ((i * 7 + 3) % 10) < 8) && !FD && !(F === 'wan' && col === 7 && r === 0);
     const on = link && Math.random() > st.act * .9;
     ctx.fillStyle = link ? (on ? '#5cff7a' : '#1f6b33') : '#333'; ctx.fillRect(x + pw * .1, y + (r === 0 ? -H * .055 : ph + H * .015), pw * .22, H * .04);
     ctx.fillStyle = link && Math.random() < st.act ? '#ffb020' : '#4a3a10'; ctx.fillRect(x + pw * .5, y + (r === 0 ? -H * .055 : ph + H * .015), pw * .22, H * .04);
@@ -495,7 +552,7 @@ function drawPanel(st) {
   for (let i = 0; i < sfp; i++) {
     const x = W * (x1 + .015) + (i % 2) * W * .065, y = sfp === 4 ? H * (.12 + Math.floor(i / 2) * .44) : H * (.12 + i * .44);
     ctx.fillStyle = '#7d8590'; ctx.fillRect(x, y, W * .055, H * .32); ctx.fillStyle = '#111'; ctx.fillRect(x + W * .006, y + H * .05, W * .043, H * .22);
-    const up = kind === 'switch' && i === 3;
+    const up = kind === 'switch' && i === 3 && !FD;
     ctx.fillStyle = up ? (Math.random() < st.act ? '#fff1a8' : '#ffd23f') : '#333'; ctx.fillRect(x + W * .015, y - H * .05, W * .02, H * .035);
   }
   st.tex.needsUpdate = true;
@@ -550,7 +607,8 @@ function makeAP(model) {
   if (model === '505') { const m = new THREE.Mesh(new THREE.BoxGeometry(.55, .08, .55), MAT.white); g.add(m); } else cyl(.32, .36, .08, MAT.white, 0, 0, 0, g, 24);
   const led = new THREE.Mesh(new THREE.SphereGeometry(.04, 8, 6), new THREE.MeshBasicMaterial({ color: model === '505' ? 0x3ddc84 : 0x29b6ff })); led.position.set(0, -.05, .18); g.add(led);
   const r = new THREE.Mesh(new THREE.TorusGeometry(.4, .025, 6, 32), new THREE.MeshBasicMaterial({ color: model === '505' ? 0x3ddc84 : 0x29b6ff, transparent: true, opacity: .6, depthWrite: false }));
-  r.rotation.x = Math.PI / 2; r.position.y = -.1; r.userData.noPick = true; g.add(r); apRings.push({ r, ph: Math.random() });
+  r.rotation.x = Math.PI / 2; r.position.y = -.1; r.userData.noPick = true; g.add(r); const rr = { r, ph: Math.random() }; apRings.push(rr);
+  Object.assign(g.userData, { led, ledC: model === '505' ? 0x3ddc84 : 0x29b6ff, ringRef: rr });
   return g;
 }
 const tvCanvas = document.createElement('canvas'); tvCanvas.width = 256; tvCanvas.height = 144;
@@ -578,7 +636,7 @@ function makePerson(o) {
   g.scale.setScalar(o.scale ?? 1);
   const bub = label('', 'bub'); bub.position.set(0, 2.5, 0); g.add(bub);
   const nm = label(o.name, 'pc'); nm.position.set(0, 2.2, 0); g.add(nm);
-  Object.assign(g.userData, { hipL, hipR, shL, shR, bub, phase: Math.random() * 6, o });
+  Object.assign(g.userData, { hipL, hipR, shL, shR, bub, nm, phase: Math.random() * 6, o });
   return g;
 }
 function seat(p) { p.userData.hipL.rotation.x = p.userData.hipR.rotation.x = -Math.PI / 2; p.position.y -= .35 * (p.userData.o.scale ?? 1); p.userData.seated = true; }
@@ -650,6 +708,13 @@ function roomFill(r, fg, bt) {
       const model = apCount < 12 ? '303' : '505'; apCount++;
       const ap = makeAP(model); ap.position.set(cx, FH - .25, 0); fg.add(ap); r.ap = ap; r.model = model;
       APLIST.push(r);
+      const poe = new THREE.Group(); box(.5, .07, .28, MAT.dark, 0, 0, 0, poe);
+      for (let k = 0; k < 8; k++) box(.04, .03, .02, MAT.chip, -.19 + k * .054, 0, .141, poe, false);
+      const pled = new THREE.Mesh(new THREE.SphereGeometry(.02, 6, 6), new THREE.MeshBasicMaterial({ color: 0x3ddc84 })); pled.position.set(-.22, .025, .145); poe.add(pled); poe.userData.pled = pled;
+      poe.position.set(x1 - .45, 1.14, -D / 2 + .38); fg.add(poe); r.poe = poe;
+      const cu = new THREE.CatmullRomCurve3([V(x1 - .45, 1.18, -D / 2 + .38), V(x1 - .45, FH - .12, -D / 2 + .3), V(cx, FH - .12, -D / 2 + .3), V(cx, FH - .12, -.5), V(cx, FH - .25, 0)]);
+      fg.add(new THREE.Mesh(new THREE.TubeGeometry(cu, 24, .018, 4), MAT.cableB));
+      pickable(poe, { title: `教室 ${r.name} PoE 交換器（GS1900-8HP）`, html: '依縣網指引 2 附件四，班級教室的接法必須是：<b>牆面資訊插座 → PoE 交換器 → UTP 線（電力＋資料）→ AP</b>，PoE 交換器另接市電 110V。AP 燈號不亮時，要檢查這段連接。' });
       pickable(ap, { title: `教室 ${r.name} 無線 AP（Aruba ${model}）`, html: apHtml(r) });
     } else {
       for (let i = 0; i < 4; i++) bt.add(IG.mini, M([0xffb3c1, 0xffe08a, 0xa8e6cf, 0xa0c4ff][i]), x0 + 1.8 + (i % 2) * 1.6, .22, -1.3 + Math.floor(i / 2) * 2.4);
@@ -850,7 +915,7 @@ function trafficTick(dt) {
   spawnAcc += dt; const rate = isMobile ? .14 : .085;
   while (spawnAcc > rate) {
     spawnAcc -= rate; if (packets.length > (isMobile ? 70 : 130)) continue;
-    const l = leaves[Math.floor(Math.random() * leaves.length)];
+    const l = leaves[Math.floor(Math.random() * leaves.length)]; if (routeBlocked(l.id)) continue;
     spawnPacket(l.id, Math.random() < .35, VL[l.vlan].c); stats.vlan[l.vlan] = (stats.vlan[l.vlan] || 0) + 1;
   }
   if (anomaly && Math.random() < dt * 14) spawnPacket(anomaly.leaf, true, 0xff2020, true);
@@ -1136,6 +1201,7 @@ let roleTween = null;
 function setRole(on) { roleTween?.kill(); haloMat.opacity = 0; [cs, es01, cabES02.userData.dev, cabES03.userData.dev, cabES04.userData.dev, cabES05.userData.dev].forEach(d => d.userData.lbl?.element.classList.toggle('role', on)); if (on) roleTween = gsap.to(haloMat, { opacity: .55, duration: .7, yoyo: true, repeat: -1 }); }
 function goCore() { if (!bExploded) toggleBuildings(true); fly('core', 1.8); }
 function openTeach(tab, flyTo = true) {
+  if ($('#drill').style.display === 'block') closeDrill();
   $('#info').style.display = 'none'; $('#teach').style.display = 'block'; $('#bTeach').classList.add('on');
   document.querySelectorAll('.tabs button').forEach(b => b.classList.toggle('on', b.dataset.tab === tab));
   document.querySelectorAll('.tb').forEach(b => b.classList.toggle('on', b.id === 'tb-' + tab));
@@ -1146,7 +1212,7 @@ document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => { sfx('
 $('#teachX').onclick = () => { $('#teach').style.display = 'none'; $('#bTeach').classList.remove('on'); setRole(false); };
 $('#bTeach').onclick = () => { sfx('click'); if ($('#teach').style.display === 'block') $('#teachX').onclick(); else openTeach(document.querySelector('.tabs button.on').dataset.tab); };
 $('#bHome').onclick = () => { sfx('click'); fly('home'); };
-$('#bCore').onclick = () => { sfx('click'); goCore(); showInfo(core.userData.info || { title: '', html: '' }); };
+$('#bCore').onclick = () => { sfx('click'); if ($('#drill').style.display === 'block') closeDrill(); goCore(); showInfo(core.userData.info || { title: '', html: '' }); };
 $('#bExplode').onclick = () => { if (!bExploded) fly('home'); toggleBuildings(); };
 $('#bSound').onclick = toggleAudio;
 $('#bDash').onclick = () => { sfx('click'); const d = $('#dash'); d.style.display = d.style.display === 'none' ? 'block' : 'none'; $('#bDash').classList.toggle('on', d.style.display !== 'none'); };
@@ -1160,6 +1226,387 @@ $('#labFly').onclick = () => fly('lab');
 if (isMobile) { $('#dash').classList.add('min'); $('#dashMin').textContent = '+'; }
 sizeChart(); renderMac();
 
+/* ===================== 故障演練（依屏東縣教育網路中心 114.5.8 處理指引） ===================== */
+const CONTACT = '屏東縣教育網路中心（林先生）08-7364563';
+const WEBC = '屏東縣教育網路中心（林先生）08-7369482';
+const NSS = 'NSS WEB 校園網站維護廠商（恆煦資訊）03-3579080 分機 220，LINE 線上客服 ID：@263ohszc';
+const rnd = a => a[Math.floor(Math.random() * a.length)], ri = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+const NETS = { admin: { pre: '192.168.1.', gw: '192.168.1.2' }, student: { pre: '192.168.3.', gw: '192.168.3.254' }, teach: { pre: '192.168.20.', gw: '192.168.20.254' } };
+const gNet = g => ({ pre: `192.168.10${g}.`, gw: `192.168.10${g}.254` });
+const rmac = () => Array.from({ length: 6 }, () => ri(0, 255).toString(16).padStart(2, '0').toUpperCase()).join(':');
+const linkOf = (a, b) => links.find(L => (L.a.id === a && L.b.id === b) || (L.a.id === b && L.b.id === a));
+
+/* ---- faults ---- */
+const faults = { blocked: new Set(), undo: [] };
+const redLinkMat = new THREE.MeshStandardMaterial({ color: 0xff2a2a, emissive: 0xff0000, emissiveIntensity: .6 });
+function routeBlocked(id) { if (faults.blocked.has('CLOUD')) return true; return routes[id].some(s => faults.blocked.has(s.to)); }
+function fBlock(id) { faults.blocked.add(id); for (let k = packets.length - 1; k >= 0; k--) if (routeBlocked(packets[k].leafId)) { scene.remove(packets[k].m); packets.splice(k, 1); } }
+function fDev(dev, mode) { const p = dev.userData.panel; p.fault = mode; faults.undo.push(() => { p.fault = null; }); }
+function fLinkRed(L) { if (!L) return; const m = L.mesh.material; L.mesh.material = redLinkMat; faults.undo.push(() => { L.mesh.material = m; }); }
+function fAP(ap) { const u = ap.userData; u.led.material.color.set(0x222222); u.ringRef.off = true; faults.undo.push(() => { u.led.material.color.set(u.ledC); u.ringRef.off = false; }); }
+function fPoE(poe) { const l = poe.userData.pled; l.material.color.set(0x222222); faults.undo.push(() => l.material.color.set(0x3ddc84)); }
+function setVis(o, v) { o.visible = v; o.traverse(c => { if (c.isCSS2DObject && c !== alertL) c.visible = v; }); }
+function fObj(o, parent, x, y, z) { parent.add(o); o.position.set(x, y, z); setVis(o, true); faults.undo.push(() => setVis(o, false)); }
+function clearFaults() { faults.undo.splice(0).reverse().forEach(f => f()); faults.blocked.clear(); }
+function reboot(dev) { dev.userData.panel.fault = 'off'; sfx('whoosh'); setTimeout(() => clearFaults(), 1800); }
+function shown(o) { for (let p = o; p; p = p.parent) if (!p.visible) return false; return true; }
+
+/* ---- scene props for drills ---- */
+const alertL = label('<span class="bob">❗</span>', 'alert'); alertL.visible = false;
+function alertOn(p) { p.add(alertL); alertL.position.set(0, 2.9, 0); alertL.visible = true; }
+function alertOff() { alertL.visible = false; if (alertL.parent) alertL.parent.remove(alertL); }
+const rep = makePerson({ name: '報案人', shirt: 0xd35400, pants: 0x2c3e50, badge: 0xffffff }); scene.add(rep);
+pickable(rep, { title: '報案人' }); setVis(rep, false);
+function showRep(R, name) { R.fg.add(rep); rep.position.set(R.x0 + .55, .2, .3); rep.rotation.y = 0; rep.userData.nm.element.innerHTML = name; rep.userData.info.title = name; setVis(rep, true); alertOn(rep); faults.undo.push(() => { alertOff(); setVis(rep, false); }); }
+const rogue = new THREE.Group(); scene.add(rogue);
+box(.4, .07, .28, MAT.white, 0, 0, 0, rogue); [-.13, .13].forEach(x => cyl(.012, .012, .34, MAT.dark, x, .2, -.11, rogue, 6));
+{ const l = new THREE.Mesh(new THREE.SphereGeometry(.025, 6, 6), new THREE.MeshBasicMaterial({ color: 0x3ddc84 })); l.position.set(.14, .04, .145); rogue.add(l); }
+pickable(rogue, { title: '私接的 IP 分享器', html: '有人把家用 IP 分享器接到教室網點，它會發放錯誤的 IP（192.168.0.x），讓同網段的設備上不了網。' }); setVis(rogue, false);
+const victim = new THREE.Group(); scene.add(victim);
+{ const ring = new THREE.Mesh(new THREE.TorusGeometry(.75, .05, 8, 36), new THREE.MeshBasicMaterial({ color: 0xff2a2a })); ring.rotation.x = Math.PI / 2; ring.position.y = .06; victim.add(ring); victim.userData.ring = ring;
+  const col = new THREE.Mesh(new THREE.CylinderGeometry(.75, .75, 1.9, 24, 1, true), new THREE.MeshBasicMaterial({ color: 0xff3030, transparent: true, opacity: .14, depthWrite: false, side: THREE.DoubleSide })); col.position.y = 1; victim.add(col); }
+pickable(victim, { title: '受害設備' }); setVis(victim, false);
+
+/* ---- camera helpers ---- */
+function bOf(o) { return buildings.find(B => { for (let p = o; p; p = p.parent) if (p === B.g) return true; return false; }); }
+function flyObj(o, opt = {}) {
+  const t = o.getWorldPosition(V()); if (opt.dy) t.y += opt.dy; const B = bOf(o);
+  const dir = B ? V(Math.sin(B.o.rot), 0, Math.cos(B.o.rot)) : V(.6, 0, .8); if (opt.back) dir.negate();
+  const k = camera.aspect < .8 ? 1.45 : 1, d = (opt.d ?? 11) * k;
+  const p = t.clone().addScaledVector(dir, d).add(V(dir.z * 2.5 * k, (opt.up ?? 3) * k, -dir.x * 2.5 * k));
+  gsap.to(camera.position, { x: p.x, y: p.y, z: p.z, duration: 1.5, ease: 'power2.inOut' }); gsap.to(controls.target, { x: t.x, y: t.y, z: t.z, duration: 1.5, ease: 'power2.inOut' });
+}
+function ensureExploded() { if (!bExploded) { toggleBuildings(true); return 1.75; } return gsap.isTweening(bstate) ? 1.75 : 0; }
+
+/* ---- simulated screens ---- */
+const SIM = '<i class="sim">模擬畫面</i>';
+const scr = (cls, inner) => `<div class="scr ${cls}">${SIM}${inner}</div>`;
+function sCmd(o) {
+  const L = [`C:\\Users\\teacher&gt; ipconfig${o.all ? ' /all' : ''}`, '', 'Windows IP 設定', '', `${o.adapter || '乙太網路卡 乙太網路'}:`, ''];
+  if (o.mode === 'disc') L.push('   媒體狀態 . . . . . . . . . . . . : <b class="hl">媒體已中斷連線</b>', '   連線特定 DNS 尾碼 . . . . . . . . :');
+  else {
+    if (o.all) L.push(`   描述 . . . . . . . . . . . . . . : Wireless Network Adapter`, `   實體位址 . . . . . . . . . . . . : <b class="hl">${o.mac.replace(/:/g, '-')}</b>`);
+    if (o.mode === 'apipa') L.push('   自動設定 IPv4 位址 . . . . . . . : <b class="hl">169.254.37.12</b>', '   子網路遮罩 . . . . . . . . . . . : 255.255.0.0', '   預設閘道 . . . . . . . . . . . . : <b class="hl">（空白）</b>');
+    else L.push(`   IPv4 位址 . . . . . . . . . . . . : <b class="hl">${o.ip}</b>`, '   子網路遮罩 . . . . . . . . . . . : 255.255.255.0', `   預設閘道 . . . . . . . . . . . . : <b class="hl">${o.gw}</b>`);
+  }
+  return scr('cmd', `<div class="bar2">命令提示字元</div><pre>${L.join('\n')}</pre>`);
+}
+function sBrowser(url, kind) {
+  const body = kind === 'forti' ? `<div style="padding:16px;display:flex;justify-content:center"><div style="width:220px;border:1px solid #cfd6df;border-radius:6px;overflow:hidden"><div style="background:#3f9a3f;color:#fff;padding:8px;font-weight:700">FortiGate 80E</div><div style="padding:10px;display:grid;gap:7px"><div class="fld">使用者名稱</div><div class="fld">密碼</div><div style="background:#3f9a3f;color:#fff;text-align:center;padding:5px;border-radius:4px">登入</div></div></div></div>`
+    : kind === 'router' ? `<div style="padding:12px"><div style="background:#4a5568;color:#fff;padding:7px 10px;border-radius:5px;font-weight:700">Wireless Router 管理介面</div><table class="tbl" style="margin-top:8px"><tr><td>WAN 狀態</td><td>已連線</td></tr><tr><td>LAN IP</td><td>192.168.0.1</td></tr><tr><td>DHCP 伺服器</td><td><b>啟用</b>（發放 192.168.0.100–199）</td></tr><tr><td>無線 SSID</td><td>Free_WiFi</td></tr></table></div>`
+    : `<div style="padding:26px;text-align:center;color:#666">⚠ 無法連上這個網站</div>`;
+  return scr('brw', `<div class="url">🔒 ${url}</div>${body}`);
+}
+function sTablet(os, list) {
+  const t = { ios: 'iPad 設定 › Wi‑Fi', android: 'Android 設定 › WiFi', win: 'Windows › 可用的網路' }[os];
+  return scr('light', `<div class="ph2">${t}</div>${list.map(x => `<div class="wrow${x.me ? ' me' : ''}"><span>📶 ${x.n}</span><small>${x.note || '🔒'}</small></div>`).join('')}`);
+}
+const PRIVFIX = { ios: '設定 → Wi‑Fi → 班級 SSID → 將「專用 Wi‑Fi 位址」關閉', android: '設定 → WiFi → 班級 SSID → 隱私 → 改選「使用裝置 MAC」', win: '設定 → 網路和網際網路 → WiFi → 關閉「隨機硬體位址」；再到「管理已知的網路」→ 該 SSID → 也關閉' };
+function sPriv(os, ssid) {
+  const rows = os === 'ios' ? [['自動加入', '<span class="tg on"></span>'], ['<b>專用 Wi‑Fi 位址</b>', '<span class="tg on"></span>'], ['Wi‑Fi 位址', '隨機（每次不同）']]
+    : os === 'android' ? [['自動重新連線', '開啟'], ['<b>隱私（MAC 位址類型）</b>', '<b>使用隨機 MAC</b>'], ['計量付費', '自動偵測']]
+      : [['<b>隨機硬體位址</b>', '<span class="tg on"></span> 開啟'], ['計量付費連線', '關閉'], ['IP 指派', '自動 (DHCP)']];
+  return scr('light', `<div class="ph2">${ssid} 班級 SSID › 設定</div>${rows.map(r => `<div class="wrow"><span>${r[0]}</span><small>${r[1]}</small></div>`).join('')}`);
+}
+function sMac(os, c) {
+  if (os === 'win') return sCmd({ all: true, mode: 'ok', adapter: '無線區域網路介面卡 Wi-Fi', ip: c.ip, gw: c.gw, mac: c.mac });
+  const rows = os === 'ios' ? [['型號名稱', 'iPad'], ['序號', c.sn], ['Wi‑Fi 位址', c.mac], ['藍牙', rmac()], ['IP 位址（Wi‑Fi 頁）', c.ip]] : [['IP 位址', c.ip], ['裝置的 Wi‑Fi MAC 位址', c.mac], ['序號', c.sn], ['開機時間', '12:41:07']];
+  return scr('light', `<div class="ph2">${os === 'ios' ? '設定 › 一般 › 關於本機' : '設定 › 關於手機 › 狀態'}</div>${rows.map(r => `<div class="wrow"><span>${r[0]}</span><small>${r[1]}</small></div>`).join('')}`);
+}
+const LED = (n, c) => `<span class="led"><i class="${c}"></i>${n}</span>`;
+function sLed(kind, s) {
+  if (kind === 'sw') return scr('ledp', `<div class="devn">${s.name}<small>ZyXEL XGS2210-52・左方 4 顆燈號</small></div><div class="leds">${LED('PWR', s.pwr)}${LED('SYS', s.sys)}${LED('③', s.pwr && s.sys === 'g' ? 'g' : '')}${LED('④', '')}</div><div class="pstrip">${Array.from({ length: 24 }, (_, i) => `<i class="${s.ports && (i * 7 + 3) % 10 < 7 ? (i % 3 ? 'g' : 'a') : ''}"></i>`).join('')}</div><div class="small">提示：至少 PWR（電源）與 SYS（系統）應亮綠燈</div>`);
+  if (kind === 'fw') return scr('ledp fwp', `<div class="devn">${s.name}<small>左方 2 顆燈號與對外／對內埠</small></div><div class="leds">${LED('POWER', s.power)}${LED('STATUS', s.status)}<span style="width:14px"></span>${LED('WAN1', s.wan1)}${LED('WAN2', s.wan2)}${LED('Port1', s.port1)}</div><div class="small">WAN1：中華電信／觀昇線路　WAN2：→ CS Port3　Port1-2：→ CS Port1</div>`);
+  if (kind === 'ap') return scr('ledp apv', `<div class="apdisk"><span>aruba</span></div><div><div class="devn">${s.name}</div><div class="leds">${LED('系統狀態', s.sys)}${LED('無線電狀態', s.radio)}</div><div class="small">正常：兩顆燈皆為綠燈恆亮</div></div>`);
+  return scr('ledp', `<div class="devn">交換器孔位特寫<small>線號 ${s.line}</small></div><div class="rj"><i class="${s.c}"></i><div class="hole"></div></div><div class="small">依網路線路編號，在交換器找出相同線號的孔位</div>`);
+}
+function sPoE(bad) {
+  return scr('light', `<div class="ph2">AP 供電連接示意（縣網指引 2 附件四）</div><div class="poe"><div class="nd">牆面資訊插座</div><span>→</span><div class="nd">PoE 交換器<br><small>GS1900-8HP</small></div><span>→ UTP<br><small>電力＋資料</small> →</span><div class="nd">AP</div></div><div class="poe"><div class="nd ${bad ? 'bad' : ''}">市電 110V 插座</div><span class="${bad ? 'badt' : ''}">${bad ? '✕ 電力線未插上' : '— 電力線 —'}</span><div class="nd">PoE 交換器</div></div>`);
+}
+function sPC() { return scr('light', `<div class="ph2">電腦背面特寫</div><div class="poe"><div class="nd">主機網卡孔<br><small>燈號不亮</small></div><span class="badt">✕ 接頭鬆脫</span><div class="nd">網路線<br><small>往牆面資訊插座</small></div></div>`); }
+function sMsg(c) {
+  return scr('light', `<div class="sms"><small>簡訊・剛剛</small><br>【教育機構資安通報】貴單位發生資安事件（事件單編號 ${c.ev}），請儘速登入教育機構資安通報平台 https://info.cert.tanet.edu.tw 確認並完成通報應變。</div><div class="mail"><b>主旨：</b>[資安事件通知] ${c.ev} 入侵事件警訊<br><b>寄件者：</b>教育機構資安通報平台<br>事件類型：入侵事件警訊（殭屍電腦 Bot）<br>請貴單位資安聯絡人登入平台處理。</div>`);
+}
+function sTicket(c) {
+  return scr('light', `<div class="ph2">教育機構資安通報平台・事件單 ${c.ev}</div><table class="tbl"><tr><th>事件類型</th><td>入侵事件警訊</td></tr><tr><th>原發布編號</th><td>TWCERTCC-INT-${c.d.replace(/-/g, '').slice(0, 6)}-0337</td></tr><tr><th>原發現時間</th><td>${c.ts}</td></tr><tr><th>事件主旨</th><td>屏東縣復興國小（設備 IP：<b>${c.pub}</b>）疑似植入 Bot 程式成為殭屍網路成員</td></tr><tr><th>建議措施</th><td>檢查防火牆紀錄是否與中繼站連線；更新系統；依系統入侵復原方式處理</td></tr><tr><th>附件</th><td>如附件（請至「事件附檔下載」）</td></tr></table>`);
+}
+function sLog(c) {
+  return scr('cmd', `<div class="bar2">事件附檔 Log（下載內容）</div><pre>timestamp|src_ip|src_port|src_asn|src_http_host|infection|<b class="hl">cc_ip</b>|cc_port|cc_asn|name
+${c.ts}+0800|${c.pub}|${ri(50000, 65000)}|AS1659||${c.inf}|<b class="hl">${c.cc}</b>|${c.ccp}|13335|屏東縣復興國小</pre>`);
+}
+function sNC() {
+  return scr('light', `<div class="ph2">N‑Cloud 智慧網管平台 › 事件 › 事件查詢</div><table class="tbl"><tr><th>查詢時間區段</th><td>○ 選擇時間區段　○ 區間時間（起迄）</td></tr><tr><th>報表事件依據</th><td>● Syslog　○ Flow</td></tr><tr><th>設備</th><td>［　　　　　　］＋</td></tr><tr><th>IP 過濾</th><td>○ 同時判斷來源與目的 IP　○ 判斷來源或目的 IP</td></tr></table><div style="margin-top:6px;text-align:right"><span class="fbtn">🔍 啟動查詢</span></div>`);
+}
+function sNCRes(c) {
+  const row = t => `<tr><td>${t}</td><td>Fortigate 80E</td><td><b>${c.ip}</b></td><td style="color:#d33">${c.cc}</td><td>${c.ccp}</td><td>${c.host}</td><td>${c.mac}</td><td><b>${c.es}/${c.swp}</b></td></tr>`;
+  return scr('light', `<div class="ph2">N‑Cloud 事件查詢結果（共 3 筆）</div><div style="overflow:auto"><table class="tbl" style="white-space:nowrap"><tr><th>時間</th><th>設備</th><th>來源 IP</th><th>目的 IP</th><th>目的 Port</th><th>來源主機名稱</th><th>來源 MAC</th><th>來源 IP 所屬交換器介面</th></tr>${row(c.t1)}${row(c.t2)}${row(c.t3)}</table></div>`);
+}
+function sDeface() { return scr('brw', `<div class="url">🔒 學校網站首頁</div><div style="padding:0"><div style="background:#2a6f3f;color:#fff;padding:7px 10px;font-weight:700">屏東縣屏東市復興國民小學</div><div style="background:#000;color:#3f3;text-align:center;padding:22px;font:700 20px ui-monospace,monospace">HACKED !!!<br><small style="color:#ccc;font-size:11px">網頁內容遭竄改（模擬）</small></div></div>`); }
+function sChart() {
+  const up = Array.from({ length: 40 }, (_, i) => i < 22 ? 30 + Math.random() * 15 : 230 + Math.random() * 60), dn = Array.from({ length: 40 }, () => 110 + Math.random() * 40);
+  const pl = a => a.map((v, i) => `${i * 7.5},${90 - v / 4}`).join(' ');
+  return scr('cmd', `<div class="bar2">FortiGate 儀表板 › WAN1 流量（Mbps）</div><svg viewBox="0 0 300 95" style="width:100%;height:110px;display:block;background:#0c1424"><polyline points="${pl(dn)}" fill="none" stroke="#38e1ff" stroke-width="2"/><polyline points="${pl(up)}" fill="none" stroke="#ff4040" stroke-width="2.5"/><text x="6" y="12" fill="#38e1ff" font-size="9">下載（外對內）</text><text x="96" y="12" fill="#ff6060" font-size="9">上傳（內對外）暴增</text></svg>`);
+}
+function sTopN(c) {
+  return scr('light', `<div class="ph2">N‑Cloud › 報表 › Top N（今日上傳流量排行）</div><table class="tbl"><tr><th>#</th><th>來源</th><th>上傳</th></tr>${c.top.map((x, i) => `<tr><td>${i + 1}</td><td>${x[0]}</td><td>${x[1]}</td></tr>`).join('')}</table>`);
+}
+
+/* ---- step helpers ---- */
+const C = (q, opts, x = {}) => ({ t: 'choice', q, opts, ...x });
+const P = (q, target, ok, x = {}) => ({ t: 'pick', q, target, ok, ...x });
+const I = (html, x = {}) => ({ t: 'info', html, ...x });
+const accept = (who, say) => P(`<b>${who}</b>：「${say}」<br>請在 3D 模型中點選頭上有 ❗ 的人物接案。`, rep, '已接案，開始排除。', { fly: [rep, { up: 1.2, d: 9 }], onOk: alertOff });
+const firstIP = () => C('接案後，依指引第一步要做什麼？', [
+  ['在該處的電腦開「命令提示字元」，執行 <code>ipconfig</code> 檢查是否取得 IP', true, '四份指引的第一步都是先確認 IP：有 IP、沒 IP 是兩條不同的排查路線。'],
+  ['先把防火牆電源拔插一次', false, '還沒判斷問題在哪就重開核心設備，會讓全校斷線，也可能掩蓋原因。'],
+  ['直接打電話給電信業者', false, '還不知道是校內還是對外線路的問題，先在校內判斷。'],
+  ['把電腦重灌', false, '與網路異常無關，而且非常耗時。']]);
+const apipa = () => C('判讀 ipconfig 的結果：', [
+  ['沒有取得學校 IP：169.254.x.x 是電腦自己產生的位址，預設閘道也是空白', true, '學校內部應取得 192.168.xxx.xxx；169.254 代表沒有從 DHCP 拿到 IP。'],
+  ['有取得 IP，可以上網', false, '169.254 不是學校的 192.168.x.x。'],
+  ['IP 正常，是 DNS 設錯', false, '連 IP 都沒有，還談不到 DNS。']], { screen: () => sCmd({ mode: 'apipa' }) });
+
+const ESD = [
+  { id: 'ES02', name: 'FSPS-ES02', where: '東棟 1F', bname: '東棟', obj: cabES02, dev: cabES02.userData.dev, swp: 'swp44', rep: () => room('E', 0, '學務處'), who: '學務處老師', net: 'admin' },
+  { id: 'ES03', name: 'FSPS-ES03', where: '南棟 2F 樓梯間', bname: '南棟', obj: cabES03, dev: cabES03.userData.dev, swp: 'swp45', rep: () => room('S', 1, '302'), who: '302 導師', net: 'student' },
+  { id: 'ES04', name: 'FSPS-ES04', where: '西棟 2F 自然教室', bname: '西棟', obj: cabES04, dev: cabES04.userData.dev, swp: 'swp51（光纖）', rep: () => room('W', 1, '音樂教室'), who: '音樂老師', net: 'student' },
+  { id: 'ES05', name: 'FSPS-ES05', where: '北棟 1F', bname: '北棟', obj: cabES05, dev: cabES05.userData.dev, swp: 'swp46', rep: () => room('N', 0, '203'), who: '203 導師', net: 'student' },
+];
+const ESOBJ = { ES01: { name: 'FSPS-ES01', where: '東3F機房', obj: es01 }, ES02: ESD[0], ES04: ESD[2] };
+const apRoom = n => APLIST.find(r => r.name === n);
+
+const F1 = ['用桌上型電腦檢查是否取得 IP（ipconfig）', '有 IP → 瀏覽器輸入 https://預設閘道，確認能連到學校防火牆 → 可以：通知學校租用的電信業者（中華電信或凱擘）查修對外線路', '沒有 IP → 依學校網路平面圖判斷電腦連到哪台邊際交換器 → 檢查邊際交換器燈號 → 骨幹交換器燈號 → 防火牆燈號', '燈號不正常：現場拔插設備電源，觀察是否恢復正常', `仍異常：聯繫 ${CONTACT}`];
+const F2 = ['載具是否看到班級 SSID？', '有 → 檢查欲連接 SSID 的 WiFi 專用位址是否關閉 → 已關閉仍無法連上：查詢載具 WiFi MAC，聯繫教網中心', '沒有 → 檢查班級 AP 燈號（系統狀態、無線電狀態應為綠燈恆亮）→ 重啟 AP 電源 → 仍看不到：檢視 AP、PoE 交換器與教室網點的連接', `仍異常：聯繫 ${CONTACT}`];
+const F3 = ['資訊設備檢查是否取得 IP', '有 IP → 瀏覽器輸入預設閘道：是學校防火牆但仍不能上網 → 聯繫教網中心；不是防火牆 → 找出該設備，拔除網路線，資訊設備重開後再檢查', '沒有 IP（有線）→ 檢查網路線是否接在網卡 → 依線號檢查交換器孔位燈號（不亮異常、綠燈 1G、紅燈 100M）', '沒有 IP（無線）→ 確認 SSID、帳號密碼、WiFi 專用位址已關閉、WiFi MAC 已提供教網中心', `仍異常：聯繫 ${CONTACT}`];
+const F0 = ['收到簡訊及信箱通知 → 登入教育機構資安通報平台（https://info.cert.tanet.edu.tw）確認事件單、填寫通報應變內容', '從事件單資訊確認受害設備 IP（事件附檔下載 Log）', '透過學校防火牆／N‑Cloud 查出受害設備位於學校哪個區域', '找到受害設備，立即切斷網路', '掃毒、系統還原；無效則重新安裝作業系統（可尋求電腦維護廠商）', `不熟悉防火牆操作：${CONTACT}`];
+
+const SC = [
+  { id: 'wan', no: 1, cat: 0, title: '全校斷網：對外線路中斷', desc: '有 IP、連得到防火牆，卻上不了網', flow: F1,
+    ctx(r) { const n = r ? rnd(['校長室', '總務處', '學務處']) : '學務處'; return { R: room('E', 0, n), who: n === '校長室' ? '校長' : n + '老師', ip: NETS.admin.pre + ri(20, 90) }; },
+    setup(c) { showRep(c.R, c.who); fBlock('CLOUD'); fLinkRed(linkOf('CLOUD', 'FW')); fDev(fw, 'wan'); },
+    steps: c => [
+      accept(c.who, '全校好像都不能上網了，任何網站都打不開！'), firstIP(),
+      C('判讀 ipconfig 的結果：', [['有取得學校內部 IP（192.168.x.x），也有預設閘道', true, '學校內部應取得 192.168.xxx.xxx，代表電腦→交換器→防火牆的內部路徑大致正常。'], ['沒有取得 IP', false, `畫面上 IPv4 是 ${c.ip}，已經取得。`], ['取得的是對外公開 IP', false, '192.168.x.x 是內部私有位址。']], { screen: () => sCmd({ mode: 'ok', ip: c.ip, gw: NETS.admin.gw }) }),
+      C('有 IP 之後，依指引下一步？', [[`開瀏覽器，網址列輸入 <code>https://${NETS.admin.gw}</code>（預設閘道），看能否連到學校防火牆`, true, '指引 1 附件二：出現防火牆登入頁並能以管理者帳密登入，可初步判斷防火牆正常。'], ['到邊際交換器看燈號', false, '那是「沒有取得 IP」的路線；有 IP 代表內部大致正常。'], ['重新安裝網路卡驅動程式', false, '電腦已取得 IP，網卡正常。']]),
+      C('瀏覽器出現 FortiGate 登入頁，代表？', [['能連到學校防火牆，防火牆初步判斷正常，問題可能在對外線路', true, '指引 1：可以連結學校防火牆 → 通知電信業者查修對外線路。'], ['防火牆故障', false, '能顯示登入頁代表防火牆有回應。'], ['電腦中毒', false, '與這個判讀無關。']], { screen: () => sBrowser('https://' + NETS.admin.gw, 'forti') }),
+      P('到東3F機房，在 3D 模型中點選學校的出口閘道器（FortiGate 80E 防火牆）。', fw, '找到防火牆，注意紅色的對外線路。', { fly: [fw, { up: .5, d: 8 }] }),
+      C('防火牆燈號如上，依指引應該？', [['通知學校租用的電信業者查修對外線路（指引：中華電信或凱擘；本校簡報：中華電信／觀昇）', true, 'POWER、STATUS、Port1 正常，只有 WAN1 不亮：防火牆正常、對外線路中斷。可先確認 WAN1 網路線有接好（指引 1 附件四）。'], ['拔插骨幹交換器電源', false, '骨幹交換器負責校內，與對外線路無關。'], ['聯繫 NSS WEB 校園網站維護廠商', false, '那是學校網頁被竄改時的窗口。']], { screen: () => sLed('fw', { name: 'FortiGate 80E', power: 'g', status: 'g', wan1: '', wan2: 'g', port1: 'g' }) }),
+      I(`電信業者修復線路後，WAN1 恢復綠燈，全校恢復上網。✅<br><small>處理後仍異常，聯繫 ${CONTACT}。</small>`, { enter: clearFaults }),
+    ] },
+  { id: 'es', no: 2, cat: 0, title: '某棟斷網：邊際交換器當機', desc: '整棟拿不到 IP，依平面圖找 ES', flow: F1,
+    ctx(r) { const es = r ? rnd(ESD) : ESD[3]; return { es, R: es.rep() }; },
+    setup(c) { showRep(c.R, c.es.who); fDev(c.es.dev, 'down'); fBlock(c.es.id); fLinkRed(linkOf('CS', c.es.id)); },
+    steps: c => { const es = c.es; return [
+      accept(es.who, `我們${es.bname}的電腦、電視都不能上網了！`), firstIP(), apipa(),
+      C('沒有取得 IP，依指引下一步？', [['查看學校網路平面圖，判斷這台電腦可能連到哪一台邊際交換器', true, '指引 1：依學校平面圖，判斷該電腦可能連結的邊際交換器所在位置。'], ['先到防火牆拔插電源', false, '指引的順序是由近到遠：邊際交換器 → 骨幹交換器 → 防火牆。'], ['通知電信業者', false, '連校內 IP 都拿不到，是校內問題。']]),
+      C(`依平面圖，${es.bname}的電腦接哪一台邊際交換器？`, ESD.map(e => [`${e.name}（${e.where}）`, e === es, e === es ? `${es.bname}接 ${e.name}，上連 CS ${e.swp}。` : `${e.name} 負責的是${e.bname}。`])),
+      P(`到 ${es.where}，在 3D 模型中點選 ${es.name} 的機櫃。`, es.obj, '找到了，檢查左方燈號。', { fly: [es.obj, { up: .5, d: 8 }] }),
+      C('交換器燈號如上，判讀？', [['PWR 亮綠燈，但 SYS 不是綠燈、各埠都不亮：交換器異常', true, '指引 1 附件三：至少 PWR 與 SYS 要亮綠燈。'], ['一切正常', false, 'SYS 不是綠燈，且埠燈全滅。'], ['只是省電模式', false, '不是指引的判讀。']], { screen: () => sLed('sw', { name: es.name, pwr: 'g', sys: 'a', ports: false }) }),
+      C('依指引如何處理？', [['現場拔插邊際交換器的電源，觀察重啟後燈號是否恢復', true, '指引 1：燈號不正常，請現場拔插設備電源後，觀察是否恢復正常。'], ['把所有網路線拔掉再重插', false, '容易插錯孔位，也不是指引作法。'], ['直接換一台新的', false, '先拔插重啟觀察。']], { onOk: () => reboot(es.dev) }),
+      I(`重啟後 PWR、SYS 恢復綠燈，各埠燈號開始閃爍，${es.bname}恢復上網。✅<br><small>若邊際交換器正常，依序到骨幹交換器、防火牆檢查；仍異常聯繫 ${CONTACT}。</small>`),
+    ]; } },
+  { id: 'core', no: 3, cat: 0, title: '全校斷網：骨幹交換器／防火牆異常', desc: '每棟都拿不到 IP，依序檢查燈號', flow: F1,
+    ctx(r) { return { tgt: r ? rnd(['CS', 'FW']) : 'CS', R: room('E', 0, '校長室') }; },
+    setup(c) { showRep(c.R, '校長'); if (c.tgt === 'CS') { fDev(cs, 'down'); fBlock('CS'); ['ES01', 'ES02', 'ES03', 'ES04', 'ES05'].forEach(e => fLinkRed(linkOf('CS', e))); } else { fDev(fw, 'down'); fBlock('FW'); fLinkRed(linkOf('FW', 'CS')); } },
+    steps: c => [
+      accept('校長', '每一棟都不能上網，連辦公室也一樣！'), firstIP(), apipa(),
+      C('每一棟同時拿不到 IP，問題最可能出在？', [['全校共用的上游設備（骨幹交換器或防火牆）', true, '各棟邊際交換器同時故障的機率很低；不過指引仍要求依序檢查，避免漏掉。'], ['每台電腦都中毒', false, '不會同時發生在每一棟。'], ['所有 AP 都壞了', false, '有線電腦也不通，與 AP 無關。']]),
+      C('依指引，設備檢查順序是？', [['邊際交換器 → 骨幹交換器 → 防火牆', true, '指引 1：由近到遠逐一觀察燈號。'], ['防火牆 → 骨幹交換器 → 邊際交換器', false, '指引順序是從使用者端往上游。'], ['只看防火牆', false, '會漏掉其他設備的異常。']]),
+      P('先檢查校長室所在東棟 1F 的邊際交換器：點選 FSPS-ES02。', cabES02, 'FSPS-ES02 的 PWR、SYS 都是綠燈，邊際交換器正常。', { fly: [cabES02, { up: .5, d: 8 }] }),
+      P('接著到東3F機房，點選骨幹交換器 FSPS-CS。', cs, '找到骨幹交換器，檢查燈號。', { fly: [cs, { up: .5, d: 8 }] }),
+      ...(c.tgt === 'CS' ? [
+        C('FSPS-CS 燈號如上，判讀與處理？', [['SYS 異常：現場拔插骨幹交換器電源，觀察重啟後燈號', true, '指引 1 附件三：PWR、SYS 若非綠燈，拔插電源觀察重啟狀況。'], ['燈號正常，繼續檢查防火牆', false, 'SYS 是紅燈，埠燈也全滅。'], ['拔掉所有邊際交換器的上連線', false, '會讓問題更難判斷。']], { screen: () => sLed('sw', { name: 'FSPS-CS', pwr: 'g', sys: 'r', ports: false }), onOk: () => reboot(cs) }),
+      ] : [
+        C('FSPS-CS 燈號如上，判讀？', [['PWR、SYS 綠燈，埠燈閃爍：骨幹交換器正常，繼續檢查防火牆', true, '依序往上游檢查。'], ['異常，拔插電源', false, '燈號正常，不必重啟。'], ['檢查完了，打給電信業者', false, '還沒檢查防火牆，而且沒 IP 是校內問題。']], { screen: () => sLed('sw', { name: 'FSPS-CS', pwr: 'g', sys: 'g', ports: true }) }),
+        P('點選同一機櫃上方的防火牆 FortiGate 80E。', fw, '找到防火牆。', { fly: [fw, { up: .5, d: 8 }] }),
+        C('防火牆燈號如上，依指引處理？', [['STATUS 不是綠燈：現場拔插防火牆電源觀察重啟；並確認 WAN1、WAN2、Port1 有綠燈，不亮就檢查網路線', true, '指引 1 附件四。'], ['燈號正常', false, 'STATUS 異常、各埠不亮。'], ['重灌校長室電腦', false, '與防火牆無關。']], { screen: () => sLed('fw', { name: 'FortiGate 80E', power: 'g', status: 'r', wan1: '', wan2: '', port1: '' }), onOk: () => reboot(fw) }),
+      ]),
+      I(`重啟後燈號恢復綠燈，全校恢復上網。✅<br><small>處理後仍異常，聯繫 ${CONTACT}。</small>`),
+    ] },
+  { id: 'ssid', no: 4, cat: 1, title: '看不到班級 SSID', desc: 'AP 燈號、重啟、PoE 接法', flow: F2,
+    ctx(r) { const R = r ? rnd(APLIST) : apRoom('503'); return { R, cause: r ? rnd(['hang', 'poe']) : 'poe', nb: rnd(APLIST.filter(x => x !== R)).name }; },
+    setup(c) { showRep(c.R, `${c.R.name} 導師`); fAP(c.R.ap); fBlock('AP-' + c.R.name); if (c.cause === 'poe') fPoE(c.R.poe); },
+    steps: c => { const R = c.R; return [
+      accept(`${R.name} 導師`, '全班平板都找不到我們班的 Wi‑Fi！'),
+      C('先看學生載具的 Wi‑Fi 清單，看得到班級 SSID 嗎？', [['看不到自己班級的 SSID', true, '指引 2 的第一個判斷：載具是否看到班級訊號 SSID。'], ['看得到', false, '清單中只有隔壁班與 eduroam，沒有本班。']], { screen: () => sTablet('win', [{ n: `隔壁班級 SSID（${c.nb}）` }, { n: 'eduroam' }, { n: 'PTC-Device' }]) }),
+      C('看不到班級 SSID，依指引下一步？', [['檢查班級 AP 的狀態是否正常', true, '指引 2：沒有看到 SSID → 檢查班級 AP 狀態（附件三）。'], ['關閉載具的 WiFi 專用位址', false, '那是「看得到 SSID 卻連不上」的處理。'], ['重開骨幹交換器', false, '只有這間教室有問題，不需動到骨幹。']]),
+      P('在 3D 模型中點選這間教室天花板上的 AP。', R.ap, `找到 Aruba AP-${R.model}，檢查燈號。`, { fly: [R.ap, { up: 1.4, d: 10 }] }),
+      C('AP 燈號如上，判讀？', [['系統狀態、無線電狀態都不亮：AP 異常（正常應為綠燈恆亮）', true, '指引 2 附件三。'], ['正常', false, '兩顆燈都沒亮。'], ['只是 5 GHz 關閉', false, '不是指引的判讀。']], { screen: () => sLed('ap', { name: `Aruba AP-${R.model}`, sys: '', radio: '' }) }),
+      C('依指引如何處理？', [['將 AP 電源重啟後觀察燈號（AP 由 PoE 供電：拔插 PoE 交換器上接 AP 的網路線）', true, '指引 2：將 AP 電源重啟。'], ['重開防火牆', false, '會影響全校，與單一 AP 無關。'], ['直接換一台新 AP', false, '先重啟觀察。']], { onOk: c.cause === 'hang' ? clearFaults : null }),
+      ...(c.cause === 'hang' ? [I(`AP 重啟後系統狀態與無線電狀態恢復綠燈恆亮，班級 SSID 出現了。✅<br><small>若仍看不到，檢視 AP 與交換器的連接；仍異常聯繫 ${CONTACT}。</small>`)] : [
+        I('重啟後 AP 燈號仍然不亮。依指引，接著要檢視 AP 與交換器的連接（附件四）。'),
+        P('點選教室窗台邊的 PoE 交換器（GS1900-8HP）。', R.poe, '找到 PoE 交換器，它的電源燈不亮！', { fly: [R.poe, { back: true, up: 1.5, d: 7 }] }),
+        C('對照指引附件四的接法，問題在哪？', [['PoE 交換器的電源線沒插上市電 110V，AP 拿不到電', true, 'AP 靠 PoE 交換器透過 UTP 線供電；交換器沒電，AP 就不會亮。'], ['AP 應該直接插牆面資訊插座', false, '牆面資訊插座不供電。'], ['UTP 線太長', false, '與燈號全滅無關。']], { screen: () => sPoE(true) }),
+        C('正確的接法是？', [['牆面資訊插座 → PoE 交換器；PoE 交換器 → UTP 線（電力＋資料）→ AP；PoE 交換器接市電 110V', true, '指引 2 附件四：班級 AP、PoE 交換器與教室網點必須這樣連接。'], ['AP 直接插牆面資訊插座，不用 PoE 交換器', false, '牆面插座沒有電力。'], ['AP 插市電即可，不用網路線', false, 'AP 需要網路線傳資料，也靠它供電。']], { onOk: clearFaults }),
+        I(`插回電源後，PoE 交換器與 AP 燈號恢復綠燈，班級 SSID 出現。✅<br><small>確認接法無誤仍有問題，聯繫 ${CONTACT}。</small>`)]),
+    ]; } },
+  { id: 'mac', no: 5, cat: 1, title: '看得到 SSID 卻連不上', desc: 'WiFi 專用位址、查 MAC', flow: F2,
+    ctx(r) { const R = r ? rnd(APLIST) : apRoom('404'), g = +R.name[0], os = r ? rnd(['ios', 'android', 'win']) : 'win'; return { R, os, mac: rmac(), ip: gNet(g).pre + ri(20, 200), gw: gNet(g).gw, sn: 'DMPX' + ri(1000000, 9999999) }; },
+    setup(c) { showRep(c.R, `${c.R.name} 學生`); },
+    steps: c => [
+      accept(`${c.R.name} 學生`, `我的${c.os === 'win' ? ' Surface Go 3 ' : '平板'}看得到班級 Wi‑Fi，可是一直連不上！`),
+      C('先看載具的 Wi‑Fi 清單：', [['看得到班級 SSID，但無法連線', true, '指引 2：有看到班級 SSID → 檢查 WiFi 專用位址。'], ['看不到班級 SSID', false, '清單中有本班 SSID。']], { screen: () => sTablet(c.os, [{ n: `${c.R.name} 班級 SSID`, me: true, note: '⚠ 無法加入網路' }, { n: 'eduroam' }]) }),
+      C('依指引下一步？', [['檢查載具連這個 SSID 時，「WiFi 專用位址（隨機 MAC）」是否已關閉', true, '學校無線網路依載具 WiFi MAC 管理；開著專用位址，MAC 每次不同就連不上。'], ['重啟班級 AP', false, '同班其他人連得上，AP 正常。'], ['重開骨幹交換器', false, '只有單一載具有問題。']]),
+      C('畫面中的設定，應該怎麼做？', [[PRIVFIX[c.os], true, '指引 2 附件一。'], ['把它開啟', false, '它目前就是開啟，正是問題所在。'], ['刪除這個網路後重連就好', false, 'MAC 仍會是隨機的。']], { screen: () => sPriv(c.os, c.R.name) }),
+      I('關閉後重新連線……仍然連不上。依指引，要查詢載具的 WiFi MAC，聯繫教網中心協助。'),
+      C('畫面中哪一個是要提供給教網中心的 WiFi MAC？', [[c.os === 'win' ? c.mac.replace(/:/g, '-') : c.mac, true, 'MAC 位址是 6 組 16 進位數字。'], [c.ip, false, '這是 IP 位址。'], [c.sn, false, '這是序號。']], { screen: () => sMac(c.os, c) }),
+      C('接下來？', [[`把載具的 WiFi MAC 提供給教網中心協助（${CONTACT}）`, true, '指引 2：已關閉專用位址但仍無法連上 → 查詢 WiFi MAC，聯繫教網中心。'], ['把 IP 改成固定 IP', false, '不是指引作法，還可能與他人衝突。'], ['重灌系統', false, '與 MAC 管理無關。']]),
+      I('教網中心處理後，載具成功連上班級 Wi‑Fi。✅'),
+    ] },
+  { id: 'rogue', no: 6, cat: 2, title: '私接 IP 分享器', desc: '預設閘道不是學校防火牆', flow: F3,
+    ctx(r) { const L = [['W', 1, '自然三', 'student'], ['W', 1, '音樂教室', 'student'], ['E', 0, '學務處', 'admin'], ['E', 1, '圖書室', 'student']]; const x = r ? rnd(L) : L[0]; return { R: room(x[0], x[1], x[2]), net: NETS[x[3]], who: x[2] + '老師' }; },
+    setup(c) { showRep(c.R, c.who); fObj(rogue, c.R.fg, c.R.x1 - 1.3, 1.14, -c.R.D / 2 + .38); },
+    steps: c => [
+      accept(c.who, '這台電腦常常不能上網，IP 好像跟別台不一樣……'), firstIP(),
+      C('判讀 ipconfig：', [[`有取得 IP，但網段 192.168.0.x、預設閘道 192.168.0.1，不是本區應有的 ${c.net.pre}x（閘道 ${c.net.gw}）`, true, 'IP 不對勁，接著要確認預設閘道是不是學校防火牆。'], ['沒有取得 IP', false, '畫面上有 IPv4。'], ['完全正常', false, '網段與學校規劃不符。']], { screen: () => sCmd({ mode: 'ok', ip: '192.168.0.103', gw: '192.168.0.1' }) }),
+      C('依指引下一步？', [['開瀏覽器輸入 https://預設閘道 IP，判斷它是不是學校防火牆', true, '指引 3 附件二。'], ['重開邊際交換器', false, '會影響整棟。'], ['通知電信業者', false, '與對外線路無關。']]),
+      C('出現的是這個畫面，代表？', [['預設閘道不是學校防火牆，而是其他資訊設備（私接的 IP 分享器）', true, '私接的分享器會發放錯誤的 IP，讓同網段的設備上不了網。'], ['就是學校防火牆', false, '學校防火牆是 FortiGate，不是這個頁面。'], ['電信業者的數據機', false, '電信設備在防火牆外面。']], { screen: () => sBrowser('https://192.168.0.1', 'router') }),
+      P('在這間教室裡找出私接的設備，點選它。', rogue, '找到私接的 IP 分享器！', { fly: [rogue, { back: true, up: 1.5, d: 6 }] }),
+      C('依指引如何處理？', [['把該設備的網路線拔除，資訊設備重新啟動後，檢查是否可以上網', true, '指引 3。上網仍有問題，聯繫教網中心。'], ['把分享器的密碼改掉就好', false, '它仍會發放錯誤的 IP。'], ['不用理它', false, '會持續影響同網段的設備。']], { onOk: clearFaults }),
+      I(`電腦重開後取得正確的 IP 與閘道 ${c.net.gw}，恢復上網。✅`, { screen: () => sCmd({ mode: 'ok', ip: c.net.pre + ri(20, 200), gw: c.net.gw }) }),
+    ] },
+  { id: 'wired', no: 7, cat: 2, title: '有線設備拿不到 IP', desc: '網路線、交換器孔位燈號', flow: F3,
+    ctx(r) { const L = [['E', 0, '學務處', 'ES02', 'admin'], ['E', 0, '總務處', 'ES02', 'admin'], ['W', 1, '自然三', 'ES04', 'student'], ['W', 1, '音樂教室', 'ES04', 'student'], ['E', 2, '電腦教室', 'ES01', 'teach']]; const x = r ? rnd(L) : L[0]; const cause = r ? rnd(['loose', '100m', 'dead']) : 'loose';
+      return { R: room(x[0], x[1], x[2]), es: ESOBJ[x[3]], net: NETS[x[4]], who: x[2] + '老師', cause, color: { loose: 'g', '100m': 'r', dead: '' }[cause], line: `${x[0]}${x[1] + 1}F-${String(ri(1, 40)).padStart(2, '0')}` }; },
+    setup(c) { showRep(c.R, c.who); },
+    steps: c => [
+      accept(c.who, '我的電腦突然不能上網，旁邊的電腦都可以。'), firstIP(),
+      C('判讀 ipconfig：', [['沒有取得 IP，而且顯示「媒體已中斷連線」', true, '網卡沒有偵測到網路線連線。'], ['有取得 IP', false, '畫面上沒有 IPv4。'], ['是 WiFi 的問題', false, '這是乙太網路卡（有線）。']], { screen: () => sCmd({ mode: 'disc' }) }),
+      C('這是有線設備，依指引先檢查？', [['網路線是否正確連接在設備網卡上', true, '指引 3：有線設備 → 檢查網路線是否正確連接。'], ['WiFi 專用位址是否關閉', false, '那是無線設備的檢查。'], ['防火牆燈號', false, '只有這台有問題，先從身邊查起。']]),
+      ...(c.cause === 'loose' ? [I('電腦背面的網路線接頭沒插緊，重新插好（聽到「喀」一聲）。接著仍要到交換器確認孔位燈號。', { screen: sPC })] : [I('網路線兩端都有插好，但仍然沒有 IP。接著到交換器確認孔位燈號。')]),
+      C('依網路線路編號，到交換器找出相同線號與孔位，要看什麼？', [['該孔位的燈號是否有亮且閃爍', true, '指引 3 附件三。'], ['交換器的型號', false, '與故障判斷無關。'], ['交換器的溫度', false, '不是指引的檢查項目。']]),
+      P(`點選這台電腦所接的邊際交換器（${c.es.name}，${c.es.where}）。`, c.es.obj, `找到 ${c.es.name}，找到線號 ${c.line} 對應的孔位。`, { fly: [c.es.obj, { up: .5, d: 8 }] }),
+      C(`孔位燈號如上（線號 ${c.line}），代表？`, [['不亮：異常', c.color === '', '沒亮代表沒有連線。'], ['綠燈：1G 速率，正常', c.color === 'g', '綠燈代表以 1G 連線。'], ['紅燈：100M 速率', c.color === 'r', '紅燈代表只跑 100M，速度較慢。']].map(o => [o[0], o[1], o[1] ? o[2] + '（指引 3 附件三）' : '看清楚燈號顏色：不亮＝異常、綠燈＝1G、紅燈＝100M。']), { screen: () => sLed('port', { c: c.color, line: c.line }) }),
+      C('接下來怎麼做？', c.cause === 'loose' ? [['連線已恢復（1G），重新執行 ipconfig 確認取得 IP', true, '接頭重新插好後恢復正常。'], ['更換交換器', false, '燈號正常，不必更換。'], ['通知電信業者', false, '與對外線路無關。']]
+        : c.cause === '100m' ? [['只跑 100M：檢查或更換網路線（接頭、線材），再看是否回到綠燈 1G', true, '紅燈 100M 常見原因是線材或接頭不良。'], ['紅燈也算正常，不用處理', false, '能通但速度只剩 100M，應排除。'], ['重開防火牆', false, '與單一孔位無關。']]
+          : [['孔位不亮＝異常：更換網路線或改接其他孔位測試，仍異常聯繫教網中心', true, '指引 3 附件三：沒亮＝異常。'], ['燈號正常', false, '孔位沒亮是異常。'], ['重灌電腦', false, '問題在線路或孔位。']]),
+      I(`處理後孔位亮綠燈並閃爍，電腦取得 ${c.net.pre}x、閘道 ${c.net.gw}，恢復上網。✅<br><small>仍有問題，聯繫 ${CONTACT}。</small>`),
+    ] },
+  { id: 'sec', no: 8, cat: 3, title: '資安事件通報：設備疑似中毒', desc: '通報平台 → N‑Cloud 反查 → 斷網處置', flow: F0,
+    ctx(r) {
+      const V0 = [['E', 2, '電腦教室', '192.168.20.37', 'FSPS-ES01', 'swp12'], ['E', 0, '學務處', '192.168.1.58', 'FSPS-ES02', 'swp07'], ['W', 1, '自然三', '192.168.3.121', 'FSPS-ES04', 'swp05'], ['N', 2, '501', '192.168.3.88', 'FSPS-ES05', 'swp21'], ['S', 1, '302', '192.168.3.45', 'FSPS-ES03', 'swp09'], ['E', 2, '數位學習教室', '192.168.20.112', 'FSPS-ES01', 'swp30']];
+      const v = r ? rnd(V0) : V0[0], dt = new Date(Date.now() - 864e5), d = `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}-${String(dt.getDate()).padStart(2, '0')}`;
+      const hh = ri(9, 15), mm = String(ri(10, 59)).padStart(2, '0'), tt = s => `${d} ${hh}:${mm}:${s}`;
+      return { R: room(v[0], v[1], v[2]), where: v[2], ip: v[3], es: v[4], swp: v[5], port: +v[5].slice(3) + 1, mac: rmac(), host: 'user-PC', ev: 'AISAC-' + ri(190000, 199999), pub: '163.24.170.225', d, ts: `${d}T${hh}:${mm}:02`, t1: tt('03'), t2: tt('06'), t3: tt('22'),
+        cc: r ? rnd(['104.16.173.80', '203.0.113.45', '198.51.100.23']) : '104.16.173.80', ccp: r ? rnd([80, 443, 8080]) : 80, inf: r ? rnd(['wannacrypt', 'mirai', 'emotet']) : 'wannacrypt' };
+    },
+    setup(c) { alertOn(admin); faults.undo.push(alertOff); fObj(victim, c.R.fg, (c.R.x0 + c.R.x1) / 2, .2, 0); victim.userData.ring.material.color.set(0xff2a2a); victim.userData.info.title = `受害設備（${c.ip}）`; },
+    steps: c => [
+      P('網管老師的手機和信箱收到「資安事件通知」。請點選頭上有 ❗ 的網管老師接案。', admin, '已接案。', { fly: [admin, { up: 1, d: 8 }], onOk: alertOff }),
+      C('收到通知，依指引第一步？', [['登入「教育機構資安通報平台」確認資安事件單，並填寫通報應變內容', true, '指引 0 步驟 1：https://info.cert.tanet.edu.tw/prog/index.php'], ['直接回信詢問寄件者細節', false, '應登入官方平台確認，不要直接回覆郵件或點信中連結。'], ['先把防火牆關機', false, '全校斷線，也無助於找出受害設備。']], { screen: () => sMsg(c) }),
+      C(`事件單上的 IP（${c.pub}）是什麼？怎麼找出校內受害設備？`, [['那是學校對外的 IP。到平台「事件附檔下載」下載 Log，取得時間與攻擊目標，再到防火牆或 N‑Cloud 反查內部來源 IP', true, '指引 0 步驟 2–3、附錄一。校內設備經防火牆 NAT 後，都以學校對外 IP 連出去。'], ['那就是受害電腦的 IP，直接去找它', false, '校內電腦使用 192.168.x.x 私有 IP。'], ['事件單沒用，不必處理', false, '必須處理並完成通報。']], { screen: () => sTicket(c) }),
+      C('Log 中，N‑Cloud「IP 過濾」要輸入的「被攻擊的目標位址」是？', [[c.cc, true, 'cc_ip 欄位就是惡意程式連線的目標（中繼站）位址。'], [c.pub, false, 'src_ip 是學校對外 IP。'], [c.ts, false, '這是事件時間，設定查詢時間區段時才用到。']], { screen: () => sLog(c) }),
+      C('在 N‑Cloud「事件 › 事件查詢」要怎麼設定？', [['設備選學校 Fortigate 80E；IP 過濾選「判斷來源或目的 IP」並輸入目標 IP；時間區段設為事件時間前後至少 1 小時；按「啟動查詢」', true, '指引 0 附錄一「使用智慧網管平台 Ncloud 查詢」步驟 1–5。'], ['設備選全部、不設時間，直接查詢', false, '資料量太大，也抓不到正確時段。'], ['IP 過濾輸入學校對外 IP', false, '要輸入的是被攻擊的目標 IP（cc_ip）。']], { screen: sNC }),
+      C('查詢結果中，受害設備在哪裡？', [[`來源 IP ${c.ip}，接在 ${c.es} 的 ${c.swp}（第 ${c.port} 個 Port）`, true, '看「來源 IP」「來源 MAC」「來源 IP 所屬交換器介面」欄位。swp 從 00 起算，所以 swp' + c.swp.slice(3) + ' 是第 ' + c.port + ' 個 Port。'], [c.cc, false, '那是外部的攻擊目標。'], ['Fortigate 80E 本身', false, '防火牆只是記錄者。']], { screen: () => sNCRes(c) }),
+      P(`依交換器介面與平面圖，到「${c.where}」，在 3D 點出受害設備（紅圈處）。`, victim, '找到受害設備！', { fly: [victim, { up: 2, d: 9, dy: 1 }] }),
+      C('找到受害設備，第一件事？', [['立即切斷該設備的網路（拔網路線或關閉無線）', true, '指引 0 步驟 4：避免繼續對外連線或在校內擴散。'], ['先上網下載防毒軟體', false, '保持連網會讓惡意程式繼續通訊與擴散。'], ['關掉整台交換器', false, '影響範圍太大。']], { onOk: () => victim.userData.ring.material.color.set(0xffb020) }),
+      C('接著如何處置？', [['掃毒、系統還原；若無效，重新安裝作業系統（不熟悉可尋求學校電腦維護廠商）', true, '指引 0 步驟 5。'], ['重開機就好', false, '惡意程式仍在。'], ['直接接回網路繼續使用', false, '未清除前不可接回。']]),
+      I(`回到教育機構資安通報平台填寫應變內容，完成通報。✅<br><small>不熟悉防火牆操作，可致電 ${CONTACT}。</small>`, { enter: clearFaults }),
+    ] },
+  { id: 'web', no: 9, cat: 3, title: '學校網頁遭竄改', desc: '聯繫 NSS WEB 廠商與縣網窗口', flow: ['學校網頁內容遭入侵竄改', `立即聯繫 ${NSS}`, `聯絡窗口：${WEBC}`],
+    ctx() { return { R: room('E', 0, '校長室') }; },
+    setup(c) { showRep(c.R, '校長'); },
+    steps: () => [
+      accept('校長', '家長說學校網站首頁變得很奇怪！'),
+      C('這屬於哪一類資安事件？', [['學校網頁資安事件：網頁內容遭入侵竄改', true, '指引 0 把資安事件分成「學校設備」與「學校網頁」兩類。'], ['學校設備資安事件', false, '被竄改的是網站內容，不是校內電腦。'], ['只是網路變慢', false, '畫面內容被改掉了。']], { screen: sDeface }),
+      C('依指引，要立即聯繫誰處理網站？', [[NSS, true, '指引 0：學校網頁內容遭入侵竄改，請立即連繫 NSS WEB 校園網站維護廠商。'], ['學校租用的電信業者', false, '與對外線路無關。'], ['自己登入主機改程式', false, '應交由維護廠商處理並保留紀錄。']]),
+      C('學校網頁資安事件的縣網聯絡窗口是？', [[WEBC, true, '指引 0 所列的網頁資安事件聯絡窗口。'], ['不用通知縣網', false, '應通知縣網窗口。'], ['NSS WEB 廠商就是縣網', false, '兩者不同。']]),
+      I('廠商修復網頁並檢查入侵途徑，網站恢復正常。✅'),
+    ] },
+  { id: 'flow', no: 10, cat: 3, title: '內對外流量異常', desc: 'WAN1 監看、5 分鐘回報、Top N', flow: ['網路異常變慢 → FortiGate 儀表板監看 WAN1 內對外流量', '內對外流量異常放大且持續 5 分鐘以上 → 回報縣網', '以 N‑Cloud「每日上傳下載流量排行 Top N」找出來源', '比照資安事件程序：找出設備、切斷網路、掃毒或還原'],
+    ctx(r) { const R = r ? rnd(APLIST) : apRoom('604'); const others = APLIST.filter(x => x !== R).sort(() => Math.random() - .5).slice(0, 3); return { R, top: [[`教室 ${R.name}（AP）`, ri(38, 55) + ' GB'], ...others.map((x, i) => [`教室 ${x.name}（AP）`, (3.2 - i * .8).toFixed(1) + ' GB'])], others }; },
+    setup(c) { alertOn(admin); faults.undo.push(() => { alertOff(); anomaly = null; $('#btnAnom').disabled = false; }); },
+    steps: c => [
+      P('網管老師說：「今天網路特別慢……」請點選頭上有 ❗ 的網管老師。', admin, '開始調查。', { fly: [admin, { up: 1, d: 8 }], onOk: () => { alertOff(); anomaly = { leaf: 'AP-' + c.R.name, sec: 0 }; } }),
+      C('學校網路異常變慢時，先看哪裡？', [['FortiGate 儀表板，對 WAN1 監看「內對外」流量', true, '學校簡報：運用 FortiGate 儀表板對 WAN1 進行流量監控。'], ['逐台電腦掃毒', false, '太慢，先找出異常來源。'], ['重開所有 AP', false, '會中斷全校無線網路。']]),
+      C('流量圖顯示？', [['內對外（上傳）流量異常放大', true, '上傳遠高於平時，可能是設備中毒或大量外傳資料。'], ['一切正常', false, '紅色的上傳線明顯暴增。'], ['下載變大', false, '變大的是上傳（內對外）。']], { screen: sChart }),
+      C('什麼情況要回報縣網？', [['內對外流量異常放大，且持續 5 分鐘以上', true, '學校簡報：觀察流量圖，內對外流量異常放大且持續五分鐘以上，需回報縣網。'], ['只要超過 1 秒', false, '短暫高峰很常見。'], ['等到隔天再看', false, '持續 5 分鐘以上就要回報。']]),
+      C('用 N‑Cloud「每日上傳下載流量排行（Top N）」，流量來源是哪裡？', [[`教室 ${c.R.name}`, true, '排名第一且遠高於其他。'], ...c.others.slice(0, 2).map(x => [`教室 ${x.name}`, false, '流量只有幾 GB，屬正常範圍。'])], { screen: () => sTopN(c) }),
+      P(`在 3D 點選教室 ${c.R.name} 的 AP。`, c.R.ap, '找到異常流量的來源！', { fly: [c.R.ap, { up: 1.4, d: 10 }] }),
+      C('如何處理？', [['回報縣網，並比照資安事件程序：找出設備、切斷網路、掃毒或還原', true, '結合指引 0 的處理程序。'], ['把 WAN1 網路線拔掉', false, '會讓全校斷線。'], ['不用處理', false, '可能是中毒設備在外傳資料。']], { onOk: () => { anomaly = null; } }),
+      I('異常設備斷網處理後，內對外流量回到正常。✅', { enter: clearFaults }),
+    ] },
+];
+const CATS = [['🌐', '全校網路異常', '縣網指引 1'], ['📶', '無線載具異常', '縣網指引 2'], ['💻', '部分設備異常', '縣網指引 3'], ['🛡', '資安事件', '縣網指引 0・學校簡報']];
+
+/* ---- engine ---- */
+const DR = { on: false, sc: null, ctx: null, steps: [], i: 0, score: 100, wrong: 0, done: false, rand: false, flyDelay: 0 };
+let prog = {}; try { prog = JSON.parse(localStorage.getItem('fsps-drill') || '{}') || {}; } catch (e) { prog = {}; }
+function saveProg() { try { localStorage.setItem('fsps-drill', JSON.stringify(prog)); } catch (e) { } }
+const dB = $('#dBody');
+function openDrill() { $('#info').style.display = 'none'; $('#teach').style.display = 'none'; $('#bTeach').classList.remove('on'); setRole(false); $('#drill').style.display = 'block'; $('#bDrill').classList.add('on'); drillMenu(); }
+function closeDrill() { endScenario(); $('#drill').style.display = 'none'; $('#bDrill').classList.remove('on'); }
+function endScenario() { if (DR.sc) { clearFaults(); alertOff(); anomaly = null; } DR.sc = null; DR.on = false; selBox.visible = false; }
+function certHtml() {
+  const done = SC.filter(s => prog[s.id] != null).length; if (done < SC.length) return '';
+  const avg = Math.round(SC.reduce((a, s) => a + prog[s.id], 0) / SC.length);
+  return `<div class="cert">🎓 <b>網路故障排除演練完成</b><br><small>屏東縣復興國小・依縣網中心 114.5.8 處理指引</small><div class="cg">${SC.map(s => `<span>${s.no}. ${s.title}</span><b>${prog[s.id]}</b>`).join('')}</div><div>平均 <b>${avg}</b> 分　${new Date().toLocaleDateString('zh-TW')}</div></div>`;
+}
+function drillMenu() {
+  endScenario();
+  const done = SC.filter(s => prog[s.id] != null).length;
+  dB.innerHTML = `<div class="dh"><b>🚨 網路故障排除演練</b><span>完成 ${done}／${SC.length}</span></div>
+  <div class="small" style="margin-top:0">依屏東縣教育網路中心 114.5.8 四份處理指引與復興國小網路架構設計。每關 100 分，答錯一步扣 10 分。第一次為固定情境，完成後可「再練一次」換隨機地點。</div>
+  ${certHtml()}
+  ${CATS.map(([ic, n, src], k) => `<h5 class="dcat">${ic} ${n} <small>${src}</small></h5><div class="cards">${SC.filter(s => s.cat === k).map(s => `<button data-go="${s.id}"><b>${s.no}. ${s.title}</b><small>${s.desc}</small><em class="${prog[s.id] != null ? 'ok' : ''}">${prog[s.id] != null ? '最佳 ' + prog[s.id] + ' 分' : '未完成'}</em></button>`).join('')}</div>`).join('')}
+  ${done ? '<div class="row"><button class="btn g" data-act="reset">清除我的演練紀錄</button></div>' : ''}`;
+}
+function startSc(id, rand) {
+  endScenario();
+  const sc = SC.find(s => s.id === id); DR.sc = sc; DR.rand = rand; DR.ctx = sc.ctx(rand); DR.steps = sc.steps(DR.ctx);
+  DR.i = 0; DR.score = 100; DR.wrong = 0; DR.on = true;
+  DR.flyDelay = ensureExploded(); sc.setup(DR.ctx); sfx('alarm');
+  log(`演練開始：${sc.no}. ${sc.title}${rand ? '（隨機）' : ''}`); renderStep();
+}
+function hdr() { const s = DR.sc; return `<div class="dh"><b>${s.no}. ${s.title}${DR.rand ? '（隨機地點）' : ''}</b><span>第 ${DR.i + 1}／${DR.steps.length} 步</span><span>分數 <strong id="dScore">${DR.score}</strong></span></div>`; }
+function renderStep() {
+  const s = DR.steps[DR.i]; DR.done = false; s.enter?.(DR.ctx);
+  if (s.fly) { const dl = DR.flyDelay; DR.flyDelay = 0; gsap.delayedCall(dl, () => flyObj(s.fly[0], s.fly[1])); }
+  if (s.t === 'choice') s._o = s.opts.map((o, k) => ({ o, k })).sort(() => Math.random() - .5);
+  dB.innerHTML = `${hdr()}${s.screen ? s.screen(DR.ctx) : ''}<div class="dq">${s.q || s.html}</div>
+  ${s.t === 'choice' ? `<div class="dopts">${s._o.map((x, j) => `<button data-o="${j}">${x.o[0]}</button>`).join('')}</div>` : ''}
+  ${s.t === 'pick' ? '<div class="small">👆 請在 3D 模型中點選（可拖曳旋轉、縮放尋找）</div>' : ''}
+  <div class="dfb" id="dfb"></div>
+  <div class="row">${s.t === 'pick' ? '<button class="btn g" data-act="hint">💡 提示：帶我過去</button>' : ''}<button class="btn" data-act="next" id="dNext" style="display:${s.t === 'info' ? 'inline-block' : 'none'}">${DR.i === DR.steps.length - 1 ? '完成，看結果 ▶' : '下一步 ▶'}</button><button class="btn g" data-act="menu">回關卡選單</button></div>`;
+  if (s.t === 'info') DR.done = true;
+  $('#drill').scrollTop = 0;
+}
+function fb(ok, msg) { const e = $('#dfb'); e.className = 'dfb ' + (ok ? 'ok' : 'no'); e.innerHTML = (ok ? '✔ 正確！' : '✘ 扣 10 分：') + msg; const sEl = $('#dScore'); if (sEl) sEl.textContent = DR.score; }
+function good(msg) { const s = DR.steps[DR.i]; DR.done = true; sfx('ok'); fb(true, msg); s.onOk?.(DR.ctx); $('#dNext').style.display = 'inline-block'; }
+function bad(msg) { DR.score = Math.max(0, DR.score - 10); DR.wrong++; sfx('drop'); fb(false, msg); }
+function choose(j, b) {
+  const s = DR.steps[DR.i]; if (DR.done || b.classList.contains('no')) return;
+  const o = s._o[j].o; if (o[1]) { b.classList.add('ok'); good(o[2] || '符合指引。'); } else { b.classList.add('no'); bad(o[2] || '這不是指引建議的作法。'); }
+}
+function drillPick(root) {
+  const s = DR.steps[DR.i]; if (!s || s.t !== 'pick' || DR.done || !root) return;
+  if (root === s.target) { selRoot = root; selBox.setFromObject(root); selBox.visible = true; good(s.ok); }
+  else bad(`你點的是「${root.userData.info?.title || '其他物件'}」，不是要找的目標。可按「提示」讓鏡頭帶你過去。`);
+}
+function finish() {
+  const sc = DR.sc, best = prog[sc.id]; prog[sc.id] = Math.max(best ?? 0, DR.score); saveProg(); sfx('ok');
+  const id = sc.id, all = SC.every(s => prog[s.id] != null);
+  dB.innerHTML = `<div class="dh"><b>${sc.no}. ${sc.title}・結算</b></div>
+  <div class="result"><b>${DR.score}</b><span>分</span><small>答錯 ${DR.wrong} 次${best != null ? `・先前最佳 ${best} 分` : ''}</small></div>
+  <div class="small" style="color:#fff;margin-top:8px">📋 指引的正確流程</div><ol class="flow">${sc.flow.map(f => `<li>${f}</li>`).join('')}</ol>
+  ${all ? certHtml() : ''}
+  <div class="row"><button class="btn" data-act="again" data-id="${id}">🔀 再練一次（隨機地點）</button><button class="btn g" data-act="menu">回關卡選單</button></div>`;
+  endScenario(); $('#drill').scrollTop = 0;
+}
+dB.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.go) { sfx('click'); startSc(b.dataset.go, prog[b.dataset.go] != null && false); return; }
+  if (b.dataset.o != null) return choose(+b.dataset.o, b);
+  const a = b.dataset.act; sfx('click');
+  if (a === 'next') { if (!DR.done) return; DR.i++; if (DR.i >= DR.steps.length) finish(); else renderStep(); }
+  else if (a === 'hint') { const s = DR.steps[DR.i]; flyObj(s.target, s.fly?.[1] || {}); selRoot = s.target; selBox.setFromObject(s.target); selBox.visible = true; }
+  else if (a === 'menu') drillMenu();
+  else if (a === 'again') startSc(b.dataset.id, true);
+  else if (a === 'reset') { prog = {}; saveProg(); drillMenu(); }
+});
+$('#drillX').onclick = closeDrill;
+$('#bDrill').onclick = () => { sfx('click'); if ($('#drill').style.display === 'block') closeDrill(); else openDrill(); };
+
 /* ===================== Picking ===================== */
 const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
 const selBox = new THREE.BoxHelper(undefined, 0xffd400); selBox.visible = false; scene.add(selBox);
@@ -1169,7 +1616,9 @@ renderer.domElement.addEventListener('pointerup', e => {
   if (!down) return; const moved = Math.hypot(e.clientX - down.x, e.clientY - down.y), dt = performance.now() - down.t; down = null;
   if (moved > 8 || dt > 500) return;
   ndc.set(e.clientX / innerWidth * 2 - 1, -(e.clientY / innerHeight) * 2 + 1); ray.setFromCamera(ndc, camera);
-  const hit = ray.intersectObjects(pickables, false)[0]; if (!hit) return;
+  const hit = ray.intersectObjects(pickables, false).find(h => shown(h.object));
+  if (DR.on) { if (hit) drillPick(hit.object.userData.pickRoot); return; }
+  if (!hit) return;
   const root = hit.object.userData.pickRoot, info = root.userData.info; sfx('click');
   selRoot = root; selBox.setFromObject(root); selBox.visible = true;
   if (info.onPick) info.onPick();
@@ -1195,7 +1644,8 @@ function animate() {
   admin.userData.shL.rotation.x = -.6 + Math.sin(t * 6) * .08;
   [kid1, kid2, kid3, kid4, clerk].forEach((k, i) => { if (!gsap.isTweening(k.userData.shR.rotation)) k.userData.shR.rotation.x = -.9 + Math.sin(t * 3 + i) * .1; k.userData.shL.rotation.x = -.9; });
   if (!gsap.isTweening(teacher.userData.shR.rotation)) teacher.userData.shR.rotation.z = .4 + Math.sin(t * 1.5) * .3;
-  apRings.forEach(a => { const f = (t * .6 + a.ph) % 1; a.r.scale.setScalar(1 + f * 5); a.r.material.opacity = .5 * (1 - f); });
+  apRings.forEach(a => { const f = (t * .6 + a.ph) % 1; a.r.scale.setScalar(1 + f * 5); a.r.material.opacity = a.off ? 0 : .5 * (1 - f); });
+  if (victim.visible) victim.userData.ring.scale.setScalar(1 + .15 * Math.sin(t * 6));
   fanBlades.forEach(b => b.rotation.z += dt * 18);
   flags.forEach((f, i) => f.rotation.y = Math.sin(t * 2 + i) * .25);
   cloud.position.y = 30 + Math.sin(t * .5) * .4;
