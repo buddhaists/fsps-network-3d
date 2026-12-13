@@ -285,7 +285,7 @@ ES Port3-48：依各校調整為行政／教學／無線網路區
     <p><b>骨幹交換器 FSPS-CS</b>：全校匯集中心，上接防火牆（Trunk 傳送多個 VLAN），下接 5 台邊際交換器。</p>
     <p><b>邊際交換器 ES01–ES05</b>：分布在各棟，以 <b>Port1</b>（N-Cloud 稱 swp00）上連骨幹；Port3-48 接教室 AP 與資訊插座（每班 2 孔：黑板旁、窗台邊）。西棟距離較遠，ES04 以 <b>Port52 SFP 光纖</b>連到東3F。</p>
     <p><small>N-Cloud 的 swp 編號從 00 起算：swpNN ＝ Port(NN+1)。例如 swp43 ＝ Port44、swp51 ＝ Port52。</small></p>
-    <div class="row"><button class="btn" id="roleFly">飛到東3F機房看機櫃</button></div>
+    <div class="row"><button class="btn" id="connFly" style="background:#1f8c50">🔌 設備連接與隸屬關係</button><button class="btn" id="roleFly">飛到東3F機房看機櫃</button></div>
   </div>
   <div class="tb" id="tb-struct">
     <h4>Zyxel XGS2210-52 交換器內部構造</h4>
@@ -646,6 +646,30 @@ function rackDevice(kind) {
   if (kind === 'switch') { const h = new THREE.Mesh(new THREE.BoxGeometry(2.5, .48, 1.5), haloMat); h.userData.noPick = true; g.add(h); }
   return g;
 }
+
+/* 埠位置（與面板繪圖一致） */
+const FWP = { top: [11, 9, 7, 5, 3, 1], bot: [12, 10, 8, 6, 4, 2] };
+function fwPortLocal(name, w = 1.1, h = .2, d = .8) {
+  let u, v; const pw = .052;
+  if (typeof name === 'number') { const top = name % 2 === 1, arr = top ? FWP.top : FWP.bot; u = .22 + arr.indexOf(name) * .058 + pw / 2; v = top ? .29 : .71; }
+  else { u = (name === 'DMZ' || name === 'HA' ? .585 : .655) + pw / 2; v = name === 'WAN1' || name === 'DMZ' ? .29 : .71; }
+  return V((u - .5) * w, (.5 - v) * h, d / 2);
+}
+function swPortLocal(n) { const q = swRect(n); return V((q[0] + q[2] / 2 - .5) * 2.2, (.5 - (q[1] + q[3] / 2)) * .22, .6); }
+function patchCable(parent, a, b, col, r, out = .15, sag = 0) {
+  const top = a.y >= b.y;
+  const pts = [a, a.clone().add(V(0, 0, out)), V((a.x + b.x) / 2, (a.y + b.y) / 2 + sag, Math.max(a.z, b.z) + out * 1.7), b.clone().add(V(0, 0, out)), b];
+  const cv = new THREE.CatmullRomCurve3(pts), mat = M(col, { x: { emissive: col, emissiveIntensity: .35 } });
+  const g = new THREE.Group(); g.add(new THREE.Mesh(new THREE.TubeGeometry(cv, 48, r, 6), mat));
+  [a, b].forEach(p => box(r * 3.2, r * 2.4, r * 4, mat, p.x, p.y, p.z + r * 1.5, g, false));
+  g.userData.curve = cv; parent.add(g); return g;
+}
+const CABLE_INFO = [
+  '<b>防火牆 Port1（Port1-2 區）→ 骨幹交換器 Port1</b>：Trunk-To-CoreSwitch，傳送校內各 VLAN（行政、教學、各年級無線…）的「虛擬網段」，線材 C6／1G。FortiGate 是各 VLAN 的閘道，骨幹交換器隸屬於防火牆之下。',
+  '<b>防火牆 WAN2 → 骨幹交換器 Port3</b>：「真實網段」，CS 的 Port3-12 為真實網段區。',
+  '<b>骨幹交換器 Port44（swp43）→ 邊際交換器 ES01 Port1</b>：CS 的 Port37-48 區專門接邊際交換器，邊際交換器以 Port1(-2) 上連，隸屬於骨幹交換器之下。',
+  '<b>防火牆 WAN1 → 中華電信／觀昇線路</b>：學校對外出口，接到屏東縣學術網路機房（本校 500 Mbps）。',
+  '<b>骨幹交換器 Port52（SFP）→ 西棟 ES04 Port52</b>：距離遠時用光纖（SF），簡報標示 CS→ES 可用 C6 或 SF／10G。'];
 function lightCabinet() { // 依機房照片：淺灰壁掛機櫃 + 玻璃門
   const g = new THREE.Group(), cm = M(0xd8d9d4, { m: .3, r: .55 });
   box(1.8, 1.3, .06, cm, 0, 0, -.42, g); box(.06, 1.3, .9, cm, -.9, 0, 0, g); box(.06, 1.3, .9, cm, .9, 0, 0, g); box(1.8, .06, .9, cm, 0, .65, 0, g); box(1.8, .06, .9, cm, 0, -.65, 0, g);
@@ -677,7 +701,12 @@ function coreCabinet() { // 東3F機房 主機櫃（照片：光纖終端箱 + �
   const tb = new THREE.Group(); tb.position.set(0, 1.5, -.15); g.add(tb); box(2.4, .55, .6, M(0xeeeeea), 0, 0, 0, tb);
   const tl = label('光纖終端箱<br><small>中華電信 CG#2 客戶光</small>', 'dev'); tl.position.set(0, .55, 0); tb.add(tl);
   pickable(tb, { title: '光纖終端箱（中華電信 CG#2 客戶光）', html: '機櫃上方的白色盒子是電信業者的光纖終端，外線從這裡進入學校，再接到 FortiGate 的 WAN1。依機房照片繪製。' });
-  g.userData = { fw, cs, es01 }; return g;
+  const cabCables = [];
+  // 機櫃內實體跳線（依研習簡報「設備連接」）：FW Port1→CS Port1（綠）、FW WAN2→CS Port3（紅）、CS Port44→ES01 Port1（藍）、WAN1→光纖終端箱、CS Port52 光纖
+  { const P = (d, loc) => d.position.clone().add(loc);
+    const pc = [[P(fw, fwPortLocal(1)), P(cs, swPortLocal(1)), 0x2fd36b, 'FW Port1 → CS Port1（Trunk）'], [P(fw, fwPortLocal('WAN2')), P(cs, swPortLocal(3)), 0xff4040, 'FW WAN2 → CS Port3（真實網段）'], [P(cs, swPortLocal(44)), P(es01, swPortLocal(1)), 0x3d8bff, 'CS Port44 → ES01 Port1'], [P(fw, fwPortLocal('WAN1')), V(.6, 1.3, .2), 0x2f6bff, 'WAN1 → 光纖終端箱（中華電信／觀昇）'], [P(cs, swPortLocal(52)), V(1.05, .1, .35), 0xffd23f, 'CS Port52 光纖 → 西棟 ES04']];
+    pc.forEach(([a, b, col, t], i) => { const c = patchCable(g, a, b, col, .014, .12); cabCables.push([c, { title: '機櫃跳線：' + t, html: CABLE_INFO[i] }]); }); }
+  g.userData = { fw, cs, es01, cabCables }; return g;
 }
 const apRings = [];
 function makeAP(model) {
@@ -880,7 +909,7 @@ const INFO2 = {
   es04: { title: '邊際交換器 FSPS-ES04（西2F 自然教室機櫃）', html: '機房照片的標籤寫著「東棟 3F-電腦教室機櫃 ～ 西棟 2F-自然教室機櫃」，兩地以<b>光纖</b>相連。<table><tr><td>上連</td><td>ES04 Port52 SFP（swp51）⇄ CS Port52 SFP（swp51），光纖</td></tr><tr><td>下接</td><td>西棟自然、音樂、專科教室</td></tr></table>' },
   es05: { title: '邊際交換器 FSPS-ES05（北1F）', html: '接北棟 1F–3F 共 15 間班級教室的 AP 與資訊插座。<table><tr><td>上連</td><td>ES05 Port1（swp00）→ CS Port47（swp46），Cat.6 1G</td></tr></table>' },
 };
-pickable(fw, INFO2.fw); pickable(cs, INFO2.cs); pickable(es01, INFO2.es01);
+pickable(fw, INFO2.fw); pickable(cs, INFO2.cs); pickable(es01, INFO2.es01); core.userData.cabCables.forEach(([c, i]) => pickable(c, i));
 function placeCab(r, info, lblText, z = -4 + .5) {
   const c = lightCabinet(); c.position.set((r.x0 + r.x1) / 2, 2.1, z); r.fg.add(c); pickable(c, info);
   const l = label(lblText, 'dev rl'); l.position.set(0, 1.0, .4); c.add(l); c.userData.dev.userData.lbl = l; return c;
@@ -1148,6 +1177,58 @@ $('#swZone').onclick = () => { sfx('click'); setZones(!zonesOn); if (swExploded)
 function flyZone() { const m = camera.aspect < .8, t = bezel.getWorldPosition(V()).add(V(m ? .2 : -1.1, .4, 2.6)); const k = m ? 1.7 : 1; gsap.to(camera.position, { x: t.x + .5, y: t.y + 2.4 * k, z: t.z + 16 * k, duration: 1.4, ease: 'power2.inOut' }); gsap.to(controls.target, { x: t.x, y: t.y, z: t.z - 1.5, duration: 1.4, ease: 'power2.inOut' }); }
 swParts.forEach(p => { const b = document.createElement('button'); b.textContent = p.name; b.onclick = () => { sfx('click'); selectPart(p); }; $('#partChips').appendChild(b); });
 
+/* ===================== 設備連接與隸屬關係台（依研習簡報「校園網路-設備連接」） ===================== */
+const CONP = V(-1.5, 0, 44);
+const conn = new THREE.Group(); conn.position.copy(CONP); conn.rotation.y = Math.PI; scene.add(conn);
+const connBase = cyl(8.6, 9, .4, M(0x2b3446, { m: .3, r: .5 }), 0, .2, 0, conn, 48);
+{ const r = new THREE.Mesh(new THREE.TorusGeometry(8.65, .12, 8, 72), M(0x3ddc84, { x: { emissive: 0x3ddc84, emissiveIntensity: .6 } })); r.rotation.x = Math.PI / 2; r.position.y = .4; conn.add(r); }
+{ const l = label('🔌 設備連接與隸屬關係<br><small>出口閘道 FortiGate 80E → 骨幹交換器 CS → 邊際交換器 ES</small>', 'bld'); l.position.set(0, 9.6, -1); conn.add(l); }
+const CS_S = 2.3, cX = -1.6;
+// 機架
+[-4.4, 1.2].forEach(x => box(.18, 8.2, .18, MAT.rack, cX + x, 4.4, -1.6, conn));
+box(5.8, .15, .18, MAT.rack, cX - 1.6, 8.5, -1.6, conn);
+const cFw = rackDevice('fw'), cCs = rackDevice('switch'), cEs = rackDevice('switch');
+cFw.scale.setScalar(CS_S); cCs.scale.setScalar(CS_S); cEs.scale.setScalar(CS_S);
+cFw.position.set(cX + .2, 7.0, 0); cCs.position.set(cX, 4.6, 0); cEs.position.set(cX, 2.0, 0); conn.add(cFw, cCs, cEs);
+[cCs, cEs].forEach(d => d.children.filter(c => c.material === haloMat).forEach(c => d.remove(c)));
+Object.assign(cFw.userData.panel, { zones: true }); Object.assign(cCs.userData.panel, { zones: true, role: 'cs', name: 'FSPS-CS' }); Object.assign(cEs.userData.panel, { zones: true, role: 'es', name: 'FSPS-ES0X' });
+conn.updateMatrixWorld(true);
+const CP = (d, loc) => d.position.clone().add(loc.clone().multiplyScalar(CS_S));
+const connCables = [
+  [CP(cFw, fwPortLocal(1)), CP(cCs, swPortLocal(1)), 0x2fd36b, 'FW Port1-2 → CS Port1<br><small>Trunk・虛擬網段・C6/1G</small>', 0, -.4],
+  [CP(cFw, fwPortLocal('WAN2')), CP(cCs, swPortLocal(3)), 0xff4040, 'FW WAN2 → CS Port3<br><small>真實網段</small>', 1, -.2],
+  [CP(cCs, swPortLocal(44)), CP(cEs, swPortLocal(1)), 0x2fd36b, 'CS Port37-48（Port44–47）→ ES Port1<br><small>C6/1G（ES01–03、ES05）</small>', 2, -.3],
+  [CP(cCs, swPortLocal(52)), CP(cEs, swPortLocal(52)), 0xffd23f, 'CS Port52 SFP ⇄ ES Port52 SFP<br><small>SF 光纖（本校 ES04）</small>', 4, -.2],
+];
+const connPk = [];
+connCables.forEach(([a, b, col, t, ii, sag]) => {
+  const c = patchCable(conn, a, b, col, .05, .55, sag); pickable(c, { title: '設備連接：' + t.replace(/<[^>]+>/g, ' '), html: CABLE_INFO[ii] });
+  const l = label(t, 'link'); l.element.style.background = hex(col); l.element.style.color = '#111'; { const k = connCables.findIndex(x => x[4] === ii); l.position.copy(c.userData.curve.getPoint([.55, .55, .45, .55][k])).add(V([-1.5, 1.4, 0, 0][k], [.2, -.2, 0, 0][k], .3)); } conn.add(l);
+  for (let k = 0; k < 2; k++) { const m = new THREE.Mesh(new THREE.SphereGeometry(.1, 10, 8), new THREE.MeshBasicMaterial({ color: 0xffffff })); conn.add(m); connPk.push({ m, cv: c.userData.curve, t: k * .5, sp: .35 }); }
+});
+// WAN1 往上到縣網
+{ const a = CP(cFw, fwPortLocal('WAN1')), cv = new THREE.CatmullRomCurve3([a, a.clone().add(V(0, 0, .5)), a.clone().add(V(.6, 1.1, .6)), V(cX + 2.2, 9.0, .3), V(5.2, 8.3, 0)]);
+  const g = new THREE.Group(); g.add(new THREE.Mesh(new THREE.TubeGeometry(cv, 40, .05, 6), M(0x3d8bff, { x: { emissive: 0x3d8bff, emissiveIntensity: .4 } }))); conn.add(g);
+  pickable(g, { title: '設備連接：FW WAN1 → 中華電信／觀昇線路', html: CABLE_INFO[3] });
+  const l = label('FW WAN1 → 中華電信／觀昇線路', 'link'); l.element.style.background = '#3d8bff'; l.position.copy(cv.getPoint(.55)).add(V(0, .3, .3)); conn.add(l);
+  for (let k = 0; k < 2; k++) { const m = new THREE.Mesh(new THREE.SphereGeometry(.1, 10, 8), new THREE.MeshBasicMaterial({ color: 0xffffff })); conn.add(m); connPk.push({ m, cv, t: k * .5, sp: .3 }); } }
+// 設備名稱與分區標籤
+[[cFw, 'tl', '防火牆 FortiGate 80E（出口閘道）<br><small>接孔面：Port1-2 綠框・WAN1 藍框・WAN2 紅框</small>', .95], [cCs, 'tl', '骨幹交換器 CS：<b>FSPS-CS</b><br><small>主機名稱＝學校網域＋「-CS」</small>', .75], [cEs, 'tl', '邊際交換器 ES：<b>FSPS-ES01 … ES05</b><br><small>主機名稱＝學校網域＋「-ES0X」</small>', .75]].forEach(([d, _, t, dy]) => { const l = label(t, 'dev'); l.position.copy(d.position).add(V(-3.9, dy, 0)); conn.add(l); });
+const zl = (d, a, b, col, t, up) => { const p1 = CP(d, swPortLocal(a)), p2 = CP(d, swPortLocal(b)); const l = label(t, 'link'); l.element.style.background = col; l.element.style.color = '#111'; l.position.set((p1.x + p2.x) / 2, d.position.y + (up ? .62 : -.62), .7); conn.add(l); };
+zl(cCs, 1, 2, '#3ddc84', 'Port1-2', 1); zl(cCs, 3, 12, '#ff6b6b', 'Port3-12', 1); zl(cCs, 13, 36, '#dfe5ee', 'Port13-36', 1); zl(cCs, 37, 48, '#3ddc84', 'Port37-48', 1);
+zl(cEs, 1, 2, '#3ddc84', 'Port1-2 上連', 0); zl(cEs, 3, 48, '#dfe5ee', 'Port3-48：配合各校調整為行政／教學／無線網路區', 0); zl(cEs, 49, 52, '#ffd23f', 'SFP', 0);
+// 右側：隸屬關係圖（學校邊界內 FW → CS → ES）
+const HX = 5.6, hier = [['屏東縣學術網路機房', 8.3, 0x5aa04f], ['FW 防火牆', 6.4, 0xd64545], ['CS-Switch 骨幹', 4.5, 0xd64545], ['ES-Switch 邊際', 2.6, 0xd64545]];
+hier.forEach(([t, y, col], i) => {
+  const b = box(2.3, .7, .25, M(0xffffff), HX, y, 0, conn); box(2.38, .78, .2, M(col), HX, y, -.04, conn);
+  const l = label(t, 'pc'); l.element.style.background = '#fff'; l.element.style.color = '#b32020'; l.element.style.fontWeight = 700; if (i === 0) l.element.style.color = '#1d5a2a'; l.position.set(HX, y, .2); conn.add(l);
+  if (i) { const yA = hier[i - 1][1] - .35, yB = y + .35; cyl(.05, .05, yA - yB, M(0xd64545), HX, (yA + yB) / 2, 0, conn, 8);
+    const t2 = ['↑ 300M／500M／1G（本校 500M）', 'C6／1G', 'C6 或 SF／10G'][i - 1]; const l2 = label(t2, 'link'); l2.element.style.background = '#ffffff'; l2.element.style.color = '#222'; l2.position.set(HX + 1.15, (yA + yB) / 2, .1); conn.add(l2); }
+});
+{ const fr = M(0x2f6bff); const y0 = 1.9, y1 = 7.2, x0 = HX - 1.55, x1 = HX + 1.55; [[x0, (y0 + y1) / 2, .06, y1 - y0], [x1, (y0 + y1) / 2, .06, y1 - y0], [(x0 + x1) / 2, y0, x1 - x0, .06], [(x0 + x1) / 2, y1, x1 - x0, .06]].forEach(([x, y, w, h]) => box(w, h, .05, fr, x, y, -.15, conn, false));
+  const l = label('學校', 'link'); l.element.style.background = '#2f6bff'; l.position.set(x0 + .4, y1 - .25, .1); conn.add(l); }
+pickable(connBase, { title: '設備連接與隸屬關係', html: '依縣網研習簡報「校園網路-設備連接」：<br>① 出口閘道 <b>FortiGate 80E</b> 的 <b>Port1(-2)</b> 以 Trunk 接骨幹交換器 <b>Port1</b>（虛擬網段，C6/1G）；<b>WAN2</b> 接骨幹 <b>Port3</b>（真實網段）；<b>WAN1</b> 接中華電信／觀昇線路到縣網。<br>② 骨幹交換器 <b>CS</b> 的 <b>Port37-48</b> 接各棟邊際交換器的 <b>Port1(-2)</b>（C6 或 SF/10G）。<br>③ 邊際交換器 <b>ES</b> 的 <b>Port3-48</b> 依各校調整為行政／教學／無線網路區。<br>隸屬關係：縣網 → FW → CS → ES → 教室設備。' });
+
 /* ===================== MAC lab ===================== */
 const LABP = V(20, 0, 44);
 const lab = new THREE.Group(); lab.position.copy(LABP); scene.add(lab);
@@ -1299,7 +1380,7 @@ function toggleBuildings(quiet = false) {
 }
 
 /* ===================== Camera ===================== */
-const VIEWS = { home: () => camera.aspect < .8 ? { p: V(84, 150, 32), t: V(-14, 0, 2), fixed: true } : { p: V(30, 82, 104), t: V(-12, 0, 6) }, sw: () => ({ p: V(SWP.x + 7, 10, SWP.z + 14), t: V(SWP.x, 2.8, SWP.z) }), lab: () => ({ p: V(LABP.x, 15, LABP.z + 16), t: V(LABP.x, 1.5, LABP.z) }),
+const VIEWS = { conn: () => camera.aspect < .8 ? { p: V(CONP.x - 1.5, 7, CONP.z - 24), t: V(CONP.x - 1.5, 4.8, CONP.z), fixed: true } : { p: V(CONP.x - 1.2, 6.2, CONP.z - 15.5), t: V(CONP.x - 1.2, 4.8, CONP.z) }, home: () => camera.aspect < .8 ? { p: V(84, 150, 32), t: V(-14, 0, 2), fixed: true } : { p: V(30, 82, 104), t: V(-12, 0, 6) }, sw: () => ({ p: V(SWP.x + 7, 10, SWP.z + 14), t: V(SWP.x, 2.8, SWP.z) }), lab: () => ({ p: V(LABP.x, 15, LABP.z + 16), t: V(LABP.x, 1.5, LABP.z) }),
   core: () => { const t = core.getWorldPosition(V()); t.y += 2 * EX * (bExploded ? 1 - bstate.e : 0); return { p: t.clone().add(V(-13.5, 1.0, 1.2)), t }; } };
 function fly(name, dur = 1.6) {
   const v = VIEWS[name](), k = camera.aspect < .8 && !v.fixed ? 1.7 : 1, p = v.t.clone().add(v.p.clone().sub(v.t).multiplyScalar(name === 'core' ? Math.min(k, 1.3) : k));
@@ -1333,6 +1414,7 @@ $('#dashMin').onclick = () => { const d = $('#dash'); d.classList.toggle('min');
 $('#swExplode').onclick = () => { setSwExplode(!swExploded); fly('sw'); };
 $('#swFly').onclick = () => fly('sw');
 $('#roleFly').onclick = () => { setRole(true); goCore(); };
+$('#connFly').onclick = () => { sfx('click'); fly('conn'); };
 $('#labNext').onclick = () => { sfx('click'); labGo(labStep + 1); };
 $('#labReset').onclick = () => { if (labBusy) return; macTable = []; labGo(0); };
 $('#labFly').onclick = () => fly('lab');
@@ -1760,6 +1842,7 @@ function animate() {
   apRings.forEach(a => { const f = (t * .6 + a.ph) % 1; a.r.scale.setScalar(1 + f * 5); a.r.material.opacity = a.off ? 0 : .5 * (1 - f); });
   if (victim.visible) victim.userData.ring.scale.setScalar(1 + .15 * Math.sin(t * 6));
   fanBlades.forEach(b => b.rotation.z += dt * 18);
+  connPk.forEach(k => { k.t = (k.t + dt * k.sp) % 1; k.cv.getPoint(k.t, k.m.position); });
   flags.forEach((f, i) => f.rotation.y = Math.sin(t * 2 + i) * .25);
   cloud.position.y = 30 + Math.sin(t * .5) * .4;
   panelAcc += dt; if (panelAcc > .16) { panelAcc = 0; panels.forEach(p => { p.act *= .9; if (p === bigPanel || p === miniPanel) p.act = Math.max(p.act, .35); drawPanel(p); }); }
