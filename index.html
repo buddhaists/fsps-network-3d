@@ -45,11 +45,11 @@ html,body{margin:0;height:100%;overflow:hidden;background:#bfe3ff;font-family:"N
 .dot{width:8px;height:8px;border-radius:50%;background:#2fbf71;flex:none}
 .bar{height:7px;border-radius:4px;background:#1b2a44;flex:0 0 90px;overflow:hidden}
 .bar i{display:block;height:100%;background:var(--blue)}
-#ports{display:grid;grid-template-columns:repeat(26,1fr);gap:2px;margin-top:4px}
+#ports{display:grid;grid-template-columns:repeat(24,1fr) 4px repeat(2,1fr);gap:2px;margin-top:4px}#ports .sp{background:none!important}
 #ports div{height:9px;border-radius:2px;background:#2a3446}
 #ports div.up{background:#2fbf71}#ports div.act{background:#9cff9c}
 #ports div.fib{background:#ffd23f}#ports div.fib.act{background:#fff1a8}
-#ports div.fw{background:#ff9d3b}#ports div.unl{background:#3d7bff}#ports div.unl.act{background:#9cc2ff}
+#ports div.fw{background:#3ddc84;outline:1px solid #fff}#ports div.real{background:#ff6b6b}#ports div.real.act{background:#ffb3b3}#ports div.esz{background:#2a3a5c}#ports div.unl{background:#3d7bff}#ports div.unl.act{background:#9cc2ff}
 .log{margin-top:6px;max-height:70px;overflow:hidden;font-family:ui-monospace,Menlo,monospace;font-size:10.5px;color:#bfe1c7;line-height:1.4}
 .log .r{color:#ff9b9b}
 .st{display:grid;grid-template-columns:auto 1fr 1fr 1fr 1fr;gap:4px 8px;font-size:11.5px;align-items:center;margin-top:4px}
@@ -94,6 +94,9 @@ html,body{margin:0;height:100%;overflow:hidden;background:#bfe3ff;font-family:"N
 .lbl.link{font-size:10px;padding:1px 5px;background:rgba(111,123,138,.92)}
 .lbl.fib{background:rgba(214,160,0,.95);color:#1b1b1b}
 .lbl.wan{background:rgba(255,122,26,.92)}
+.lbl.trk{background:rgba(31,140,80,.95)}.lbl.rl2{background:rgba(200,50,50,.95)}
+.lbl.zone{display:none;font-size:10.5px;color:#111;font-weight:700;border:0}
+body.zon .lbl.zone{display:block}
 .lbl.dev{background:rgba(20,30,50,.88)}
 .lbl.role{box-shadow:0 0 0 2px var(--acc),0 0 16px var(--acc)}
 .lbl.part{display:none;background:rgba(255,207,51,.95);color:#222;font-weight:700;font-size:11px}
@@ -207,9 +210,9 @@ body.bx .lbl.room{display:block}
     <div class="dp" id="p-dev">
       <div class="sec" style="margin-top:0"><span>設備健康度（設備資產樹狀圖）</span><span>CPU / 溫度</span></div>
       <div class="rows" id="devs"></div>
-      <div class="sec"><span>FSPS-CS 連接埠 swp00–swp51</span><span style="color:#ff9d3b">■FW</span></div>
+      <div class="sec"><span>FSPS-CS 前面板 Port1–52（上排奇數、下排偶數）</span></div>
       <div id="ports"></div>
-      <div class="small">■橘 swp00 Trunk 接防火牆 Port1-2　■藍 swp43–46 接邊際交換器　■黃 swp51 光纖接西棟 ES04</div>
+      <div class="small"><b style="color:#3ddc84">■</b> Port1-2 接防火牆 Trunk　<b style="color:#ff6b6b">■</b> Port3-12 真實網段（Port3←WAN2）　<b style="color:#2fbf71">■</b> Port13-36　<b style="color:#4c8dff">■</b> Port37-48 接邊際（Port44–47 使用中）　<b style="color:#ffd23f">■</b> SFP 49–52（Port52 光纖→ES04）</div>
     </div>
     <div class="dp" id="p-ap">
       <div class="kpis">
@@ -266,23 +269,28 @@ body.bx .lbl.room{display:block}
     <div class="tree">屏東縣教育網路中心／TANet
   │ WAN1 中華電信／觀昇線路 500 Mbps
 FortiGate 80E（東3F機房）
-  │ Port1-2 → CS Port1（虛擬網段 Trunk）
-  │ WAN2    → CS Port3（真實網段）
+  │ Port1(-2) → CS Port1（Trunk・虛擬網段）C6/1G
+  │ WAN2      → CS Port3（真實網段）
 FSPS-CS 骨幹交換器 XGS2210-52（東3F機房）
-  ├ swp43 ── FSPS-ES01 東3F機房
-  ├ swp44 ── FSPS-ES02 東1F
-  ├ swp45 ── FSPS-ES03 南2F樓梯間
-  ├ swp46 ── FSPS-ES05 北1F
-  └ swp51 ══ FSPS-ES04 西2F 自然教室（光纖）
+  │ Port1-2 防火牆｜Port3-12 真實網段
+  │ Port13-36 一般｜Port37-48 接邊際交換器
+  ├ Port44(swp43) ── ES01 Port1  東3F機房
+  ├ Port45(swp44) ── ES02 Port1  東1F
+  ├ Port46(swp45) ── ES03 Port1  南2F樓梯間
+  ├ Port47(swp46) ── ES05 Port1  北1F
+  └ Port52 SFP(swp51) ══ ES04 Port52 SFP 西2F（光纖）
+ES Port3-48：依各校調整為行政／教學／無線網路區
         └ 各班 AP、資訊插座、電腦、教學電視</div>
     <p><b>骨幹交換器 FSPS-CS</b>：全校匯集中心，上接防火牆（Trunk 傳送多個 VLAN），下接 5 台邊際交換器。</p>
-    <p><b>邊際交換器 ES01–ES05</b>：分布在各棟，就近接教室 AP 與資訊插座（每班 2 孔：黑板旁、窗台邊），以 Cat.6 雙絞線 1G 上連；西棟距離較遠，以光纖連到東3F。</p>
+    <p><b>邊際交換器 ES01–ES05</b>：分布在各棟，以 <b>Port1</b>（N-Cloud 稱 swp00）上連骨幹；Port3-48 接教室 AP 與資訊插座（每班 2 孔：黑板旁、窗台邊）。西棟距離較遠，ES04 以 <b>Port52 SFP 光纖</b>連到東3F。</p>
+    <p><small>N-Cloud 的 swp 編號從 00 起算：swpNN ＝ Port(NN+1)。例如 swp43 ＝ Port44、swp51 ＝ Port52。</small></p>
     <div class="row"><button class="btn" id="roleFly">飛到東3F機房看機櫃</button></div>
   </div>
   <div class="tb" id="tb-struct">
     <h4>Zyxel XGS2210-52 交換器內部構造</h4>
     <p>學校的 CS 與 ES01–ES05 都是這個型號。按「拆解」看零件，點零件看說明。</p>
-    <div class="row"><button class="btn" id="swExplode">🔧 拆解</button><button class="btn g" id="swFly">鏡頭對準</button></div>
+    <div class="row"><button class="btn" id="swExplode">🔧 拆解</button><button class="btn" id="swZone" style="background:#1f8c50">🎨 埠號配置</button><button class="btn g" id="swFly">鏡頭對準</button></div>
+    <div id="zoneDesc" style="display:none;margin-top:8px"></div>
     <div class="chips" id="partChips"></div>
     <div id="partDesc">交換器＝連接埠 + PHY 晶片 + 交換晶片 ASIC + 管理 CPU + 電源與散熱。</div>
   </div>
@@ -526,34 +534,65 @@ function makePanel(kind, W = 1024, H = 96) {
   st.tex = new THREE.CanvasTexture(c); st.tex.colorSpace = THREE.SRGBColorSpace; st.tex.anisotropy = 4;
   drawPanel(st); panels.push(st); return st;
 }
+/* XGS2210-52 前面板版面：4 組（每組 6 欄 × 2 列）共 48 埠，上排奇數、下排偶數；右側 SFP 49–52（2×2）與 Console */
+const SWL = { x0: .175, cw: .0275, gap: .012, sfpX: .878, sfpW: .03 };
+function swRect(n) {
+  if (n <= 48) { const i = n - 1, col = Math.floor(i / 2), row = i % 2, blk = Math.floor(col / 6); return [SWL.x0 + col * SWL.cw + blk * SWL.gap, row ? .55 : .2, SWL.cw * .86, .26]; }
+  const k = n - 49, col = Math.floor(k / 2), row = k % 2; return [SWL.sfpX + col * SWL.sfpW, row ? .55 : .2, SWL.sfpW * .84, .26];
+}
+const ZONES = [[1, 2, '#3ddc84', 'Port1-2：接防火牆 Port1（Trunk・虛擬網段）'], [3, 12, '#ff4a4a', 'Port3-12：Port3 接防火牆 WAN2（真實網段）'], [13, 36, '#c9d2de', 'Port13-36'], [37, 48, '#3ddc84', 'Port37-48：接邊際交換器（Port44–47）'], [49, 52, '#ffd23f', 'SFP 49-52：Port52 光纖 → ES04']];
+const ESZONES = [[1, 2, '#3ddc84', 'Port1-2：上連骨幹交換器'], [3, 48, '#c9d2de', 'Port3-48：依各校調整為行政／教學／無線網路區'], [49, 52, '#ffd23f', 'SFP 49-52']];
+function portUp(st, n) {
+  const r = st.role || 'es', pseudo = ((n * 7 + 3) % 10) < 7;
+  if (r === 'cs') return n <= 3 || (n >= 13 && n <= 36 && pseudo) || (n >= 44 && n <= 47) || n === 52;
+  if (r === 'es4') return n === 52 || (n >= 3 && n <= 48 && pseudo);
+  return n === 1 || (n >= 3 && n <= 48 && pseudo);
+}
 function drawPanel(st) {
-  const { ctx, c, kind } = st, W = c.width, H = c.height, sw = kind !== 'fw';
-  ctx.fillStyle = sw ? '#2c3139' : '#e9eaec'; ctx.fillRect(0, 0, W, H);
-  ctx.fillStyle = sw ? '#b9c3d1' : '#c8102e'; ctx.font = `bold ${H * .2}px sans-serif`; ctx.textBaseline = 'middle';
-  ctx.fillText(sw ? 'ZyXEL' : 'FORTINET', W * .02, H * .3);
-  ctx.font = `${H * .14}px sans-serif`; ctx.fillStyle = sw ? '#8a96a8' : '#444';
-  ctx.fillText(kind === 'mini' ? 'GS1200-8' : sw ? 'XGS2210-52' : 'FortiGate 80E', W * .02, H * .62);
-  const F = st.fault, FD = F && F !== 'wan';
-  ctx.fillStyle = F === 'off' ? '#222' : '#3ddc84'; ctx.beginPath(); ctx.arc(W * .16, H * .3, H * .05, 0, 7); ctx.fill();
-  ctx.fillStyle = F === 'off' ? '#222' : FD ? (F === 'down' && kind === 'switch' && st !== cs?.userData?.panel ? '#ffb020' : '#ff3030') : (Math.random() < .5 ? '#3ddc84' : '#1c5a35'); ctx.beginPath(); ctx.arc(W * .16, H * .6, H * .05, 0, 7); ctx.fill();
-  let n, rows, x0, x1, sfp;
-  if (kind === 'fw') { n = 16; rows = 2; x0 = .24; x1 = .78; sfp = 2; } else if (kind === 'mini') { n = 8; rows = 1; x0 = .3; x1 = .95; sfp = 0; } else { n = 48; rows = 2; x0 = .22; x1 = .84; sfp = 4; }
-  const perRow = n / rows, pw = (W * (x1 - x0)) / perRow, ph = rows === 2 ? H * .34 : H * .5;
-  for (let i = 0; i < n; i++) {
-    const r = i % rows, col = Math.floor(i / rows), gap = Math.floor(col / 6) * pw * .12;
-    const x = W * x0 + col * pw * .95 + gap, y = rows === 2 ? H * (.12 + r * .44) : H * .25;
-    ctx.fillStyle = '#9aa1aa'; ctx.fillRect(x, y, pw * .8, ph); ctx.fillStyle = '#0b0c0e'; ctx.fillRect(x + pw * .08, y + ph * .12, pw * .64, ph * .76);
-    const link = (kind === 'fw' ? (col === 5 || col === 7) : ((i * 7 + 3) % 10) < 8) && !FD && !(F === 'wan' && col === 7 && r === 0);
-    const on = link && Math.random() > st.act * .9;
-    ctx.fillStyle = link ? (on ? '#5cff7a' : '#1f6b33') : '#333'; ctx.fillRect(x + pw * .1, y + (r === 0 ? -H * .055 : ph + H * .015), pw * .22, H * .04);
-    ctx.fillStyle = link && Math.random() < st.act ? '#ffb020' : '#4a3a10'; ctx.fillRect(x + pw * .5, y + (r === 0 ? -H * .055 : ph + H * .015), pw * .22, H * .04);
+  const { ctx, c, kind } = st, W = c.width, H = c.height, F = st.fault, FD = F && F !== 'wan';
+  const blink = () => Math.random() > st.act * .9;
+  if (kind === 'fw') { // FortiGate 80E 前面板（依照片）：POWER、STATUS、WAN1、WAN2、DMZ、HA、1–12
+    ctx.fillStyle = '#eceef0'; ctx.fillRect(0, 0, W, H);
+    ctx.textBaseline = 'middle'; ctx.fillStyle = '#c8102e'; ctx.font = `900 ${H * .26}px sans-serif`; ctx.fillText('F', W * .02, H * .4); ctx.fillStyle = '#222'; ctx.fillText('RTINET', W * .055, H * .4);
+    ctx.font = `${H * .12}px sans-serif`; ctx.fillStyle = '#555'; ctx.fillText('FortiGate 80E', W * .02, H * .72);
+    ctx.fillStyle = '#9aa1aa'; ctx.fillRect(W * .2, H * .3, W * .045, H * .45); ctx.fillStyle = '#111'; ctx.fillRect(W * .206, H * .38, W * .033, H * .3);
+    const L = [['POWER', .29, F === 'off' ? '' : 'g'], ['STATUS', .335, F === 'off' ? '' : FD ? 'r' : 'g'], ['WAN1', .42, F ? '' : (blink() ? 'g' : '')], ['WAN2', .465, FD ? '' : (blink() ? 'g' : '')], ['DMZ', .51, ''], ['HA', .555, '']];
+    for (let i = 1; i <= 12; i++) L.push([String(i), .6 + (i - 1) * .031, i === 1 && !FD ? (blink() ? 'g' : '') : '']);
+    L.forEach(([t, u, col]) => {
+      ctx.fillStyle = col === 'g' ? '#5cff7a' : col === 'r' ? '#ff3030' : '#4a4f57'; ctx.beginPath(); ctx.arc(W * u, H * .58, H * .07, 0, 7); ctx.fill();
+      ctx.fillStyle = '#333'; ctx.font = `${H * (t.length > 2 ? .09 : .1)}px sans-serif`; ctx.textAlign = 'center'; ctx.fillText(t, W * u, H * .3); ctx.textAlign = 'left';
+    });
+    st.tex.needsUpdate = true; return;
   }
-  if (kind === 'fw') { ctx.fillStyle = '#c8102e'; ctx.font = `bold ${H * .1}px sans-serif`; ctx.fillText('Port1-2', W * .6, H * .95); ctx.fillText('WAN1 / WAN2', W * .8, H * .95); }
-  for (let i = 0; i < sfp; i++) {
-    const x = W * (x1 + .015) + (i % 2) * W * .065, y = sfp === 4 ? H * (.12 + Math.floor(i / 2) * .44) : H * (.12 + i * .44);
-    ctx.fillStyle = '#7d8590'; ctx.fillRect(x, y, W * .055, H * .32); ctx.fillStyle = '#111'; ctx.fillRect(x + W * .006, y + H * .05, W * .043, H * .22);
-    const up = kind === 'switch' && i === 3 && !FD;
-    ctx.fillStyle = up ? (Math.random() < st.act ? '#fff1a8' : '#ffd23f') : '#333'; ctx.fillRect(x + W * .015, y - H * .05, W * .02, H * .035);
+  if (kind === 'mini') {
+    ctx.fillStyle = '#2c3139'; ctx.fillRect(0, 0, W, H); ctx.fillStyle = '#b9c3d1'; ctx.font = `bold ${H * .2}px sans-serif`; ctx.textBaseline = 'middle'; ctx.fillText('ZyXEL', W * .02, H * .3);
+    for (let i = 0; i < 8; i++) { const x = W * (.3 + i * .08); ctx.fillStyle = '#9aa1aa'; ctx.fillRect(x, H * .25, W * .065, H * .5); ctx.fillStyle = '#0b0c0e'; ctx.fillRect(x + W * .006, H * .31, W * .053, H * .38); ctx.fillStyle = i < 4 ? (blink() ? '#5cff7a' : '#1f6b33') : '#333'; ctx.fillRect(x + W * .005, H * .12, W * .02, H * .08); }
+    st.tex.needsUpdate = true; return;
+  }
+  // XGS2210-52
+  ctx.fillStyle = '#2c3139'; ctx.fillRect(0, 0, W, H);
+  ctx.textBaseline = 'middle'; ctx.fillStyle = '#d0d6df'; ctx.font = `bold italic ${H * .17}px sans-serif`; ctx.fillText('ZyXEL', W * .012, H * .24);
+  ctx.font = `${H * .1}px sans-serif`; ctx.fillStyle = '#8a96a8'; ctx.fillText('XGS2210-52', W * .012, H * .45);
+  if (st.name) { ctx.fillStyle = '#ffd23f'; ctx.font = `bold ${H * .11}px sans-serif`; ctx.fillText(st.name, W * .012, H * .66); }
+  const LEDS = [['PWR', F === 'off' ? '#222' : '#3ddc84'], ['SYS', F === 'off' ? '#222' : FD ? (st.role === 'cs' ? '#ff3030' : '#ffb020') : (Math.random() < .5 ? '#3ddc84' : '#1c5a35')], ['ALM', '#3a2a10'], ['LOC', '#222']];
+  LEDS.forEach(([t, col], i) => { const x = W * (.1 + (i % 2) * .028), y = H * (.3 + Math.floor(i / 2) * .36); ctx.fillStyle = col; ctx.beginPath(); ctx.arc(x, y, H * .045, 0, 7); ctx.fill(); ctx.fillStyle = '#9aa6b8'; ctx.font = `${H * .07}px sans-serif`; ctx.fillText(t, x - W * .008, y + H * .1); });
+  const big = W >= 2048;
+  for (let n = 1; n <= 52; n++) {
+    const [u, v, w, h] = swRect(n), x = W * u, y = H * v, pw = W * w, ph = H * h, sfp = n > 48;
+    ctx.fillStyle = sfp ? '#7d8590' : '#9aa1aa'; ctx.fillRect(x, y, pw, ph); ctx.fillStyle = '#0b0c0e'; ctx.fillRect(x + pw * .1, y + ph * .16, pw * .8, ph * .7);
+    const up = portUp(st, n) && !FD, top = (n - 1) % 2 === 0 || (sfp && (n - 49) % 2 === 0);
+    const ly = top ? y - H * .07 : y + ph + H * .025;
+    ctx.fillStyle = up ? (sfp ? (blink() ? '#fff1a8' : '#ffd23f') : (blink() ? '#5cff7a' : '#1f6b33')) : '#3a3f47'; ctx.fillRect(x + pw * .12, ly, pw * .34, H * .045);
+    ctx.fillStyle = up && Math.random() < st.act ? '#ffb020' : '#3a3420'; ctx.fillRect(x + pw * .54, ly, pw * .34, H * .045);
+    if (big) { ctx.fillStyle = '#c4ccd8'; ctx.font = `${H * .065}px sans-serif`; ctx.textAlign = 'center'; ctx.fillText(String(n), x + pw / 2, top ? y - H * .11 : y + ph + H * .11); ctx.textAlign = 'left'; }
+  }
+  // console
+  ctx.fillStyle = '#7d8590'; ctx.fillRect(W * .948, H * .34, W * .042, H * .3); ctx.fillStyle = '#1a1d22'; ctx.fillRect(W * .953, H * .4, W * .032, H * .18);
+  if (st.zones) {
+    (st.role === 'cs' ? ZONES : ESZONES).forEach(([a, b, col]) => {
+      const r1 = swRect(a), r2 = swRect(b), x1 = W * r1[0] - 3, x2 = W * (r2[0] + r2[2]) + 3;
+      ctx.strokeStyle = col; ctx.lineWidth = big ? 6 : 3; ctx.strokeRect(x1, H * .06, x2 - x1, H * .88);
+    });
   }
   st.tex.needsUpdate = true;
 }
@@ -752,10 +791,10 @@ function apHtml(r) {
   const gr = +String(r.name)[0];
   return `<table><tr><td>位置</td><td>${r.bname} ${r.fi + 1}F 教室 ${r.name}</td></tr><tr><td>型號</td><td>Aruba ${r.model}（${r.model === '303' ? '109 年前瞻計畫建置' : '111 年數位學習精進方案建置'}）</td></tr><tr><td>網段</td><td>NAT_Grade${gr}：192.168.10${gr}.0/24（閘道 .254）</td></tr><tr><td>上連</td><td>${ES_OF[r.b]}</td></tr><tr><td>頻帶</td><td>2.4G 20MHz／12dBm；5G 80MHz／15–21dBm</td></tr><tr><td>管理</td><td>AirWave（教網中心統一管理）、Bridge mode、802.1X 認證</td></tr></table><small>303／505 實際分配到哪幾班簡報未註明，此處為示意。</small>`;
 }
-const ES_OF = { N: 'FSPS-ES05 北1F → CS swp46', S: 'FSPS-ES03 南2F樓梯間 → CS swp45', W: 'FSPS-ES04 西2F → CS swp51（光纖）', E: 'FSPS-ES02 東1F → CS swp44' };
+const ES_OF = { N: 'FSPS-ES05 北1F（Port1）→ CS Port47（swp46）', S: 'FSPS-ES03 南2F樓梯間（Port1）→ CS Port46（swp45）', W: 'FSPS-ES04 西2F（Port52 SFP）⇄ CS Port52（swp51，光纖）', E: 'FSPS-ES02 東1F（Port1）→ CS Port45（swp44）' };
 
 const BN = makeBuilding({ key: 'N', name: '北棟（23）', x: -5.4, z: -16.5, rot: 0, rev: false, L: 41, D: 8, color: 0xf3e6cc, tank: true,
-  info: '北棟 3 層，以一般教室為主：1F 101–103、201–204，2F 401–404 與英語、社會專科教室，3F 501–504、美術、輔導室。中間為樓梯，西側為廁所與升降梯。<br>教室 AP 與資訊插座接 <b>FSPS-ES05（北1F）</b>，上連 CS <b>swp46</b>。',
+  info: '北棟 3 層，以一般教室為主：1F 101–103、201–204，2F 401–404 與英語、社會專科教室，3F 501–504、美術、輔導室。中間為樓梯，西側為廁所與升降梯。<br>教室 AP 與資訊插座接 <b>FSPS-ES05（北1F）</b>，上連 CS <b>Port47（swp46）</b>。',
   floors: [
     ['廁所|wc|2.5', '103|class|5', '102|class|5', '101|class|5', '204|class|5', '樓梯|stair|3.5', '203|class|5', '202|class|5', '201|class|5'],
     ['廁所|wc|2.5', '英語教室|other|5', '英語二|other|5', '社會二|other|5', '404|class|5', '樓梯|stair|3.5', '403|class|5', '402|class|5', '401|class|5'],
@@ -769,14 +808,14 @@ const BE = makeBuilding({ key: 'E', name: '東棟（行政・電腦教室）', x
     ['廁所|wc|2.5', '數位學習教室|comp|6', '電腦教室|comp|7', '網路機房|server|3', '樓梯|stair|3.5', '視聽教室|other|11'],
   ] });
 const BS = makeBuilding({ key: 'S', name: '南棟（16）', x: 2, z: 12.2, rot: Math.PI, rev: true, L: 24, D: 8, color: 0xf0e2c8,
-  info: '南棟 3 層：2F 301–303，3F 601–604，另有活動室、閱讀室、課後班與會議室。<br>教室接 <b>FSPS-ES03（南2F樓梯間）</b>，上連 CS <b>swp45</b>。',
+  info: '南棟 3 層：2F 301–303，3F 601–604，另有活動室、閱讀室、課後班與會議室。<br>教室接 <b>FSPS-ES03（南2F樓梯間）</b>，上連 CS <b>Port46（swp45）</b>。',
   floors: [
     ['會議室|other|4.5', '課後班四|other|5', '課後班三|other|5', '會議室二|other|5', '樓梯|stair|4.5'],
     ['活動室・閱讀室|other|4.5', '303|class|5', '302|class|5', '301|class|5', '樓梯|stair|4.5'],
     ['活動室|other|4.5', '604|class|5', '603|class|5', '602|class|5', '601|class|4.5'],
   ] });
 const BW = makeBuilding({ key: 'W', name: '西棟（10・專科教室）', x: -26.4, z: 2.6, rot: Math.PI / 2, rev: true, L: 23, D: 8, color: 0xe7e0cf,
-  info: '西棟 3 層：自然教室一～四、音樂教室、多功能教室、體育室、體適能教室、儲藏室等。<br>2F 自然教室機櫃內為 <b>FSPS-ES04</b>，以<b>光纖</b>連到東3F電腦教室機櫃（CS swp51）。',
+  info: '西棟 3 層：自然教室一～四、音樂教室、多功能教室、體育室、體適能教室、儲藏室等。<br>2F 自然教室機櫃內為 <b>FSPS-ES04</b>，以 <b>Port52 SFP 光纖</b>連到東3F電腦教室機櫃（CS Port52，swp51）。',
   floors: [
     ['儲藏室|other|4.6', '多功能教室|other|4.6', '自然一|lab|4.6', '體育室|other|4.6', '柑仔店|other|4.6'],
     ['體適能教室|other|4.6', '音樂教室|other|4.6', '自然三|lab|4.6', '自然二|lab|4.6', '樓梯|stair|4.6'],
@@ -794,13 +833,13 @@ const core = coreCabinet(); core.position.set((srv.x0 + srv.x1) / 2, 1.55, -4 + 
 const { fw, cs, es01 } = core.userData;
 pickable(core, { title: '東3F機房 網路機櫃', html: '依機房照片繪製：淺灰色壁掛機櫃，上方為中華電信光纖終端箱；櫃內由上而下為 <b>FortiGate 80E</b>、<b>FSPS-CS</b>、配線架、<b>FSPS-ES01</b>。黃色為光纖跳線（往西棟2F自然教室機櫃），淺藍為 Cat.6 跳線。<table><tr><td>建置年份</td><td>109 年</td></tr><tr><td>至邊際線材</td><td>Cat.6 雙絞線／1G</td></tr></table>' });
 const INFO2 = {
-  fw: { title: '出口閘道器 FortiGate 80E（東3F機房）', html: '學校網路的大門，也是各 VLAN 的閘道。<table><tr><td>WAN1</td><td>中華電信／觀昇線路 → 縣網（500 Mbps）</td></tr><tr><td>Port1-2</td><td>→ CS Port1（虛擬網段，Trunk-To-CoreSwitch）</td></tr><tr><td>WAN2</td><td>→ CS Port3（真實網段）</td></tr><tr><td>管理重點</td><td>網路變慢時看 WAN1 流量儀表板；內對外流量異常放大且持續 5 分鐘以上需回報縣網</td></tr><tr><td>簡報提醒</td><td>進階保固、韌體與授權 2025/01/06 到期，需展延</td></tr></table>' },
-  cs: { title: '骨幹交換器 FSPS-CS（東3F機房）', html: 'Zyxel XGS2210-52（韌體 V4.50），全校匯集中心。<table><tr><td>swp00</td><td>↑ FortiGate Port1-2（Trunk）</td></tr><tr><td>swp43</td><td>→ FSPS-ES01 東3F機房</td></tr><tr><td>swp44</td><td>→ FSPS-ES02 東1F</td></tr><tr><td>swp45</td><td>→ FSPS-ES03 南2F樓梯間</td></tr><tr><td>swp46</td><td>→ FSPS-ES05 北1F</td></tr><tr><td>swp51</td><td>→ FSPS-ES04 西2F（SFP 光纖）</td></tr></table><small>swp 編號依 N-Cloud 架構圖。</small>' },
-  es01: { title: '邊際交換器 FSPS-ES01（東3F機房）', html: '與 CS 同機櫃，接東棟 3F 電腦教室與數位學習教室。<table><tr><td>網段</td><td>電腦教室 NAT_Teach 192.168.20.0/24（閘道 .254）</td></tr><tr><td>上連</td><td>CS swp43</td></tr></table>' },
-  es02: { title: '邊際交換器 FSPS-ES02（東1F）', html: '接東棟 1F 行政處室電腦與東棟其他樓層。<table><tr><td>網段</td><td>行政 NAT_Admin 192.168.1.0/24</td></tr><tr><td>上連</td><td>CS swp44（Cat.6 1G）</td></tr></table>' },
-  es03: { title: '邊際交換器 FSPS-ES03（南2F樓梯間）', html: '接南棟 301–303、601–604 等教室的 AP 與資訊插座。<table><tr><td>上連</td><td>CS swp45（Cat.6 1G）</td></tr></table>' },
-  es04: { title: '邊際交換器 FSPS-ES04（西2F 自然教室機櫃）', html: '機房照片的標籤寫著「東棟 3F-電腦教室機櫃 ～ 西棟 2F-自然教室機櫃」，兩地以<b>光纖</b>相連。<table><tr><td>上連</td><td>CS swp51（SFP 光纖）</td></tr><tr><td>下接</td><td>西棟自然、音樂、專科教室</td></tr></table>' },
-  es05: { title: '邊際交換器 FSPS-ES05（北1F）', html: '接北棟 1F–3F 共 15 間班級教室的 AP 與資訊插座。<table><tr><td>上連</td><td>CS swp46（Cat.6 1G）</td></tr></table>' },
+  fw: { title: '出口閘道器 FortiGate 80E（東3F機房）', html: '學校網路的大門，也是各 VLAN 的閘道。<table><tr><td>WAN1</td><td>中華電信／觀昇線路 → 縣網（500 Mbps）</td></tr><tr><td>Port1-2</td><td>→ CS Port1（虛擬網段，Trunk-To-CoreSwitch），Cat.6 1G</td></tr><tr><td>WAN2</td><td>→ CS Port3（真實網段）</td></tr><tr><td>燈號</td><td>POWER／STATUS 正常為綠燈恆亮；WAN1／WAN2／PORT 1 因有封包傳遞，正常為綠燈閃爍</td></tr><tr><td>管理重點</td><td>網路變慢時看 WAN1 流量儀表板；內對外流量異常放大且持續 5 分鐘以上需回報縣網</td></tr><tr><td>簡報提醒</td><td>進階保固、韌體與授權 2025/01/06 到期，需展延</td></tr></table>' },
+  cs: { title: '骨幹交換器 FSPS-CS（東3F機房）', html: 'Zyxel XGS2210-52（韌體 V4.50），全校匯集中心。前面板 48 埠分 4 組，上排奇數、下排偶數；右側 SFP 49–52。<table><tr><td>Port1-2</td><td>↑ FortiGate Port1（Trunk・虛擬網段）＝ swp00</td></tr><tr><td>Port3-12</td><td>真實網段；Port3 ← FortiGate WAN2</td></tr><tr><td>Port13-36</td><td>一般使用</td></tr><tr><td>Port37-48</td><td>接邊際交換器</td></tr><tr><td>Port44（swp43）</td><td>→ FSPS-ES01 Port1，東3F機房</td></tr><tr><td>Port45（swp44）</td><td>→ FSPS-ES02 Port1，東1F</td></tr><tr><td>Port46（swp45）</td><td>→ FSPS-ES03 Port1，南2F樓梯間</td></tr><tr><td>Port47（swp46）</td><td>→ FSPS-ES05 Port1，北1F</td></tr><tr><td>Port52 SFP（swp51）</td><td>→ FSPS-ES04 Port52 SFP，西2F（光纖）</td></tr><tr><td>主機名稱</td><td>學校網域＋「-CS」＝ FSPS-CS</td></tr></table><small>N-Cloud 的 swp 從 00 起算：swpNN ＝ Port(NN+1)。</small>' },
+  es01: { title: '邊際交換器 FSPS-ES01（東3F機房）', html: '與 CS 同機櫃，接東棟 3F 電腦教室與數位學習教室。<table><tr><td>網段</td><td>電腦教室 NAT_Teach 192.168.20.0/24（閘道 .254）</td></tr><tr><td>上連</td><td>ES01 Port1（swp00）→ CS Port44（swp43）</td></tr><tr><td>Port3-48</td><td>依校調整為行政／教學／無線網路區</td></tr></table>' },
+  es02: { title: '邊際交換器 FSPS-ES02（東1F）', html: '接東棟 1F 行政處室電腦與東棟其他樓層。<table><tr><td>網段</td><td>行政 NAT_Admin 192.168.1.0/24</td></tr><tr><td>上連</td><td>ES02 Port1（swp00）→ CS Port45（swp44），Cat.6 1G</td></tr><tr><td>Port3-48</td><td>行政／教學／無線網路區</td></tr></table>' },
+  es03: { title: '邊際交換器 FSPS-ES03（南2F樓梯間）', html: '接南棟 301–303、601–604 等教室的 AP 與資訊插座。<table><tr><td>上連</td><td>ES03 Port1（swp00）→ CS Port46（swp45），Cat.6 1G</td></tr></table>' },
+  es04: { title: '邊際交換器 FSPS-ES04（西2F 自然教室機櫃）', html: '機房照片的標籤寫著「東棟 3F-電腦教室機櫃 ～ 西棟 2F-自然教室機櫃」，兩地以<b>光纖</b>相連。<table><tr><td>上連</td><td>ES04 Port52 SFP（swp51）⇄ CS Port52 SFP（swp51），光纖</td></tr><tr><td>下接</td><td>西棟自然、音樂、專科教室</td></tr></table>' },
+  es05: { title: '邊際交換器 FSPS-ES05（北1F）', html: '接北棟 1F–3F 共 15 間班級教室的 AP 與資訊插座。<table><tr><td>上連</td><td>ES05 Port1（swp00）→ CS Port47（swp46），Cat.6 1G</td></tr></table>' },
 };
 pickable(fw, INFO2.fw); pickable(cs, INFO2.cs); pickable(es01, INFO2.es01);
 function placeCab(r, info, lblText, z = -4 + .5) {
@@ -811,6 +850,7 @@ const cabES02 = placeCab(room('E', 0, '總務處'), INFO2.es02, 'FSPS-ES02<br><s
 const cabES03 = placeCab(room('S', 1, '樓梯'), INFO2.es03, 'FSPS-ES03<br><small>南2F樓梯間</small>');
 const cabES04 = placeCab(room('W', 1, '自然三'), INFO2.es04, 'FSPS-ES04<br><small>西2F 自然教室</small>');
 const cabES05 = placeCab(room('N', 0, '201'), INFO2.es05, 'FSPS-ES05<br><small>北1F</small>');
+[[cs, 'FSPS-CS', 'cs'], [es01, 'FSPS-ES01'], [cabES02.userData.dev, 'FSPS-ES02'], [cabES03.userData.dev, 'FSPS-ES03'], [cabES04.userData.dev, 'FSPS-ES04', 'es4'], [cabES05.userData.dev, 'FSPS-ES05']].forEach(([d, n, r]) => { d.userData.panel.name = n; d.userData.panel.role = r || 'es'; });
 { let l = label('🛡 FortiGate 80E', 'dev'); l.position.set(-2.2, 1.0, .6); core.add(l);
   l = label('FSPS-CS 骨幹交換器<br><small>XGS2210-52</small>', 'dev rl'); l.position.set(2.6, .55, .6); core.add(l); cs.userData.lbl = l;
   l = label('FSPS-ES01', 'dev rl'); l.position.set(2.2, -.15, .6); core.add(l); es01.userData.lbl = l;
@@ -836,16 +876,17 @@ const nodes = {}, links = [];
 const addNode = (id, obj, dev) => (nodes[id] = { id, obj, dev, adj: [] });
 addNode('CLOUD', cloud); addNode('FW', fw, fw); addNode('CS', cs, cs);
 addNode('ES01', es01, es01); addNode('ES02', cabES02, cabES02.userData.dev); addNode('ES03', cabES03, cabES03.userData.dev); addNode('ES04', cabES04, cabES04.userData.dev); addNode('ES05', cabES05, cabES05.userData.dev);
-const KIND = { wan: { r: .2, c: 0xff7a1a, h: .1 }, trunk: { r: .1, c: 0xff9d3b, h: .9 }, copper: { r: .12, c: 0x6f7b8a, h: .28 }, fiber: { r: .13, c: 0xffd23f, h: .28 }, leaf: { r: .035, c: 0xb8c4d0, h: .22 } };
+const KIND = { wan: { r: .2, c: 0xff7a1a, h: .1 }, trunk: { r: .1, c: 0x3ddc84, h: .9 }, real: { r: .08, c: 0xff4a4a, h: 1.5 }, copper: { r: .12, c: 0x6f7b8a, h: .28 }, fiber: { r: .13, c: 0xffd23f, h: .28 }, leaf: { r: .035, c: 0xb8c4d0, h: .22 } };
 const linkMat = {}; Object.entries(KIND).forEach(([k, v]) => linkMat[k] = new THREE.MeshStandardMaterial({ color: v.c, roughness: .5, emissive: v.c, emissiveIntensity: k === 'leaf' ? 0 : .25 }));
 function link(a, b, kind, text, cls = 'link') { const L = { a: nodes[a], b: nodes[b], kind, text, cls }; nodes[a].adj.push({ id: b, L }); nodes[b].adj.push({ id: a, L }); links.push(L); return L; }
 link('CLOUD', 'FW', 'wan', 'WAN1・中華電信／觀昇 500 Mbps', 'link wan');
-link('FW', 'CS', 'trunk', 'Port1-2 → CS Port1（Trunk）');
-link('CS', 'ES01', 'copper', 'swp43');
-link('CS', 'ES02', 'copper', 'swp44・Cat.6 1G');
-link('CS', 'ES03', 'copper', 'swp45・Cat.6 1G');
-link('CS', 'ES05', 'copper', 'swp46・Cat.6 1G');
-link('CS', 'ES04', 'fiber', 'swp51・光纖', 'link fib');
+link('FW', 'CS', 'trunk', 'FW Port1 → CS Port1（Trunk・虛擬網段）', 'link trk');
+link('FW', 'CS', 'real', 'FW WAN2 → CS Port3（真實網段）', 'link rl2');
+link('CS', 'ES01', 'copper', 'CS Port44（swp43）→ ES01 Port1');
+link('CS', 'ES02', 'copper', 'CS Port45（swp44）→ ES02 Port1・Cat.6');
+link('CS', 'ES03', 'copper', 'CS Port46（swp45）→ ES03 Port1・Cat.6');
+link('CS', 'ES05', 'copper', 'CS Port47（swp46）→ ES05 Port1・Cat.6');
+link('CS', 'ES04', 'fiber', 'CS Port52 SFP（swp51）⇄ ES04 Port52 SFP・光纖', 'link fib');
 // VLANs (學校網段)
 const VL = {
   admin: { n: 'NAT_Admin 行政', net: '192.168.1.0/24', c: 0xff6b6b }, teach: { n: 'NAT_Teach 電腦教室', net: '192.168.20.0/24', c: 0x4dd2ff },
@@ -944,11 +985,11 @@ const walkers = [
 walkers.forEach(w => { w.p.position.set(w.path[0][0], 0, w.path[0][1]); w.i = 1; scene.add(w.p); });
 PEOPLE.push(
   { p: admin, all: true, say: '我用 <b>FSPS N-Cloud</b> 看設備健康度、AP 狀態、流量和告警；網路變慢就看 FortiGate 的 <b>WAN1</b> 流量。', info: { title: '網管老師', html: '簡報第 24 頁列出 N-Cloud 6 項常用功能：<table><tr><td>1</td><td>設備健康度（設備資產樹狀圖）</td></tr><tr><td>2</td><td>無線 AP 健康度</td></tr><tr><td>3</td><td>流量監看（Flow 報表）</td></tr><tr><td>4</td><td>每日上傳下載 Top N</td></tr><tr><td>5</td><td>防火牆高風險事件監控阻擋</td></tr><tr><td>6</td><td>設備異常告警明細</td></tr></table>' } },
-  { p: teacher, leaf: 'TV-501', say: '我用黑板旁的<b>資訊插座</b>接教學電腦，播放影片給全班看！', info: { title: '501 導師', html: '每間教室有 2 孔資訊插座（黑板旁、窗台邊）。有線走 NAT_Student 192.168.3.0/24，經 FSPS-ES05 → CS swp46 → FortiGate → 縣網。' } },
+  { p: teacher, leaf: 'TV-501', say: '我用黑板旁的<b>資訊插座</b>接教學電腦，播放影片給全班看！', info: { title: '501 導師', html: '每間教室有 2 孔資訊插座（黑板旁、窗台邊）。有線走 NAT_Student 192.168.3.0/24，經 FSPS-ES05 → CS Port47（swp46）→ FortiGate → 縣網。' } },
   { p: kid1, leaf: 'AP-201', say: '我的 <b>Surface Go 3</b> 連教室 AP，走二年級網段 192.168.102.x！', info: { title: '201 學生', html: '全校 124 臺 Surface Go 3。平板經教室 Aruba AP（802.1X 認證）連到 NAT_Grade2：192.168.102.0/24。' } },
-  { p: kid2, leaf: 'AP-302', say: '南棟的 AP 接到 <b>南2F樓梯間的 ES03</b>。', info: { title: '302 學生', html: '南棟教室 → FSPS-ES03（南2F樓梯間）→ CS swp45。三年級網段 NAT_Grade3：192.168.103.0/24。' } },
-  { p: kid3, leaf: 'AP-103', say: '一年級也有班班 AP，上課查資料好快！', info: { title: '103 學生', html: '北棟 1F 教室 → FSPS-ES05（北1F）→ CS swp46。一年級網段 NAT_Grade1：192.168.101.0/24。' } },
-  { p: clerk, leaf: 'PC-學務處', say: '行政電腦屬於 <b>NAT_Admin</b> 網段，接東1F 的 <b>ES02</b>。', info: { title: '學務處老師', html: '行政辦公室網段 NAT_Admin：192.168.1.0/24。路徑：學務處電腦 → FSPS-ES02 → CS swp44 → FortiGate → 縣網。' } },
+  { p: kid2, leaf: 'AP-302', say: '南棟的 AP 接到 <b>南2F樓梯間的 ES03</b>。', info: { title: '302 學生', html: '南棟教室 → FSPS-ES03（南2F樓梯間）→ CS Port46（swp45）。三年級網段 NAT_Grade3：192.168.103.0/24。' } },
+  { p: kid3, leaf: 'AP-103', say: '一年級也有班班 AP，上課查資料好快！', info: { title: '103 學生', html: '北棟 1F 教室 → FSPS-ES05（北1F）→ CS Port47（swp46）。一年級網段 NAT_Grade1：192.168.101.0/24。' } },
+  { p: clerk, leaf: 'PC-學務處', say: '行政電腦屬於 <b>NAT_Admin</b> 網段，接東1F 的 <b>ES02</b>。', info: { title: '學務處老師', html: '行政辦公室網段 NAT_Admin：192.168.1.0/24。路徑：學務處電腦 → FSPS-ES02 → CS Port45（swp44）→ FortiGate → 縣網。' } },
   { p: kid4, leaf: 'PC-電腦教室', say: '電腦教室在東3F，就在<b>網路機房</b>旁邊，接 <b>ES01</b>。', info: { title: '電腦課學生', html: '電腦教室網段 computer_classroom（NAT_Teach）：192.168.20.0/24，閘道 192.168.20.254。' } },
   { p: walkers[0].p, leaf: 'AP-404', say: '下課走在中庭，四周的教室都有 AP。', info: { title: '中庭的學生', html: '中庭被北、東、南、西四棟建築包圍，訊號來自各棟走廊側教室的 AP。' } },
   { p: walkers[1].p, leaf: 'AP-601', say: '運動場離教室比較遠，Wi-Fi 會比較弱喔！', info: { title: '跑步的學生', html: '戶外沒有 AP，訊號來自最近的教室，強度會變弱。5 GHz 速度快但穿牆差，2.4 GHz 傳得遠但較擁擠。' } },
@@ -1005,12 +1046,12 @@ const fanBlades = [];
     for (let k = 0; k < 5; k++) { const bl = box(.08, .32, .02, M(0x555b66), 0, .17, 0); const pv = new THREE.Group(); pv.rotation.z = k * Math.PI * 2 / 5; pv.add(bl); bl.rotation.y = .5; b.add(pv); }
     g.add(b); fanBlades.push(b); });
   part('散熱風扇', g, V(0, 1.4, -3.2), '把熱空氣排出。機房照片中的壁掛櫃上下都有通風孔，要保持通風、定期清灰塵。'); }
-{ const g = new THREE.Group(); box(6.9, .5, .7, MAT.metal, -.5, .45, 2.05, g);
+{ const g = new THREE.Group(); box(6.5, .5, .7, MAT.metal, .19, .45, 2.05, g);
   const pm = new THREE.InstancedMesh(new THREE.BoxGeometry(.2, .16, .3), MAT.chip, 48); const mt = new THREE.Matrix4();
-  for (let i = 0; i < 48; i++) { const c = Math.floor(i / 2), r = i % 2; mt.setPosition(-3.75 + c * .27 + Math.floor(c / 6) * .04, .35 + r * .2, 2.28); pm.setMatrixAt(i, mt); } g.add(pm);
-  part('RJ45 連接埠模組', g, V(0, 1.2, 2.6), '48 個 1G 銅纜埠（N-Cloud 稱 swp00–swp47），內含網路變壓器做電氣隔離。學校至邊際線材為 Cat.6，最長 100 公尺。'); }
+  for (let n = 1; n <= 48; n++) { const q = swRect(n); mt.setPosition((q[0] + q[2] / 2 - .5) * 9, (n % 2 ? .55 : .35), 2.28); pm.setMatrixAt(n - 1, mt); } g.add(pm);
+  part('RJ45 連接埠模組', g, V(0, 1.2, 2.6), '48 個 1G 銅纜埠，分成 4 組（每組 6 欄 × 2 列），<b>上排奇數、下排偶數</b>；N-Cloud 稱 swp00–swp47（swpNN ＝ Port NN+1）。內含網路變壓器做電氣隔離，學校至邊際線材為 Cat.6，最長 100 公尺。按「🎨 埠號配置」看學校的分區。'); }
 { const g = new THREE.Group(); for (let i = 0; i < 4; i++) box(.42, .2, .8, MAT.metal, 3.35 + (i % 2) * .5, .32 + Math.floor(i / 2) * .24, 2.0, g);
-  part('SFP+ 光纖插槽', g, V(1.4, 1.6, 2.6), '4 個 SFP+ 插槽（swp48–swp51）。學校 CS 的 <b>swp51</b> 用光纖連到西棟 2F 的 ES04。'); }
+  part('SFP+ 光纖插槽', g, V(1.4, 1.6, 2.6), '右側 4 個 SFP+ 插槽 Port49–52（swp48–swp51），上排 49、51，下排 50、52。學校 CS 的 <b>Port52（swp51）</b>用光纖連到西棟 2F ES04 的 Port52。'); }
 { const g = new THREE.Group(); box(.38, .16, 1.2, MAT.metal, 3.35, .32, 2.9, g); box(.3, .1, .2, M(0x2f6bff), 3.35, .32, 3.55, g);
   const fc = new THREE.CatmullRomCurve3([V(3.35, .32, 3.6), V(3.35, .32, 4.4), V(3.0, .2, 5.4), V(2.2, .1, 6)]); g.add(new THREE.Mesh(new THREE.TubeGeometry(fc, 20, .05, 6), fiberM));
   part('SFP 光纖模組', g, V(2.4, .9, 2.4), '可插拔光纖收發器，把電訊號轉成光。機房照片中的黃色線就是單模光纖跳線。兩端模組類型（多模／單模）要一致。'); }
@@ -1033,6 +1074,35 @@ function selectPart(p) {
   swParts.forEach(q => gsap.to(q.obj.scale, { x: q === p ? 1.08 : 1, y: q === p ? 1.08 : 1, z: q === p ? 1.08 : 1, duration: .3 }));
   openTeach('struct', false); if (!swExploded) setSwExplode(true);
 }
+bigPanel.role = 'cs'; bigPanel.name = 'FSPS-CS（放大示意）';
+/* 埠號配置與接線示意（依縣網研習簡報：骨幹／邊際交換器埠號分區） */
+const bezel = swParts.find(p => p.name === '前面板與燈號').obj;
+const zoneG = new THREE.Group(); bezel.add(zoneG);
+const PX = n => { const q = swRect(n); return (q[0] + q[2] / 2 - .5) * 9; }, PY = n => n % 2 ? .62 : .27;
+ZONES.forEach(([a, b, col, t], i) => { const l = label(t, 'zone'); l.element.style.background = col; l.position.set((PX(a) + PX(b)) / 2, 1.35 + (i % 2) * .45, 2.6); zoneG.add(l); });
+[[1, 0x3ddc84, '← FW Port1（Trunk）', -1], [3, 0xff4a4a, '← FW WAN2（真實網段）', -1], [44, 0x4c8dff, '→ ES01', 1], [45, 0x4c8dff, '→ ES02', 1], [46, 0x4c8dff, '→ ES03', 1], [47, 0x4c8dff, '→ ES05', 1], [52, 0xffd23f, '⇄ ES04（光纖）', 1]].forEach(([n, col, t, side], i) => {
+  const x = n > 48 ? (swRect(n)[0] + swRect(n)[2] / 2 - .5) * 9 : PX(n), y = PY(n);
+  const e = V(x + side * (.4 + (i % 4) * .25), -.55 - (i % 3) * .25, 4.2 + (i % 2) * .4);
+  const cv = new THREE.CatmullRomCurve3([V(x, y, 2.56), V(x, y, 3.0), V(x + side * .1, y - .4, 3.6), e]);
+  zoneG.add(new THREE.Mesh(new THREE.TubeGeometry(cv, 20, n === 52 ? .035 : .045, 6), M(col, { x: { emissive: col, emissiveIntensity: .35 } })));
+  const plug = box(.16, .12, .22, M(col), x, y, 2.62, zoneG, false);
+  const l = label(`Port${n} ${t}`, 'zone'); l.element.style.background = hex(col); l.position.copy(e).add(V(0, -.25, 0)); zoneG.add(l);
+});
+let zonesOn = false;
+function setZones(on) {
+  zonesOn = on; document.body.classList.toggle('zon', on); zoneG.visible = on;
+  [bigPanel, cs.userData.panel, es01.userData.panel, cabES02.userData.dev.userData.panel, cabES03.userData.dev.userData.panel, cabES04.userData.dev.userData.panel, cabES05.userData.dev.userData.panel].forEach(p => p.zones = on);
+  $('#swZone').textContent = on ? '🎨 關閉埠號配置' : '🎨 埠號配置';
+  $('#zoneDesc').style.display = on ? 'block' : 'none';
+}
+$('#zoneDesc').innerHTML = `<div class="tree" style="white-space:normal;font-family:inherit;font-size:12px;line-height:1.7">
+<b>骨幹交換器 CS</b><br>${ZONES.map(z => `<span style="color:${z[2]}">■</span> ${z[3]}`).join('<br>')}
+<br><b>邊際交換器 ES</b><br>${ESZONES.map(z => `<span style="color:${z[2]}">■</span> ${z[3]}`).join('<br>')}
+<br><b>接線</b><br>FW Port1-2 → CS Port1：C6／1G（Trunk 虛擬網段）<br>FW WAN2 → CS Port3（真實網段）<br>CS → ES：C6 或 SF／10G；本校 Cat.6 1G，ES04 為光纖
+<br><b>N-Cloud 編號</b>：swpNN ＝ Port(NN+1)，例 swp43 ＝ Port44</div>`;
+zoneG.visible = false;
+$('#swZone').onclick = () => { sfx('click'); setZones(!zonesOn); if (swExploded) setSwExplode(false); flyZone(); };
+function flyZone() { const m = camera.aspect < .8, t = bezel.getWorldPosition(V()).add(V(m ? .2 : -1.1, .4, 2.6)); const k = m ? 1.7 : 1; gsap.to(camera.position, { x: t.x + .5, y: t.y + 2.4 * k, z: t.z + 16 * k, duration: 1.4, ease: 'power2.inOut' }); gsap.to(controls.target, { x: t.x, y: t.y, z: t.z - 1.5, duration: 1.4, ease: 'power2.inOut' }); }
 swParts.forEach(p => { const b = document.createElement('button'); b.textContent = p.name; b.onclick = () => { sfx('click'); selectPart(p); }; $('#partChips').appendChild(b); });
 
 /* ===================== MAC lab ===================== */
@@ -1117,7 +1187,7 @@ function drawMonitor(m) {
     APLIST.forEach((r, i) => { const col = i % 4, row = Math.floor(i / 4), x = 14 + col * 124, y = 44 + row * 38; ctx.fillStyle = r.model === '505' ? '#1f5e3a' : '#173a5e'; ctx.fillRect(x, y, 116, 32); ctx.fillStyle = '#fff'; ctx.fillText(`${r.name}  ${r.model}`, x + 8, y + 7); ctx.fillStyle = '#9cff9c'; ctx.fillText(String(8 + ((i * 7 + Math.floor(performance.now() / 4000)) % 18)), x + 86, y + 7); });
   } else if (m.kind === 'spec') {
     ctx.fillText('XGS2210-52（FSPS 全校 6 台）', 14, 10); ctx.font = '19px sans-serif'; ctx.fillStyle = '#e6eefc';
-    ['• 48 × 1G RJ45（swp00–47）', '• 4 × SFP+（swp48–51）', '• L2+ 管理型交換器', '• VLAN／STP／Link Aggregation', '• 韌體 V4.50（N-Cloud 顯示）', '• 109 年建置'].forEach((t, i) => ctx.fillText(t, 18, 50 + i * 34));
+    ['• Port1-2：接防火牆（Trunk）', '• Port3-12：真實網段（Port3←WAN2）', '• Port13-36：一般使用', '• Port37-48：接邊際交換器', '• SFP 49-52：Port52 光纖→ES04', '• swpNN ＝ Port(NN+1)'].forEach((t, i) => ctx.fillText(t, 18, 50 + i * 34));
   } else if (m.kind === 'mac') {
     ctx.fillText('MAC Address Table', 14, 10); ctx.font = '20px monospace'; ctx.fillStyle = '#8fa3c4'; ctx.fillText('MAC               PORT  AGE', 14, 46);
     macTable.forEach((r, i) => { ctx.fillStyle = r.dead ? '#555' : '#9cff9c'; ctx.fillText(`${r.mac}  P${r.port}   ${Math.round(r.age)}`, 14, 80 + i * 30); });
@@ -1129,14 +1199,14 @@ function drawTV(t) { const c = tvCanvas.getContext('2d'), g = c.createLinearGrad
 
 /* ===================== HUD ===================== */
 document.querySelectorAll('.dt button').forEach(b => b.onclick = () => { sfx('click'); document.querySelectorAll('.dt button').forEach(x => x.classList.toggle('on', x === b)); document.querySelectorAll('.dp').forEach(p => p.classList.toggle('on', p.id === 'p-' + b.dataset.p)); if (b.dataset.p === 'flow') sizeChart(); hudTick(); });
-const portEls = []; for (let i = 0; i < 52; i++) { const d = document.createElement('div'); d.title = 'swp' + String(i).padStart(2, '0'); $('#ports').appendChild(d); portEls.push(d); }
-function portState(i) { if (i === 0) return 'fw'; if (i === 2) return 'fw'; if (i >= 43 && i <= 46) return 'unl'; if (i === 51) return 'fib'; if (i >= 47) return ''; return ((i * 7 + 3) % 10) < 6 ? 'up' : ''; }
-$('#devs').innerHTML = DEVLIST.map(([t, id]) => `<div><span class="dot"></span><span>${t}</span><span id="dv-${id}" style="color:#9fb0cc;font-variant-numeric:tabular-nums"></span></div>`).join('');
+const portEls = []; for (let row = 0; row < 2; row++) for (let col = 0; col < 26; col++) { if (col === 24) { const s = document.createElement('div'); s.className = 'sp'; $('#ports').appendChild(s); } const n = col < 24 ? col * 2 + 1 + row : 49 + (col - 24) * 2 + row; const d = document.createElement('div'); d.title = `Port${n}（swp${String(n - 1).padStart(2, '0')}）`; d.dataset.n = n; $('#ports').appendChild(d); portEls.push(d); }
+function portState(n) { if (n <= 2) return n === 1 ? 'fw' : 'fw'; if (n <= 12) return n === 3 ? 'real' : ''; if (n <= 36) return ((n * 7 + 3) % 10) < 6 ? 'up' : ''; if (n <= 48) return n >= 44 && n <= 47 ? 'unl' : 'esz'; return n === 52 ? 'fib' : ''; }
+$('#devs').innerHTML = DEVLIST.map(([t, id]) => `<div><i class="dot"></i><span>${t}</span><span id="dv-${id}" style="color:#9fb0cc;font-variant-numeric:tabular-nums"></span></div>`).join('');
 const wc = $('#wanChart'), wctx = wc.getContext('2d');
 function sizeChart() { const r = wc.getBoundingClientRect(); if (r.width) { wc.width = r.width * devicePixelRatio; wc.height = r.height * devicePixelRatio; } }
 const logLines = []; function log(t) { const d = new Date(); logLines.unshift(`${d.toTimeString().slice(0, 8)} ${t}`); logLines.length = Math.min(logLines.length, 4); $('#log').innerHTML = logLines.join('<br>'); }
 const secLines = []; function slog(t, red) { const d = new Date(); secLines.unshift(`<span class="${red ? 'r' : ''}">${d.toTimeString().slice(0, 8)} ${t}</span>`); secLines.length = Math.min(secLines.length, 6); $('#seclog').innerHTML = secLines.join('<br>'); }
-const EVENTS = ['AirWave：22 顆 AP 全數上線', 'FSPS-ES04 swp51 光纖鏈路正常', 'N-Cloud：設備健康度 100%', 'Surface Go 3 802.1X 認證成功', 'FSPS-CS STP 拓樸穩定', 'FortiGate WAN1 流量正常'];
+const EVENTS = ['AirWave：22 顆 AP 全數上線', 'CS Port52 ⇄ ES04 Port52 光纖鏈路正常', 'N-Cloud：設備健康度 100%', 'Surface Go 3 802.1X 認證成功', 'FSPS-CS STP 拓樸穩定', 'FortiGate WAN1 流量正常'];
 const SEC = ['阻擋 高風險 IPS 事件（外部掃描）', '阻擋 惡意網域連線', '應用程式控管：阻擋遊戲類流量', '阻擋 暴力破解登入嘗試'];
 let lastDown = 0, lastUp = 0, sesBase = 1650, tick = 0, risk = 37, alarms = 0;
 function hudTick() {
@@ -1152,7 +1222,7 @@ function hudTick() {
   const tot = Object.values(stats.vlan).reduce((a, b) => a + b, 0) || 1;
   $('#vlans').innerHTML = Object.entries(VL).map(([k, v]) => `<div><span><span class="dot" style="display:inline-block;background:${hex(v.c)}"></span> ${v.n} <small style="color:#8a9bb8">${v.net}</small></span><span class="bar" style="flex-basis:60px"><i style="width:${(stats.vlan[k] || 0) / tot * 300}%;background:${hex(v.c)}"></i></span></div>`).join('');
   DEVLIST.forEach(([t, id]) => { const a = nodes[id].dev?.userData.panel?.act ?? .3; const el = $('#dv-' + id); if (el) el.textContent = `${Math.round(6 + a * 25)}% / ${(40 + a * 6 + (id === 'FW' ? 6 : 0)).toFixed(0)}°C`; });
-  portEls.forEach((el, i) => { const s = portState(i); el.className = s + (s && Math.random() < cs.userData.panel.act * .7 ? ' act' : ''); });
+  portEls.forEach(el => { const s = portState(+el.dataset.n); el.className = s + (s && Math.random() < cs.userData.panel.act * .7 ? ' act' : ''); });
   $('#kCli').textContent = 160 + Math.round(Math.sin(tick / 20) * 14 + Math.random() * 5);
   $('#grades').innerHTML = [1, 2, 3, 4, 5, 6].map(g => { const n = [4, 3, 4, 3, 4, 4][g - 1]; const u = n * 20 + Math.round(Math.sin(tick / 9 + g) * 6); return `<div><span><span class="dot" style="display:inline-block;background:${hex(GC[g])}"></span> ${g} 年級（${n} 班）192.168.10${g}.x</span><span class="bar" style="flex-basis:70px"><i style="width:${u / 1.2}%;background:${hex(GC[g])}"></i></span><b>${u}</b></div>`; }).join('');
   if (Math.random() < .08) { risk++; slog(SEC[Math.floor(Math.random() * SEC.length)]); }
@@ -1316,7 +1386,7 @@ function sMac(os, c) {
 const LED = (n, c) => `<span class="led"><i class="${c}"></i>${n}</span>`;
 function sLed(kind, s) {
   if (kind === 'sw') return scr('ledp', `<div class="devn">${s.name}<small>ZyXEL XGS2210-52・左方 4 顆燈號</small></div><div class="leds">${LED('PWR', s.pwr)}${LED('SYS', s.sys)}${LED('③', s.pwr && s.sys === 'g' ? 'g' : '')}${LED('④', '')}</div><div class="pstrip">${Array.from({ length: 24 }, (_, i) => `<i class="${s.ports && (i * 7 + 3) % 10 < 7 ? (i % 3 ? 'g' : 'a') : ''}"></i>`).join('')}</div><div class="small">提示：至少 PWR（電源）與 SYS（系統）應亮綠燈</div>`);
-  if (kind === 'fw') return scr('ledp fwp', `<div class="devn">${s.name}<small>左方 2 顆燈號與對外／對內埠</small></div><div class="leds">${LED('POWER', s.power)}${LED('STATUS', s.status)}<span style="width:14px"></span>${LED('WAN1', s.wan1)}${LED('WAN2', s.wan2)}${LED('Port1', s.port1)}</div><div class="small">WAN1：中華電信／觀昇線路　WAN2：→ CS Port3　Port1-2：→ CS Port1</div>`);
+  if (kind === 'fw') return scr('ledp fwp', `<div class="devn">${s.name}<small>左方 2 顆燈號與對外／對內埠</small></div><div class="leds">${LED('POWER', s.power)}${LED('STATUS', s.status)}<span style="width:14px"></span>${LED('WAN1', s.wan1)}${LED('WAN2', s.wan2)}${LED('DMZ', '')}${LED('HA', '')}${LED('1', s.port1)}${LED('2', '')}</div><div class="small">正常：POWER／STATUS 綠燈恆亮；WAN1／WAN2／PORT 1 有封包傳遞，綠燈閃爍。<br>WAN1：中華電信／觀昇線路　WAN2：→ CS Port3（真實網段）　Port1：→ CS Port1（Trunk）</div>`);
   if (kind === 'ap') return scr('ledp apv', `<div class="apdisk"><span>aruba</span></div><div><div class="devn">${s.name}</div><div class="leds">${LED('系統狀態', s.sys)}${LED('無線電狀態', s.radio)}</div><div class="small">正常：兩顆燈皆為綠燈恆亮</div></div>`);
   return scr('ledp', `<div class="devn">交換器孔位特寫<small>線號 ${s.line}</small></div><div class="rj"><i class="${s.c}"></i><div class="hole"></div></div><div class="small">依網路線路編號，在交換器找出相同線號的孔位</div>`);
 }
@@ -1367,10 +1437,10 @@ const apipa = () => C('判讀 ipconfig 的結果：', [
   ['IP 正常，是 DNS 設錯', false, '連 IP 都沒有，還談不到 DNS。']], { screen: () => sCmd({ mode: 'apipa' }) });
 
 const ESD = [
-  { id: 'ES02', name: 'FSPS-ES02', where: '東棟 1F', bname: '東棟', obj: cabES02, dev: cabES02.userData.dev, swp: 'swp44', rep: () => room('E', 0, '學務處'), who: '學務處老師', net: 'admin' },
-  { id: 'ES03', name: 'FSPS-ES03', where: '南棟 2F 樓梯間', bname: '南棟', obj: cabES03, dev: cabES03.userData.dev, swp: 'swp45', rep: () => room('S', 1, '302'), who: '302 導師', net: 'student' },
-  { id: 'ES04', name: 'FSPS-ES04', where: '西棟 2F 自然教室', bname: '西棟', obj: cabES04, dev: cabES04.userData.dev, swp: 'swp51（光纖）', rep: () => room('W', 1, '音樂教室'), who: '音樂老師', net: 'student' },
-  { id: 'ES05', name: 'FSPS-ES05', where: '北棟 1F', bname: '北棟', obj: cabES05, dev: cabES05.userData.dev, swp: 'swp46', rep: () => room('N', 0, '203'), who: '203 導師', net: 'student' },
+  { id: 'ES02', name: 'FSPS-ES02', where: '東棟 1F', bname: '東棟', obj: cabES02, dev: cabES02.userData.dev, swp: 'Port45（swp44）', rep: () => room('E', 0, '學務處'), who: '學務處老師', net: 'admin' },
+  { id: 'ES03', name: 'FSPS-ES03', where: '南棟 2F 樓梯間', bname: '南棟', obj: cabES03, dev: cabES03.userData.dev, swp: 'Port46（swp45）', rep: () => room('S', 1, '302'), who: '302 導師', net: 'student' },
+  { id: 'ES04', name: 'FSPS-ES04', where: '西棟 2F 自然教室', bname: '西棟', obj: cabES04, dev: cabES04.userData.dev, swp: 'Port52（swp51，光纖）', rep: () => room('W', 1, '音樂教室'), who: '音樂老師', net: 'student' },
+  { id: 'ES05', name: 'FSPS-ES05', where: '北棟 1F', bname: '北棟', obj: cabES05, dev: cabES05.userData.dev, swp: 'Port47（swp46）', rep: () => room('N', 0, '203'), who: '203 導師', net: 'student' },
 ];
 const ESOBJ = { ES01: { name: 'FSPS-ES01', where: '東3F機房', obj: es01 }, ES02: ESD[0], ES04: ESD[2] };
 const apRoom = n => APLIST.find(r => r.name === n);
